@@ -1,42 +1,33 @@
 # Twelve Data Chart Workspace
 
-Chart live markets, ask what happened on a specific candle, and turn a trading idea into a screen or backtest. The chart, Twelve Analyst, and the agent API share the same candle evidence. A frozen view links the prices, indicator readings, drawings, and cutoff behind an answer together.
+A real-time market chart and research workspace built on Twelve Data. Traders can inspect candles, apply indicators, screen instruments and backtest strategies. HTTP and MCP interfaces expose the chart data to agents. [Live application](https://12data.sarthakshipsai.com/)
 
-**[Open the hosted workspace](https://12data.sarthakshipsai.com/)** · [Research Chat](https://12data.sarthakshipsai.com/research-chat.html) · [Benchmark](https://12data.sarthakshipsai.com/benchmark.html)
+## Stack and architecture
 
-An independent hackathon project built on Twelve Data. The chart engine is written from scratch in JavaScript and Canvas 2D.
+- **Frontend** — Vanilla JavaScript ES modules, CSS and a custom Canvas 2D renderer. The chart engine keeps candle storage and scale calculations independent of rendering and pointer input. It ships with TypeScript declarations.
+- **Market data** — A Node.js server loads history over REST, consumes Twelve Data WebSocket updates and streams changes to browsers over Server-Sent Events. The API key stays on the server.
+- **Research** — The strategy engine evaluates screening and backtest rules against historical candles. The optional Codex CLI handles free-form analyst questions. Hosted browser sessions have separate chart snapshots and research reports.
 
-## Judge walkthrough
+## Repository structure
 
-1. **Study and annotate.** In Charts, open **Twelve Analyst** and send `Plot EMA20 and mark the visible high and low.` Then send `Add RSI 14`. The EMA and marked levels appear on the price chart. RSI opens in its own pane. Select a closed candle to see the values and any recognized candle pattern at that point.
-2. **Inspect the viewport.** Scroll over the candles to zoom time, drag to pan, and drag the right-hand scale to change the price range. Use **Fit price** to reset the scale. Use **Save chart view** to capture a frozen window and its evidence from the same hosted workspace.
-3. **Run an equity screen.** Open **Research Chat → Screen** and enter `Nifty 500 stocks with LTP within 5% of their 52-week high and today's volume at least 1.5 times the 20-day average volume`. Review the two filters, then choose **Run screen**. On weekends and NSE holidays, choose **Use latest completed session** to request a dated result. Twelve Data lists NSE as an end-of-day feed. The report labels a published close, uses the previous 20 completed NSE sessions for average volume, and shows incomplete coverage when data or credits run out. The bundled NSE trading calendar covers 2025 and 2026.
-4. **Review the measurements.** Open **Benchmark** for the comparison with six other chart implementations and downloadable results. The first nonempty chart appeared in a median 155 ms at normal speed and 488 ms at 4× CPU throttling in controlled Chrome loopback runs. Device, network, and provider performance vary. [Methodology and reproduction](app/BENCHMARK.md)
-
-The hosted demo keeps each browser’s chart selection, snapshots, and run reports in its own workspace. Conversations and drafts are stored in that browser. Snapshots and full reports can expire from server memory.
+| Path | Purpose |
+| --- | --- |
+| [app/public/chart-engine/](app/public/chart-engine/) | Embeddable chart engine and public types |
+| [app/public/](app/public/) | Chart workspace, analyst, research and data tools |
+| [app/server.mjs](app/server.mjs) and [app/chart-service.mjs](app/chart-service.mjs) | HTTP routes, market history and live feeds |
+| [app/strategy-service.mjs](app/strategy-service.mjs) | Screening and backtest execution |
+| [app/test/](app/test/) and [app/bench/](app/bench/) | Regression tests, browser benchmarks and comparison workloads |
+| [twelve-data-docs/](twelve-data-docs/) | Provider endpoint catalog used by the application |
 
 ## Run locally
 
-Requires Node.js 22.12 or later. The app runs without installing npm packages.
+Use Node.js 22.12 or later. Create the local configuration from the repository root.
 
 ```sh
 cd app
 test -e .env || cp .env.example .env
-npm start
 ```
 
-Open [localhost:4182](http://127.0.0.1:4182/). Add your own Twelve Data key in **Data tools → Data connection**, or set `TWELVE_DATA_API_KEY` in the ignored `app/.env` before starting. Exchange access, live updates, and usage limits depend on the key’s plan. The standalone chart example uses a labeled integration fixture. Live charts and research in your checkout fetch market observations with your own key.
+Set `TWELVE_DATA_API_KEY` in `app/.env`, then run `npm start` from `app/`. The workspace listens at [localhost:4182](http://127.0.0.1:4182/). For free-form analyst replies, install the Codex CLI and authenticate with `codex login`.
 
-For optional free-form replies, install the Codex CLI, put `codex` on your PATH, and authenticate it locally with `codex login`. Built-in chart commands and supported screen and backtest plans run locally. [App setup and feature guide](app/README.md)
-
-## Code and interfaces
-
-| Area | Where to start |
-| --- | --- |
-| Canvas chart library and public TypeScript types | [chart-engine](app/public/chart-engine/) · [Embedding guide](app/CHART-LIBRARY.md) |
-| Twelve Data REST history and streaming adapters | [chart-service.mjs](app/chart-service.mjs) |
-| Deterministic research and NSE screening | [strategy-service.mjs](app/strategy-service.mjs) · [equity-high-volume.mjs](app/equity-high-volume.mjs) |
-| Chart and run evidence for local agents | [HTTP API](app/public/agent-api.json) · [Read-only MCP](app/MCP.md) |
-| Provider endpoint catalog | [Twelve Data catalog](twelve-data-docs/catalog.json) |
-
-From `app/`, run `npm test` for regressions, `npm run verify:review` for the reliability and fanout checks, and `npm run verify:release` for the staged production smoke test.
+Run `npm test` from `app/` for the regression suite. See the [chart API](app/CHART-LIBRARY.md), [MCP interface](app/MCP.md), [benchmark methodology](app/BENCHMARK.md) and [release instructions](app/README.md#run-the-local-production-release).

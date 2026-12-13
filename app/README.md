@@ -1,6 +1,6 @@
 # Run the workspace
 
-From this directory, start the development server with `npm start`. It listens on loopback port 4182. The [project guide](../README.md) covers connecting a market-data account, chart controls, research and optional analyst sign-in.
+From this directory, start the development server with `npm start`. It listens on loopback port 4182. The [project README](../README.md#run-locally) covers the Node.js version, market-data key and optional analyst sign-in.
 
 ## Run the local production release
 
