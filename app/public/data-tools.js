@@ -128,8 +128,8 @@ function openAgentApi() {
   modal("Agent API", `
     <p>Read the chart and research evidence agents use.</p>
     <nav class="actions" aria-label="Agent API reference">
+      <a class="raised" href="/developers.html">Developer reference</a>
       <a class="raised" href="/agent-api.json" target="_blank" rel="noopener">OpenAPI JSON ↗</a>
-      <a class="raised" href="https://github.com/sarthakshipsai/twelve-data-chart-workspace/blob/main/app/AGENT-API.md" target="_blank" rel="noopener">Developer guide ↗</a>
     </nav>
     <section class="agentApiSection" aria-labelledby="agentChartTitle">
       <h3 id="agentChartTitle">${snapshot ? "Saved chart" : "Current chart"}</h3>

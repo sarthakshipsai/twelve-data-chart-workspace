@@ -139,6 +139,7 @@ try {
     ["/", /<title>.*Chart workspace/i],
     ["/research-chat.html", /<title>.*Research Chat/i],
     ["/data.html", /<title>.*Data tools/i],
+    ["/developers.html", /<title>.*(?:API|Developer)/i],
   ]) {
     const html = await (await request(path, 200)).text();
     assert.match(html, title, path);
@@ -148,6 +149,7 @@ try {
   }
   for (const path of ["/replay.html", "/api/replay", "/examples/embed.html", "/examples/example-minute.json"])
     await request(path, 404);
+  assert.match(await (await request("/developer-reference.js", 200)).text(), /export const referenceSections/);
   assert.match(await (await request("/chart-engine/index.d.ts", 200)).text(), /export .*createChart/);
   assert.equal((await (await request("/api/v1/feed", 200)).json()).managed, false);
   assert.equal((await (await request("/api/account", 200)).json()).plan, "pro");
