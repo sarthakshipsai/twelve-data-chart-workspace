@@ -19,7 +19,7 @@ const serverFiles = [
   "strategy-metrics.mjs", "strategy-planner.mjs", "strategy-service.mjs",
 ];
 const browserFiles = [
-  "agent-api.json", "agent-workspace.js", "analyst-market.js", "analyst-annotations.js", "analyst-breakouts.js",
+  "agent-api.json", "analyst-market.js", "analyst-annotations.js", "analyst-breakouts.js",
   "analyst-evidence.css", "analyst-readings.js", "analyst-thread.js", "app.css",
   "benchmark.html", "benchmark.css", "benchmark.js", "benchmark-results.json",
   "browser-history.js", "research-history.js",

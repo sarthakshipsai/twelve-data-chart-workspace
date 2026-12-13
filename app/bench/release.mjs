@@ -150,7 +150,7 @@ try {
   }
   for (const path of ["/replay.html", "/api/replay", "/examples/embed.html", "/examples/example-minute.json"])
     await request(path, 404);
-  assert.match(await (await request("/agent-workspace.js", 200)).text(), /export function wireAgentWorkspace/);
+  await request("/agent-workspace.js", 404);
   assert.match(await (await request("/developer-reference.js", 200)).text(), /export const referenceSections/);
   assert.match(await (await request("/chart-engine/index.d.ts", 200)).text(), /export .*createChart/);
   assert.equal((await (await request("/api/v1/feed", 200)).json()).managed, false);

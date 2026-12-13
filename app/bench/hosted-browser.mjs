@@ -67,38 +67,57 @@ try {
   }, [path, body]);
   assert.equal((await call(a, "/api/v1/feed")).data.provider.symbol, "BTC/USD");
   assert.equal((await call(b, "/api/v1/feed")).data.provider.symbol, "ETH/USD");
-  await a.page.locator("#agentNav").click();
   const share = a.page.locator("#drawer");
-  const snapshotLink = await share.getByRole("link", { name: /Saved chart JSON/ }).getAttribute("href");
-  const snapshot = await call(a, snapshotLink);
-  assert.equal(snapshot.status, 200);
-  assert.equal(snapshot.data.symbol, "BTC/USD");
-  assert.ok(snapshot.data.candles.length > 0);
-  assert.equal((await call(b, snapshotLink)).status, 404);
+  async function saveView() {
+    const response = a.page.waitForResponse(response =>
+      new URL(response.url()).pathname === "/api/v1/snapshot" && response.status() === 201);
+    await a.page.locator("#agentNav").click();
+    return (await response).json();
+  }
 
-  await share.getByRole("link", { name: "Agent API", exact: true }).click();
-  const agentPanel = a.page.getByRole("main", { name: "Agent API" });
-  await agentPanel.waitFor();
-  assert.equal(await a.page.getByRole("dialog").count(), 0);
-  assert.equal(await a.page.getByRole("main").count(), 1);
-  await agentPanel.locator("#agentRequests").getByText("POST /api/v1/snapshot", { exact: true }).waitFor();
-  await a.page.setViewportSize({ width: 390, height: 844 });
-  assert.equal(await a.page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
-  await agentPanel.locator('#agentChartStatus[data-state="ready"]').waitFor();
-  assert.equal(await agentPanel.locator("#agentChartResponse code").textContent(), "");
-  assert.ok(await agentPanel.locator("#agentChartClose").textContent());
-  await agentPanel.getByText("BTC/USD · 5m", { exact: true }).waitFor();
-  assert.match(await agentPanel.locator("#agentChartRange").textContent(), /\bDubai\b/);
-  await agentPanel.getByText("View JSON response", { exact: true }).click();
-  await a.page.waitForFunction(() => document.querySelector("#agentChartResponse code").textContent.length > 0);
-  const visible = JSON.parse(await agentPanel.locator("#agentChartResponse pre").textContent());
-  assert.equal(visible.symbol, "BTC/USD");
-  assert.deepEqual(visible.candles, snapshot.data.candles);
-  assert.equal(visible.revision, snapshot.data.revision);
-  assert.equal(await a.page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
-  await agentPanel.getByText("View JSON response", { exact: true }).click();
-  await a.page.waitForFunction(() => document.querySelector("#agentChartResponse code").textContent === "");
-  await agentPanel.locator("#agentRequests").getByText("GET /api/v1/snapshots/{id}", { exact: true }).waitFor();
+
+  await saveView();
+  const chartURL = await share.getByRole("link", { name: /Open saved chart/ }).getAttribute("href");
+  await a.page.goto(chartURL);
+  await a.page.getByText("Saved chart view", { exact: true }).waitFor();
+  const saved = await saveView();
+  const raw = share.getByRole("link", { name: /Saved chart JSON/ });
+  assert.equal(await raw.getAttribute("href"), saved.url);
+  assert.equal(await raw.getAttribute("target"), "_blank");
+  const snapshot = await call(a, saved.url);
+  assert.equal(snapshot.status, 200);
+  assert.deepEqual(snapshot.data, saved.chart);
+  assert.ok(snapshot.data.candles.length > 0);
+  assert.equal((await call(b, saved.url)).status, 404);
+
+  async function openReference(navigate) {
+    const reads = [];
+    const record = request => {
+      const path = new URL(request.url()).pathname;
+      if (request.method() === "GET" && (path === "/api/v1/workspace" || path.startsWith("/api/v1/snapshots/")))
+        reads.push(path);
+    };
+    a.page.on("request", record);
+    try {
+      await navigate();
+      await a.page.waitForURL(origin + "/developers.html");
+      await a.page.getByRole("heading", { name: "Agent API reference", exact: true }).waitFor();
+      await a.page.waitForLoadState();
+      await a.page.setViewportSize({ width: 390, height: 844 });
+      assert.equal(await a.page.getByRole("dialog").count(), 0);
+      assert.deepEqual(reads, [], "Opening documentation does not read active or saved chart data");
+    } finally {
+      a.page.off("request", record);
+    }
+    await a.page.goBack();
+    await a.page.waitForURL(chartURL);
+  }
+
+  const reference = share.getByRole("link", { name: "Agent API", exact: true });
+  assert.equal(await reference.getAttribute("href"), "/developers.html");
+  await openReference(() => reference.click());
+  for (const query of ["", "?snapshot=" + saved.id])
+    await openReference(() => a.page.goto(origin + "/data.html" + query + "#agent-api"));
   assert.equal((await a.context.request.get(origin + "/agent-api.json")).status(), 200);
   const plan = (symbol) => ({ mode: "backtest", strategy: "channel", symbols: [symbol], interval: 1440, bars: 30, feeBps: 0 });
   const [first, second] = await Promise.all([call(a, "/api/v1/research/run", plan("BTC/USD")), call(b, "/api/v1/research/run", plan("ETH/USD"))]);

@@ -212,13 +212,13 @@
   border-bottom: 1px solid var(--line);
 }
 .developerIntro h1 {
-  max-width: 17ch;
   margin: 0;
   color: var(--text);
   font-size: clamp(35px, 5.25vw, 75px);
   font-weight: 670;
   line-height: 1.04;
   letter-spacing: -0.062em;
+  text-wrap: balance;
 }
 .developerIntro p {
   max-width: 51ch;
@@ -465,6 +465,5 @@
   .developerTheme { width: 44px; }
   .developerIntroActions { gap: 4px 13px; }
   .developerIntroActions a { min-height: 44px; }
-  .developerTitleBreak { display: none; }
   .developerFooter a:last-child { margin-inline-start: 0; }
 }

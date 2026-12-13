@@ -1,5 +1,4 @@
 import { api, esc, icon, logo, modal, marketDataMessage } from "./shared.js";
-import { wireAgentWorkspace } from "./agent-workspace.js";
 import { wireProvider } from "./explorer.js";
 import { tradingDates } from "./chart-tools.js";
 import { candleShape, candlePattern, candleSchedule, isNamedCandleShape } from "./candle-shape.js";
@@ -462,32 +461,18 @@ function loadDataTools() {
   });
 }
 
-const agentWorkspace = wireAgentWorkspace();
-const drawer = $("drawer");
-let showingAgent;
-
-// A pending provider request can finish after navigating away from Data tools.
-drawer.addEventListener("beforetoggle", event => {
-  if (event.newState === "open" && location.hash === "#agent-api") event.preventDefault();
-});
-
-function syncLinkedView(shouldFocus = false) {
-  const agent = location.hash === "#agent-api";
-  const title = $(agent ? "agentApiTitle" : "dataToolsTitle");
-  document.title = title.textContent + " · Twelve Data";
-  if (shouldFocus && agent !== showingAgent) title.focus({ preventScroll: true });
-  showingAgent = agent;
-  agentWorkspace.setActive(agent);
-  if (agent) {
-    if (drawer.open) drawer.close();
+function openLinkedDialog() {
+  if (location.hash === "#agent-api") {
+    $("drawer").close();
+    location.replace("/developers.html");
     return;
   }
-  loadDataTools();
   const target = { "#connection": "connection", "#explorer": "explorer" }[location.hash];
   if (target) $(target).click();
 }
 
-window.addEventListener("hashchange", () => syncLinkedView(true));
-window.addEventListener("pagehide", () => agentWorkspace.setActive(false));
-window.addEventListener("pageshow", () => agentWorkspace.setActive(location.hash === "#agent-api"));
-syncLinkedView();
+if (location.hash !== "#agent-api") {
+  loadDataTools();
+  window.addEventListener("hashchange", openLinkedDialog);
+  openLinkedDialog();
+}

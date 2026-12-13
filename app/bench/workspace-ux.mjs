@@ -541,7 +541,9 @@ try {
   const shareDialog = page.locator("#drawer[open]");
   await shareDialog.getByRole("button", { name: "Copy chart link" }).waitFor();
   assert.match(await shareDialog.getByRole("link", { name: /Saved chart JSON/ }).getAttribute("href"), /^\/api\/v1\/snapshots\//);
-  assert.match(await shareDialog.getByRole("link", { name: "Agent API" }).getAttribute("href"), /^\/data\.html\?snapshot=.+#agent-api$/);
+  assert.equal(
+    await shareDialog.getByRole("link", { name: "Agent API", exact: true }).getAttribute("href"), "/developers.html"
+  );
   await shareDialog.getByRole("button", { name: "Close dialog" }).click();
   await page.locator("#inspectToggle").press("ArrowLeft");
   assert.ok(await analyst.isVisible());

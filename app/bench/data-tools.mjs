@@ -183,11 +183,9 @@ async function verifyHostedProviderRecovery() {
     await accountStarted;
     await dialog.getByText("Checking the data connection…", { exact: true }).waitFor();
     await page.evaluate(() => { location.hash = "agent-api"; });
-    await page.getByRole("heading", { name: "Agent API", exact: true }).waitFor();
-    const accountLoaded = page.waitForResponse(response => new URL(response.url()).pathname === "/api/account");
+    await page.waitForURL(origin + "/developers.html");
     finishAccount.resolve();
-    await accountLoaded;
-    await page.waitForFunction(() => document.getElementById("mode").textContent === "Pro plan");
+    await page.getByRole("heading", { name: "Agent API reference", exact: true }).waitFor();
     assert.equal(await page.locator("dialog[open]").count(), 0);
   } finally {
     finishBootstrap.resolve();
@@ -196,8 +194,48 @@ async function verifyHostedProviderRecovery() {
   }
 }
 
-const workspaces = [
-  ["Charts", "/"],
+async function verifyAgentReference() {
+  const page = await context.newPage();
+  const apiRequests = [];
+  page.on("request", request => {
+    const path = new URL(request.url()).pathname;
+    if (path.startsWith("/api/")) apiRequests.push(path);
+  });
+  try {
+    await page.goto(origin + "/data.html");
+    await page.locator("#datasetTerms").waitFor();
+    await page.waitForFunction(() => document.getElementById("mode").textContent !== "Checking data connection…");
+    const link = page.getByRole("link", { name: "Agent API", exact: true });
+    assert.equal(await link.getAttribute("href"), "/developers.html");
+    assert.equal(await link.getAttribute("target"), null);
+    apiRequests.length = 0;
+    await link.click();
+    await page.waitForURL(origin + "/developers.html");
+    await page.getByRole("heading", { name: "Agent API reference", exact: true }).waitFor();
+    await page.getByRole("heading", { name: "Chart and snapshots", exact: true }).waitFor();
+    assert.equal(await page.locator("dialog").count(), 0);
+    assert.deepEqual(apiRequests, []);
+    await page.goBack();
+    await page.getByRole("heading", { name: "Data tools", exact: true }).waitFor();
+    await page.locator("#datasetTerms").waitFor();
+    await page.waitForFunction(() => document.getElementById("mode").textContent !== "Checking data connection…");
+
+    await page.goto(origin + "/developers.html#overview");
+    apiRequests.length = 0;
+    for (const suffix of ["#agent-api", "?snapshot=" + id + "#agent-api"]) {
+      await page.goto(origin + "/data.html" + suffix, { waitUntil: "commit" });
+      await page.waitForURL(origin + "/developers.html");
+      await page.getByRole("heading", { name: "Agent API reference", exact: true }).waitFor();
+      assert.deepEqual(apiRequests, [], "A legacy Agent API URL must not initialize the data workspace");
+      await page.goBack();
+      await page.waitForURL(origin + "/developers.html#overview");
+    }
+  } finally {
+    await page.close();
+  }
+}
+
+const workspaces = [  ["Charts", "/"],
   ["Research Chat", "/research-chat.html"],
   ["Data tools", "/data.html"],
   ["Benchmark", "/benchmark.html"],
@@ -636,6 +674,7 @@ try {
   }
 
   await verifyHostedProviderRecovery();
+  await verifyAgentReference();
 
   const focusLayouts = [];
   for (const [width, height] of [[320, 568], [568, 320], [1366, 768]])

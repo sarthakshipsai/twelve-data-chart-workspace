@@ -1913,8 +1913,7 @@ async function capture() {
         '" target="_blank" rel="noopener">Open saved chart ↗</a></div>' +
         '<p><a href="/api/v1/snapshots/' +
         encodeURIComponent(snap.id) +
-        '" target="_blank" rel="noopener">Saved chart JSON ↗</a> · <a href="/data.html?snapshot=' +
-        encodeURIComponent(snap.id) + '#agent-api">Agent API</a></p>' +
+        '" target="_blank" rel="noopener">Saved chart JSON ↗</a> · <a href="/developers.html">Agent API</a></p>' +
         '<p id="shareStatus" class="subtle" role="status" hidden></p>',
     );
     $("copy").onclick = async () => {

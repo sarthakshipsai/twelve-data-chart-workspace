@@ -117,147 +117,11 @@
 .dailyPricesScroll th { color: var(--muted); font-size: 11px; font-weight: 600; }
 .dailyPricesHint { display: none; }
 
-#agent-api:not(:target), body:has(> #agent-api:target) #data-tools { display: none; }
-#agent-api, #data-tools { scroll-margin-top: 128px; }
-
-.agentWorkspace {
-  padding: 0;
-  margin-block: clamp(23px, 5vh, 47px) 36px;
-}
-.agentWorkspace code { font: 500 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; }
-.agentHeading { margin-bottom: clamp(18px, 3vh, 25px); }
-.agentHeading h1 { margin: 9px 0 4px; font-size: clamp(31px, 4vw, 42px); }
-.agentHeading p { line-height: 1.5; max-width: 64ch; }
-.agentBack {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding-block: 2px;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 610;
-  text-decoration: none;
-}
-.agentBack:hover { color: var(--text); }
-.agentWorkspace :is(a, button, summary, pre):focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-
-.agentConsole {
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--panel);
-}
-.agentReader, .agentSidebar { min-width: 0; }
-.agentReader, .agentSidebar > section { padding: clamp(16px, 2.5vw, 25px); }
-.agentSidebar { border-inline-start: 1px solid var(--line); }
-.agentSectionHeading { margin-bottom: 16px; }
-.agentSectionHeading p { margin-top: 4px; font-size: 12px; }
-.agentEndpoint {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  padding: 10px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--lower);
-}
-.agentEndpoint > span {
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: var(--wash);
-  color: var(--blue);
-  font: 700 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-.agentEndpoint code, .agentRequests code, .agentOperations code { overflow-wrap: anywhere; }
-.agentChartActions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-#agentChartStatus { margin-top: 12px; overflow-wrap: anywhere; font-size: 13px; }
-#agentChartStatus[data-state="ready"] { color: var(--text); font-weight: 650; }
-#agentChartStatus[data-state="error"] { color: var(--loss-ink); }
-#agentChartRange, #agentCopyStatus { margin-top: 4px; font-size: 12px; }
-#agentChartStatus:empty, #agentCopyStatus:empty { display: block; margin: 0; }
-#agentChartSummary { margin: 12px 0 0; font-size: 12px; }
-#agentChartSummary > div:not([hidden]) {
-  display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
-  gap: 8px;
-  padding: 6px 0;
-  border-top: 1px solid var(--line);
-}
-#agentChartSummary dt { color: var(--muted); }
-#agentChartSummary dd { margin: 0; overflow-wrap: anywhere; }
-#agentChartRecovery { display: inline-block; margin-top: 8px; font-size: 12px; }
-#agentChartResponse { margin-top: 12px; }
-.agentWorkspace summary { padding-block: 6px; cursor: pointer; font-size: 12px; font-weight: 610; }
-.agentWorkspace summary:hover { color: var(--blue); }
-#agentChartResponse pre {
-  max-block-size: min(32vh, 26rem);
-  margin: 5px 0 0;
-  padding: 11px 12px;
-  overflow: auto;
-  overscroll-behavior-inline: contain;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--lower);
-}
-#agentChartResponse code { font-size: 11px; }
-
-#agentRequestsEmpty {
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--lower);
-  font-size: 12px;
-}
-.agentRequests, .agentOperations { list-style: none; padding: 0; margin: 0; }
-.agentRequests li {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 3px 10px;
-  padding-block: 8px;
-  font-size: 12px;
-}
-.agentRequests li:first-child { padding-top: 0; }
-.agentRequests li:last-child { padding-bottom: 0; }
-.agentRequests li + li { border-top: 1px solid var(--line); }
-.agentRequests li > div { min-width: 0; }
-.agentRequests code, .agentOperations code { display: block; color: var(--muted); font-size: 11px; }
-.agentRequestOutcome { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
-.agentRequestOutcome[data-outcome="error"] { color: var(--loss-ink); }
-
-.agentReference { border-top: 1px solid var(--line); }
-.agentReference nav {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 3px 18px;
-  margin: 7px 0 5px;
-}
-.agentReference h2 { font-size: 16px; }
-.agentReference nav a, .agentOperations a { font-size: 12px; font-weight: 580; text-decoration: none; }
-.agentReference nav a:hover, .agentOperations a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.agentOperations { padding-inline-start: 12px; }
-.agentOperations li + li { border-top: 1px solid var(--line); }
-.agentOperations a {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 2px 12px;
-  padding-block: 6px;
-}
-
 @media (max-width: 655px) {
   .dataToolsPage { width: calc(100% - 28px); }
   .dataPageHeading { margin-bottom: 16px; }
   .dataWorkspace { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .dataPicker h2 { margin-bottom: 12px; }
-  .agentWorkspace { margin-block-start: 18px; }
-  .agentConsole { grid-template-columns: minmax(0, 1fr); }
-  .agentSidebar { border-inline-start: 0; border-top: 1px solid var(--line); }
-  .agentSectionHeading { margin-bottom: 12px; }
-  #agentChartResponse pre { max-block-size: min(40vh, 26rem); }
 }
 
 @media (max-width: 440px) {
@@ -266,7 +130,5 @@
 
 @media (any-pointer: coarse) {
   .dataToolsPage button, .dataConnection > a { min-height: 44px; }
-  .agentWorkspace :is(a, summary) { min-height: 40px; }
-  .agentWorkspace a { align-content: center; }
   .marketPresets button { min-height: 36px; }
 }
