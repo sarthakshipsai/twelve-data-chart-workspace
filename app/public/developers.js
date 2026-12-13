@@ -44,12 +44,15 @@ function tintJson(value) {
 
 function codePane(label, format, value) {
   const text = typeof value === "string" ? value : JSON.stringify(value, null, 2);
-  const code = /^\s*(?:\{|\[)/.test(text) ? tintJson(text) : esc(text);
+  const code = text.startsWith("event: ")
+    ? text.split("\n").map((line) => line.startsWith("data: ") ? "data: " + tintJson(line.slice(6)) : esc(line)).join("\n")
+    : /^\s*(?:\{|\[)/.test(text) ? tintJson(text) : esc(text);
   return `<figure class="developerCodePane">
     <figcaption><span class="developerCodeLabel">${esc(label)} <small>${esc(format)}</small></span>
       <button type="button" class="developerCopy" aria-label="Copy ${esc(label.toLowerCase())}">${copyIcon}<span>Copy</span></button>
     </figcaption>
-    <pre tabindex="0" aria-label="${esc(label)} code"><code>${code}</code></pre>
+    <p class="developerCopyHint" hidden></p>
+    <pre tabindex="-1" aria-label="${esc(label)} code"><code>${code}</code></pre>
   </figure>`;
 }
 
@@ -99,8 +102,11 @@ content.innerHTML = documents.slice(1).map(({ id, title, summary, notes, operati
 </section>`).join("");
 
 navigation.innerHTML = documents.map(({ id, title, operations }) => `<li id="nav-${id}">
-  <a href="#${id}">${esc(title)}</a>
-  ${operations.length ? `<ul class="developerOperationLinks" hidden>${operations.map(({ id, method, path, title }) => `<li id="nav-${id}">
+  <div class="developerTopicRow">
+    <a href="#${id}">${esc(title)}</a>
+    ${operations.length ? `<button type="button" class="developerTopicToggle" aria-label="Endpoints for ${esc(title)}" aria-expanded="false" aria-controls="nav-${id}-endpoints">${icon("chev")}</button>` : ""}
+  </div>
+  ${operations.length ? `<ul id="nav-${id}-endpoints" class="developerOperationLinks" hidden>${operations.map(({ id, method, path, title }) => `<li id="nav-${id}">
     <a href="#${id}" title="${esc(`${method} ${path}`)}">${methodBadge(method)} <span>${esc(title ?? path.replace(/^\/api\/v1/, ""))}</span></a>
   </li>`).join("")}</ul>` : ""}
 </li>`).join("");
@@ -111,16 +117,19 @@ function navigationItem({ id, title, method, path }) {
     id,
     target: document.getElementById(id),
     row,
-    link: row.firstElementChild,
+    link: row.querySelector("a"),
     terms: [title, method, path].filter(Boolean).join(" ").toLowerCase(),
   };
 }
 
 const groups = documents.map((section) => ({
   ...navigationItem(section),
+  toggle: document.querySelector(`[aria-controls="nav-${section.id}-endpoints"]`),
+  endpointList: document.getElementById(`nav-${section.id}-endpoints`),
   operations: section.operations.map(navigationItem),
 }));
 const destinations = groups.flatMap((group) => [group, ...group.operations]);
+const expandedTopics = new Map();
 let activeItem;
 let activeGroup;
 
@@ -136,13 +145,16 @@ function updateNavigation() {
       item.row.hidden = !match;
       operationMatches ||= match;
     }
-    if (group.operations.length) {
-      group.row.lastElementChild.hidden = words.length ? !operationMatches : group !== activeGroup;
+    if (group.endpointList) {
+      const expanded = words.length ? operationMatches : (expandedTopics.get(group) ?? group === activeGroup);
+      group.endpointList.hidden = !expanded;
+      group.toggle.hidden = words.length > 0;
+      group.toggle.setAttribute("aria-expanded", String(expanded));
     }
     group.row.hidden = !groupMatches && !operationMatches;
     found ||= !group.row.hidden;
   }
-  noMatches.hidden = found;
+  noMatches.textContent = found ? "" : "No matching topics or endpoints.";
 }
 
 function selectDestination(item) {
@@ -175,14 +187,20 @@ function trackScroll() {
       current = item;
     }
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
-      current = destinations.at(-1);
+      const linked = destinationFromHash();
+      const top = linked?.target.getBoundingClientRect().top;
+      current = top >= header.offsetHeight && top < innerHeight ? linked : destinations.at(-1);
     }
     selectDestination(current);
   });
 }
 
+function destinationFromHash() {
+  return destinations.find(({ id }) => `#${id}` === location.hash);
+}
+
 function syncHash(scrollToHash = false) {
-  const item = destinations.find(({ id }) => `#${id}` === location.hash);
+  const item = destinationFromHash();
   if (!item) return trackScroll();
   selectDestination(item);
   if (scrollToHash) requestAnimationFrame(() => item.target.scrollIntoView());
@@ -208,37 +226,75 @@ themeButton.addEventListener("click", () => {
 });
 
 const feedback = new WeakMap();
+let copyStatusTimer;
+
+function selectCode(code) {
+  const selected = getSelection();
+  if (!selected) return false;
+  code.parentElement.focus({ preventScroll: true });
+  const range = document.createRange();
+  range.selectNodeContents(code);
+  selected.removeAllRanges();
+  selected.addRange(range);
+  return selected.toString() === code.textContent;
+}
+
 content.addEventListener("click", async (event) => {
   const button = event.target.closest(".developerCopy");
   if (!button) return;
-  const code = button.closest("figure").querySelector("code");
+  const figure = button.closest("figure");
+  const code = figure.querySelector("code");
+  const hint = figure.querySelector(".developerCopyHint");
   let label = "Copied";
   let message = "Copied to clipboard.";
   try {
     await navigator.clipboard.writeText(code.textContent);
   } catch {
-    const range = document.createRange();
-    range.selectNodeContents(code);
-    const selected = getSelection();
-    selected.removeAllRanges();
-    selected.addRange(range);
-    label = "Selected";
-    message = "Code selected. Use your copy shortcut.";
+    const selected = selectCode(code);
+    label = selected ? "Selected" : "Copy";
+    message = selected ? "Code selected. Use your device’s copy command." : "Copy is unavailable. Select the code and copy it manually.";
   }
   clearTimeout(feedback.get(button));
+  clearTimeout(copyStatusTimer);
+  const copied = label === "Copied";
+  hint.hidden = copied;
+  hint.textContent = copied ? "" : message;
+  button.dataset.copied = String(copied);
   button.lastElementChild.textContent = label;
   copyStatus.textContent = message;
   feedback.set(button, setTimeout(() => {
+    delete button.dataset.copied;
     button.lastElementChild.textContent = "Copy";
-    if (copyStatus.textContent === message) copyStatus.textContent = "";
-  }, 2500));
+    hint.hidden = true;
+    hint.textContent = "";
+  }, copied ? 2500 : 8000));
+  copyStatusTimer = setTimeout(() => { copyStatus.textContent = ""; }, 2500);
 });
 
 navigation.addEventListener("click", (event) => {
+  const toggle = event.target.closest(".developerTopicToggle");
+  if (toggle) {
+    const group = groups.find((group) => group.toggle === toggle);
+    expandedTopics.set(group, toggle.getAttribute("aria-expanded") === "false");
+    updateNavigation();
+    return;
+  }
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   if (event.target.closest("a") && compactLayout.matches) contents.open = false;
 });
 search.addEventListener("input", updateNavigation);
+search.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" || !search.value.trim()) return;
+  const match = navigation.querySelector(".developerOperationLinks:not([hidden]) > li:not([hidden]) a")
+    ?? navigation.querySelector(".developerLinks > li:not([hidden]) .developerTopicRow a");
+  match?.click();
+});
+contents.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && compactLayout.matches && contents.open && !(event.target === search && search.value)) {
+    contents.open = false;
+    contentsSummary.focus();
+  }
+});
 compactLayout.addEventListener("change", onLayoutChange);
 window.addEventListener("scroll", trackScroll, { passive: true });
 window.addEventListener("resize", trackScroll);

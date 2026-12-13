@@ -5,11 +5,17 @@ export function wireProvider({
   modal,
   esc,
   icon,
+  isActive,
+  onCatalog,
   onPlan,
 }) {
   const $ = (id) => document.getElementById(id);
-  let plan = { plan: "loading" },
+  const hostedPage = document.querySelector('meta[name="td-hosted-workspace"]') !== null;
+  const drawer = $("drawer");
+  let plan = { plan: "loading", hosted: hostedPage },
+    accountCheck,
     catalog,
+    catalogRequest,
     requestId = 0;
   const name = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   const levels = {
@@ -28,26 +34,49 @@ export function wireProvider({
       levels[["venture", "enterprise"].includes(plan.plan) ? p.at(-1) : p[0]]
     );
   }
-  async function refresh() {
-    try {
-      plan = await api("/api/account?cached=1");
-    } catch {
-      plan = { plan: "unverified" };
-    }
-    onPlan(plan);
+  function refresh() {
+    accountCheck ??= api("/api/account?cached=1", undefined, AbortSignal.timeout(10000))
+      .then((account) => {
+        plan = { ...account, plan: account?.plan || "unverified", hosted: hostedPage || plan.hosted || account?.hosted };
+      }, () => {
+        plan = { plan: "unverified", hosted: hostedPage || plan.hosted };
+      })
+      .then(() => onPlan(plan))
+      .finally(() => { accountCheck = undefined; });
+    return accountCheck;
   }
   const ready = refresh();
+
+  function loadCatalog() {
+    if (catalog) return Promise.resolve(catalog);
+    catalogRequest ??= api("/api/catalog", undefined, AbortSignal.timeout(10000))
+      .then((entries) => {
+        onCatalog(entries);
+        catalog = entries;
+        return entries;
+      })
+      .finally(() => { catalogRequest = undefined; });
+    return catalogRequest;
+  }
   $("connection").innerHTML = icon("settings") + "<span>Data connection</span>";
   $("explorer").innerHTML = icon("code") + "<span>API explorer</span>";
-  $("drawer").addEventListener("close", () => {
+  drawer.addEventListener("close", () => {
     requestId++;
     $("dialogBody").onclick = null;
     const password = $("newKey");
     if (password) password.value = "";
   });
+  function awaitingDialog(title, message) {
+    modal(title, '<p id="providerDialogStatus" role="status">' + esc(message) + "</p>");
+    const loading = $("providerDialogStatus");
+    return () => drawer.open && loading.isConnected && isActive();
+  }
   function showConnection() {
     if (plan.hosted) {
-      modal("Data connection", "<p>This hosted workspace uses a server-managed Twelve Data connection.</p>");
+      const retry = plan.plan === "unverified";
+      modal("Data connection", "<p>This hosted workspace uses a server-managed Twelve Data connection.</p>" +
+        (retry ? '<p role="status">Connection status is unavailable.</p><button type="button" id="retryAccount" class="raised">Retry connection check</button>' : ""));
+      if (retry) $("retryAccount").onclick = () => void openConnection(true);
       return;
     }
     modal(
@@ -75,7 +104,7 @@ export function wireProvider({
         plan = await request();
         newKey.value = "";
         onPlan(plan);
-        if (form.isConnected && $("drawer").open) {
+        if (form.isConnected && drawer.open && isActive()) {
           showConnection();
           $("dismiss").focus();
         }
@@ -88,29 +117,38 @@ export function wireProvider({
     }
     form.onsubmit = (e) => {
       e.preventDefault();
-      if (!save.disabled) void updatePlan(() => api("/api/key", { key: newKey.value.trim() }), "The key could not be verified. Check the key and data allowance.");
+      if (!save.disabled) void updatePlan(() => api("/api/key", { key: newKey.value.trim() }, AbortSignal.timeout(15000)), "The key could not be verified. Check the key and data allowance.");
     };
-    if (verify) verify.onclick = () => void updatePlan(() => api("/api/account"), "The current key could not be verified.");
+    if (verify) verify.onclick = () => void updatePlan(() => api("/api/account", undefined, AbortSignal.timeout(15000)), "The current key could not be verified.");
   }
-  $("connection").onclick = async () => {
-    await ready;
-    showConnection();
-  };
-  $("explorer").onclick = async () => {
-    await ready;
+  async function openConnection(recheck = false) {
+    if (!isActive()) return;
+    const isCurrent = awaitingDialog("Data connection", "Checking the data connection…");
+    await (recheck ? refresh() : (accountCheck ?? ready));
+    if (isCurrent()) showConnection();
+  }
+  $("connection").onclick = () => void openConnection();
+
+  async function openExplorer() {
+    if (!isActive()) return;
+    const isCurrent = awaitingDialog("API explorer", "Loading the endpoint catalog…");
     try {
-      catalog ??= await api("/api/catalog");
-    } catch (e) {
-      modal("API explorer", "<p>" + esc(e.message) + "</p>");
+      await Promise.all([loadCatalog(), accountCheck ?? ready]);
+    } catch {
+      if (!isCurrent()) return;
+      modal("API explorer", '<p role="status">The endpoint catalog could not be loaded.</p><button type="button" id="retryCatalog" class="raised">Retry loading endpoints</button>');
+      $("retryCatalog").onclick = () => void openExplorer();
       return;
     }
+    if (!isCurrent()) return;
+    const availability = plan.plan === "unverified" ? "Plan unavailable" : esc(name(plan.plan)) + " plan";
     modal(
       "API explorer",
       '<div class="sourceBar"><span class="subtle">' +
         catalog.length +
         " REST operations · " +
-        esc(name(plan.plan)) +
-        ' plan</span><button id="streamTab" class="raised">WebSocket</button></div><label for="routeSearch">Find an endpoint</label><input id="routeSearch" type="search" placeholder="Search by route, title or section"><select id="routes" aria-label="Endpoint"></select><div id="spec"></div>',
+        availability +
+        '</span><button id="streamTab" class="raised">WebSocket</button></div><label for="routeSearch">Find an endpoint</label><input id="routeSearch" type="search" placeholder="Search by route, title or section"><select id="routes" aria-label="Endpoint"></select><div id="spec"></div>',
     );
     const context = new URLSearchParams(location.search);
     const target = context.get("route") || "/quote";
@@ -266,12 +304,13 @@ export function wireProvider({
     $("routes").onchange = draw;
     $("routeSearch").oninput = choices;
     choices();
-  };
+  }
+  $("explorer").onclick = () => void openExplorer();
   function streamDialog() {
     modal(
       "Price stream",
       '<p>Market Charts shares one upstream subscription across chart viewers and agents. Open Feed settings on the chart to connect a symbol and inspect the streaming candles.</p><a class="raised" href="/">Open market charts</a>',
     );
   }
-  return { ready, canAccess: access };
+  return { loadCatalog, canAccess: access, accountChecked: () => plan.plan !== "loading" };
 }

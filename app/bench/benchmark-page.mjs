@@ -23,13 +23,19 @@ try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, serviceWorkers: "block" });
   page.setDefaultTimeout(5000);
   page.on("pageerror", e => errors.push(e.message));
-  let failOnce = true;
+  let reportRequests = 0, pageLoads = 0;
   await page.route("**/*", async route => {
     const url = new URL(route.request().url());
     if (url.origin !== origin || url.pathname.startsWith("/api/")) { outside.push(url.pathname); return route.abort(); }
-    if (url.pathname === "/benchmark-results.json" && failOnce) {
-      failOnce = false;
-      return route.fulfill({ status: 503, json: { error: "Unavailable" } });
+    if (url.pathname === "/benchmark.html") pageLoads++;
+    if (url.pathname === "/benchmark-results.json") {
+      reportRequests++;
+      if (reportRequests === 1) return route.abort("internetdisconnected");
+      if (reportRequests === 2) {
+        const incomplete = structuredClone(report);
+        delete incomplete.comparison.runs[0].result.singleUp;
+        return route.fulfill({ json: incomplete });
+      }
     }
     const file = new URL(url.pathname.slice(1), publicRoot);
     assert.ok(file.href.startsWith(publicRoot.href));
@@ -37,9 +43,14 @@ try {
     catch { return route.fulfill({ status: 404 }); }
   });
   await page.goto(origin + "/benchmark.html");
-  await page.getByRole("button", {name:"Retry"}).click();
+  const retry = page.getByRole("button", {name:"Retry"});
+  await retry.click();
+  await retry.waitFor();
+  assert.equal(await page.locator("#measurements").isHidden(), true, "Incomplete data must show recovery before opening a tab");
+  await retry.click();
   const metrics = page.getByRole("group", { name:"Comparison metric" });
   await metrics.waitFor();
+  assert.equal(pageLoads, 1, "Retry fetches measurements in place");
   for (const [label, read] of Object.entries(metricValue)) {
     const button = metrics.getByRole("button", { name: label, exact:true });
     await button.focus();

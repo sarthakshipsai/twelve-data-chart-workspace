@@ -42,26 +42,33 @@ function median(values) {
   const middle = Math.floor(sorted.length / 2);
   return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
 }
-function renderComparison(report, active) {
+function comparisonStats(report, active) {
   const metric = metrics[active];
+  const opening = active === "open";
+  const series = opening ? report.comparison.opening : report.comparison;
+  return Object.entries(engines).map(([id, entry]) => {
+    const results = series.runs.filter(run => run.name === id).map(run => run.result);
+    const values = results.map(metric.read);
+    const details = metric.detail ? results.map(metric.detail[1]) : [];
+    if (values.length < 2 || ![...values, ...details].every(v => Number.isFinite(v) && v >= 0))
+      throw Error("Missing benchmark observations");
+    const summarize = observations => opening ? fmt(median(observations)) : formatRange(observations);
+    const detail = metric.detail ? metric.detail[0] + " · " + summarize(details) : "";
+    return { id, entry, results, value: summarize(values), detail, bar: opening ? median(values) : Math.max(...values) };
+  }).sort((a, b) => a.bar - b.bar);
+}
+
+function renderComparison(report, active, stats) {
   const opening = active === "open";
   const series = opening ? report.comparison.opening : report.comparison;
   byId("valueHeading").textContent = opening ? "Median (ms)" : "Milliseconds";
   byId("metricNote").textContent = opening
     ? "Median of " + series.environment.repetitions + " fresh page loads per engine, with balanced run order."
     : "Ranges span two runs in reverse order. Bars show the slower result.";
-  byId("metricDescription").textContent = metric.hint;
+  byId("metricDescription").textContent = metrics[active].hint;
   for (const button of byId("metricChoice").querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(button.dataset.metric === active));
   }
-  const stats = Object.entries(engines).map(([id, entry]) => {
-    const results = series.runs.filter(run => run.name === id).map(run => run.result);
-    const values = results.map(metric.read);
-    if (values.length < 2 || !values.every(v => Number.isFinite(v) && v >= 0)) throw Error("Missing benchmark observations");
-    const summarize = observations => opening ? fmt(median(observations)) : formatRange(observations);
-    const detail = metric.detail ? metric.detail[0] + " · " + summarize(results.map(metric.detail[1])) : "";
-    return { id, entry, results, value: summarize(values), detail, bar: opening ? median(values) : Math.max(...values) };
-  });
   byId("openingSummary").hidden = !opening;
   if (opening) {
     const local = stats.find(s => s.id === "local"), reference = stats.find(s => s.id === "uplot");
@@ -84,7 +91,6 @@ function renderComparison(report, active) {
         " ms, compared with " + fmt(median(baseline)) + " ms before the engine change.";
     }
   }
-  stats.sort((a, b) => a.bar - b.bar);
   const scale = Math.max(...stats.map(s => s.bar), 0.001);
   byId("engineRows").innerHTML = stats.map(({id, entry: [name, url], value, detail, bar}) => {
     const version = id === "local" ? "Workspace · custom Canvas" : report.comparison.environment.libraries[id];
@@ -110,24 +116,33 @@ function renderWorkspace(report, rate) {
 }
 async function openReport() {
   const status = byId("reportStatus");
+  status.hidden = false;
+  status.textContent = "Loading measurements…";
   try {
-    const report = await api("/benchmark-results.json");
+    const report = await api("/benchmark-results.json", undefined, AbortSignal.timeout(15_000));
+    const comparisons = new Map(Object.keys(metrics).map(key => [key, comparisonStats(report, key)]));
+    for (const button of byId("cpuChoice").querySelectorAll("[data-rate]")) {
+      const results = report.workspace.runs[button.dataset.rate];
+      if (!operations.every(([key]) => [results[key]?.median, results[key]?.p95].every(value => Number.isFinite(value) && value >= 0)))
+        throw Error("Missing workspace observations");
+    }
     const env = report.comparison.environment;
     const date = new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", year:"numeric", timeZone:"Asia/Dubai"}).format(new Date(report.date + "T12:00:00Z"));
     byId("benchEnvironment").textContent = date + " · " + env.cpu + " · " + env.memoryGiB + " GB · Chrome " + env.browser;
-    for (const [key, metric] of Object.entries(metrics)) {
+    byId("metricChoice").replaceChildren();
+    for (const [key, stats] of comparisons) {
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = metric.label;
+      button.textContent = metrics[key].label;
       button.dataset.metric = key;
-      button.onclick = () => renderComparison(report, key);
+      button.onclick = () => renderComparison(report, key, stats);
       byId("metricChoice").append(button);
     }
     byId("cpuChoice").onclick = event => {
       const button = event.target.closest("[data-rate]");
       if (button) renderWorkspace(report, button.dataset.rate);
     };
-    renderComparison(report, "open");
+    renderComparison(report, "open", comparisons.get("open"));
     renderWorkspace(report, "1x");
     byId("measurements").hidden = false;
     status.hidden = true;
@@ -135,8 +150,9 @@ async function openReport() {
     status.textContent = "The saved measurements could not be loaded. ";
     const retry = document.createElement("button");
     retry.className = "smallBtn";
+    retry.type = "button";
     retry.textContent = "Retry";
-    retry.onclick = () => location.reload();
+    retry.onclick = openReport;
     status.append(retry);
   }
 }

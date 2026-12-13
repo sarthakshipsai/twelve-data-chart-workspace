@@ -20,6 +20,7 @@ const context = await browser.newContext({
 context.setDefaultTimeout(5000);
 const upstream = [], runRequests = [], chatRequests = [], planRequests = [], errors = [];
 const reports = new Map();
+let interruptReport;
 let releaseFirstRun;
 const firstRunGate = new Promise((resolve) => { releaseFirstRun = resolve; });
 const screenId = "11111111-1111-4111-8111-111111111111";
@@ -122,7 +123,12 @@ await context.route("**/*", async (route) => {
     return route.fulfill({ status: 201, json: result });
   }
   if (url.pathname.startsWith("/api/v1/research/runs/")) {
-    const run = reports.get(url.pathname.split("/").at(-1));
+    const id = url.pathname.split("/").at(-1);
+    if (interruptReport === id) {
+      interruptReport = undefined;
+      return route.abort("internetdisconnected");
+    }
+    const run = reports.get(id);
     return run
       ? route.fulfill({ json: run })
       : route.fulfill({ status: 404, json: { error: "This research run has expired." } });
@@ -473,6 +479,17 @@ try {
   });
   assert.ok(contrast.contrast >= 4.5, "Selected symbol needs accessible text contrast in light mode: " + JSON.stringify(contrast));
   await screenshot("mobile-report");
+
+  interruptReport = screenId;
+  await page.reload();
+  const reportStatus = page.locator("#researchReportStatus");
+  await reportStatus.getByText(/could not be loaded.*saved figures/i).waitFor();
+  await report.getByRole("heading", { name: "Donchian breakout" }).waitFor();
+  assert.equal(await report.locator("canvas").count(), 0);
+  assert.equal(new URL(page.url()).searchParams.get("run"), screenId);
+  await button("Retry report").tap();
+  await reportStatus.waitFor({ state: "hidden" });
+  await report.locator("canvas").first().waitFor();
 
   reports.delete(screenId);
   await page.reload();

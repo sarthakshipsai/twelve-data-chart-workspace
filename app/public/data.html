@@ -24,14 +24,14 @@
       <nav class="topNav" aria-label="Workspace"><a href="/">Charts</a><a href="/research-chat.html">Research Chat</a><a href="/data.html" class="active" aria-current="page">Data tools</a><a href="/benchmark.html">Benchmark</a></nav>
       <div class="topRight"><button type="button" class="iconButton" id="theme" title="Switch theme" aria-label="Switch theme"></button></div>
     </header>
-    <main class="dataToolsPage">
+    <main id="data-tools" class="dataToolsPage">
       <div class="dataPageHeading">
-        <h1>Data tools</h1>
+        <h1 id="dataToolsTitle" tabindex="-1">Data tools</h1>
         <p>Explore prices, company financials and fund holdings by instrument.</p>
         <div class="dataConnection">
           <button id="connection" class="raised" type="button">Data connection</button>
           <button id="explorer" class="raised" type="button">API explorer</button>
-          <button id="agentApi" class="raised" type="button">Agent API</button>
+          <a id="agentApi" class="raised" href="#agent-api">Agent API</a>
           <span id="mode" role="status">Checking data connection…</span>
         </div>
       </div>
@@ -62,6 +62,67 @@
           </form>
           <p id="datasetStatus" role="status"></p><div id="datasetResult" aria-busy="false"></div>
         </section>
+      </div>
+    </main>
+    <main id="agent-api" class="dataToolsPage agentWorkspace" aria-labelledby="agentApiTitle">
+      <header class="agentHeading">
+        <a class="agentBack" href="#data-tools" aria-label="Back to Data tools"><span aria-hidden="true">←</span> Data tools</a>
+        <h1 id="agentApiTitle" tabindex="-1">Agent API</h1>
+        <p>Read the chart evidence agents use and review workspace API requests.</p>
+      </header>
+
+      <div class="agentConsole">
+        <section class="agentReader" aria-labelledby="agentChartTitle">
+          <header class="agentSectionHeading">
+            <h2 id="agentChartTitle">Current chart</h2>
+            <p id="agentChartIntro">Read the last visible chart range in this workspace.</p>
+          </header>
+          <div class="agentEndpoint"><span>GET</span><code id="agentChartPath">/api/v1/workspace</code></div>
+          <div class="agentChartActions">
+            <button class="primary" id="readAgentChart" type="button">Refresh chart</button>
+            <button class="raised" id="copyAgentChart" type="button" hidden>Copy JSON</button>
+          </div>
+          <p id="agentChartStatus" role="status"></p>
+          <p id="agentChartRange" hidden></p>
+          <dl id="agentChartSummary" hidden>
+            <div hidden><dt>Latest visible close</dt><dd id="agentChartClose"></dd></div>
+            <div hidden><dt>Active studies</dt><dd id="agentChartStudies"></dd></div>
+          </dl>
+          <a id="agentChartRecovery" hidden></a>
+          <p id="agentCopyStatus" role="status"></p>
+          <details id="agentChartResponse" hidden>
+            <summary>View JSON response</summary>
+            <pre tabindex="0" aria-label="Chart JSON response"><code></code></pre>
+          </details>
+        </section>
+
+        <div class="agentSidebar">
+          <section class="agentActivity" aria-labelledby="agentActivityTitle">
+            <header class="agentSectionHeading">
+              <h2 id="agentActivityTitle">Recent requests</h2>
+              <p>Workspace API activity from this tab.</p>
+            </header>
+            <p id="agentRequestsEmpty">No requests recorded yet.</p>
+            <ul id="agentRequests" class="agentRequests"></ul>
+          </section>
+          <section class="agentReference" aria-labelledby="agentReferenceTitle">
+            <h2 id="agentReferenceTitle">API reference</h2>
+            <nav aria-label="Agent API reference">
+              <a href="/developers.html">Developer reference <span aria-hidden="true">→</span></a>
+              <a href="/agent-api.json">OpenAPI JSON <span aria-hidden="true">→</span></a>
+            </nav>
+            <details>
+              <summary>Common API operations</summary>
+              <ul class="agentOperations">
+                <li><a href="/developers.html#chart-get-workspace"><span>Read the visible chart</span><code>GET /api/v1/workspace</code></a></li>
+                <li><a href="/developers.html#chart-post-snapshot"><span>Capture a chart view</span><code>POST /api/v1/snapshot</code></a></li>
+                <li><a href="/developers.html#chart-get-snapshots-id"><span>Read a saved chart</span><code>GET /api/v1/snapshots/{id}</code></a></li>
+                <li><a href="/developers.html#patterns-post-pattern-scan"><span>Scan chart patterns</span><code>POST /api/v1/pattern-scan</code></a></li>
+                <li><a href="/developers.html#backtest-post-research-run"><span>Run a backtest</span><code>POST /api/v1/research/run</code></a></li>
+              </ul>
+            </details>
+          </section>
+        </div>
       </div>
     </main>
     <dialog id="drawer" aria-labelledby="dialogTitle"><div class="dialogTop"><h2 id="dialogTitle"></h2><button id="dismiss" class="iconButton" aria-label="Close dialog"></button></div><div id="dialogBody"></div></dialog>

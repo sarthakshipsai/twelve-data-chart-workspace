@@ -7,12 +7,12 @@ import { aggregate } from "../chart-service.mjs";
 import { priceFormatter } from "../public/price-format.js";
 import { catalog } from "../provider.mjs";
 
-const fixtureConnectionValue = "fixture-".repeat(4);
 const { chromium, webkit } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || "playwright");
 const root = new URL("../public/", import.meta.url);
 const origin = "http://127.0.0.1:4197";
 const id = "11111111-1111-4111-8111-111111111111";
 const focusedId = "22222222-2222-4222-8222-222222222222";
+const fixtureConnectionValue = "fixture-".repeat(4);
 const recording = JSON.parse(await readFile(new URL("examples/example-minute.json", root)));
 const candles = recording.candles.slice(-60).map((bar) => ({ ...bar, complete: true }));
 const last = candles.at(-1);
@@ -95,6 +95,106 @@ await context.route("**/*", async (route) => {
     return route.fulfill({ status: 404 });
   }
 });
+
+async function verifyHostedProviderRecovery() {
+  const page = await context.newPage();
+  const dialog = page.getByRole("dialog");
+  const finishBootstrap = Promise.withResolvers();
+  const finishAccount = Promise.withResolvers();
+  let accountStatus = 503, catalogStatus = 200, holdAccount = false, sessionReads = 0;
+  try {
+    await page.addInitScript(() => {
+      if (!location.search.includes("locked-session")) return;
+      const timeout = AbortSignal.timeout.bind(AbortSignal);
+      AbortSignal.timeout = ms => timeout(ms === 15000 ? 180 : ms);
+      void navigator.locks.request("td-hosted-workspace", () => new Promise(resolve => {
+        window.releaseWorkspaceLock = () => {
+          AbortSignal.timeout = timeout;
+          resolve();
+        };
+      }));
+    });
+    await page.route(url => url.origin === origin && url.pathname === "/data.html", async route => {
+      const html = await readFile(new URL("data.html", root), "utf8");
+      return route.fulfill({
+        contentType: "text/html",
+        body: html.replace("<head>", '<head><meta name="td-hosted-workspace" content="1">'),
+      });
+    });
+    await page.route(origin + "/api/v1/workspace/session", async route => {
+      ++sessionReads;
+      await finishBootstrap.promise;
+      return route.fulfill({ json: { ready: true } });
+    });
+    await page.route(url => url.origin === origin && url.pathname === "/api/account", async route => {
+      if (holdAccount) await finishAccount.promise;
+      return route.fulfill({
+        status: accountStatus,
+        json: accountStatus === 200 ? { plan: "pro" } : { error: "Fixture account diagnostic" },
+      });
+    });
+    await page.route(origin + "/api/catalog", route => route.fulfill({
+      status: catalogStatus,
+      json: catalogStatus === 200 ? catalog : { error: "Fixture catalog diagnostic" },
+    }));
+
+    await page.goto(origin + "/data.html?locked-session#connection");
+    const unavailable = dialog.getByText("Connection status is unavailable.", { exact: true });
+    const managed = dialog.getByText(/server-managed Twelve Data connection/);
+    const retry = dialog.getByRole("button", { name: "Retry connection check" });
+    await unavailable.waitFor();
+    assert.equal(sessionReads, 0, "A browser lock times out before sending an overlapping bootstrap");
+    assert.ok(await managed.isVisible());
+    assert.equal(await dialog.locator('input[type="password"]').count(), 0);
+    await page.evaluate(() => window.releaseWorkspaceLock());
+    const bootstrapStarted = page.waitForRequest(origin + "/api/v1/workspace/session");
+    await retry.click();
+    await bootstrapStarted;
+    await page.evaluate(async () => {
+      const { api } = await import("/shared.js");
+      window.pendingFixtureAccount = api("/api/account?cached=1").catch(error => error.status);
+    });
+    finishBootstrap.resolve();
+    assert.equal(await page.evaluate(() => window.pendingFixtureAccount), 503);
+    await unavailable.waitFor();
+    assert.equal(sessionReads, 1, "Concurrent callers share the retried session bootstrap");
+    assert.equal(await dialog.locator('input[type="password"]').count(), 0);
+    assert.doesNotMatch(await dialog.innerText(), /Fixture account diagnostic/);
+    accountStatus = 200;
+    await retry.click();
+    await page.getByText("Pro plan", { exact: true }).waitFor();
+    assert.ok(await managed.isVisible());
+    assert.equal(await retry.count(), 0);
+    await dialog.getByRole("button", { name: "Close dialog" }).click();
+
+    catalogStatus = 503;
+    await page.goto(origin + "/data.html?catalog-fault#explorer");
+    await dialog.getByText("The endpoint catalog could not be loaded.", { exact: true }).waitFor();
+    assert.doesNotMatch(await dialog.innerText(), /Fixture catalog diagnostic/);
+    catalogStatus = 200;
+    await dialog.getByRole("button", { name: "Retry loading endpoints" }).click();
+    await dialog.getByRole("combobox", { name: "Endpoint", exact: true }).waitFor();
+    await dialog.getByRole("button", { name: "Close dialog" }).click();
+    assert.ok(await page.getByRole("button", { name: "Load data", exact: true }).isVisible());
+
+    holdAccount = true;
+    const accountStarted = page.waitForRequest(request => new URL(request.url()).pathname === "/api/account");
+    await page.goto(origin + "/data.html?pending-account#connection");
+    await accountStarted;
+    await dialog.getByText("Checking the data connection…", { exact: true }).waitFor();
+    await page.evaluate(() => { location.hash = "agent-api"; });
+    await page.getByRole("heading", { name: "Agent API", exact: true }).waitFor();
+    const accountLoaded = page.waitForResponse(response => new URL(response.url()).pathname === "/api/account");
+    finishAccount.resolve();
+    await accountLoaded;
+    await page.waitForFunction(() => document.getElementById("mode").textContent === "Pro plan");
+    assert.equal(await page.locator("dialog[open]").count(), 0);
+  } finally {
+    finishBootstrap.resolve();
+    finishAccount.resolve();
+    await page.close();
+  }
+}
 
 const workspaces = [
   ["Charts", "/"],
@@ -534,6 +634,8 @@ try {
       }
     }
   }
+
+  await verifyHostedProviderRecovery();
 
   const focusLayouts = [];
   for (const [width, height] of [[320, 568], [568, 320], [1366, 768]])

@@ -88,6 +88,8 @@ const sessionRequests = [];
 let captureBehavior = "success";
 let releaseCapture;
 let syncProbe;
+let interruptSavedChart;
+let feedReads = 0;
 
 function clipView(params) {
   const base = snapshots.get(params.get("snapshot"));
@@ -116,8 +118,10 @@ async function routeRequest(route) {
     upstream.push(url.origin);
     return route.abort();
   }
-  if (path === "/api/v1/feed")
+  if (path === "/api/v1/feed") {
+    feedReads++;
     return route.fulfill({ json: { managed: false } });
+  }
   if (path === "/api/v1/sessions") {
     sessionRequests.push(url.searchParams.get("symbol"));
     return route.fulfill({ json: { centres: [{
@@ -158,7 +162,12 @@ async function routeRequest(route) {
     return route.fulfill({ json: { text: "The selected candle closed at " + chart.candles.at(-1).close + ".\nThe answer only covers this captured view." } });
   }
   if (path.startsWith("/api/v1/snapshots/")) {
-    const chart = snapshots.get(path.split("/").at(-1));
+    const snapshot = path.split("/").at(-1);
+    if (interruptSavedChart === snapshot) {
+      interruptSavedChart = undefined;
+      return route.abort("internetdisconnected");
+    }
+    const chart = snapshots.get(snapshot);
     return route.fulfill(
       chart
         ? { json: chart }
@@ -522,14 +531,17 @@ try {
   assert.ok(await details.isVisible());
   assert.ok(await focused(page.locator("#inspectToggle")));
   await details.getByRole("button", { name: "Visible range", exact: true }).click();
-  await details.locator(".inspectStamp").getByText(/\d+ candles/i).waitFor();
+  const dubaiTime = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Dubai" });
+  const labelForBars = (count) => new RegExp(dubaiTime.format(candles.at(-count).time * 1000) +
+    ".*" + dubaiTime.format(candles.at(-1).time * 1000) + ".*Dubai");
+  await details.locator(".inspectStamp").getByText(labelForBars(candles.length)).waitFor();
   await details.getByRole("button", { name: "Candle", exact: true }).click();
   await details.getByText("Close", { exact: true }).waitFor();
   await details.getByRole("button", { name: "Share chart view", exact: true }).click();
   const shareDialog = page.locator("#drawer[open]");
   await shareDialog.getByRole("button", { name: "Copy chart link" }).waitFor();
-  assert.equal(await shareDialog.locator('a[href^="/api/"]').count(), 0);
-  assert.doesNotMatch(await shareDialog.innerText(), /json|snapshot|\/api\//i);
+  assert.match(await shareDialog.getByRole("link", { name: /Saved chart JSON/ }).getAttribute("href"), /^\/api\/v1\/snapshots\//);
+  assert.match(await shareDialog.getByRole("link", { name: "Agent API" }).getAttribute("href"), /^\/data\.html\?snapshot=.+#agent-api$/);
   await shareDialog.getByRole("button", { name: "Close dialog" }).click();
   await page.locator("#inspectToggle").press("ArrowLeft");
   assert.ok(await analyst.isVisible());
@@ -808,6 +820,32 @@ try {
   assert.ok(await page.locator("#toolSheet").isVisible());
   assert.ok(await page.locator("#answers .answerReading").first().isVisible());
 
+  // A failed saved chart request preserves the chart link and offers a local retry.
+  const reconnect = await context.newPage();
+  await reconnect.setViewportSize({ width: 320, height: 680 });
+  const feedBefore = feedReads;
+  interruptSavedChart = id;
+  await reconnect.goto(origin + "/?snapshot=" + id);
+  const chartStatus = reconnect.locator("#chartMessage");
+  await chartStatus.getByText(/saved chart could not be loaded/i).waitFor();
+  assert.equal(feedReads, feedBefore);
+  assert.equal(new URL(reconnect.url()).searchParams.get("snapshot"), id);
+  assert.equal(await reconnect.evaluate(() => document.documentElement.scrollWidth), 320);
+  await chartStatus.getByRole("button", { name: "Retry", exact: true }).tap();
+  await chartStatus.waitFor({ state: "hidden" });
+  await reconnect.waitForFunction(() => /\d/.test(document.querySelector("#price").textContent));
+  assert.equal(feedReads, feedBefore);
+  assert.equal(new URL(reconnect.url()).searchParams.get("snapshot"), id);
+  await reconnect.goto(origin + "/?snapshot=" + randomUUID());
+  await chartStatus.getByText(/saved chart has expired/i).waitFor();
+  assert.equal(await chartStatus.getByRole("button", { name: "Retry", exact: true }).count(), 0);
+  assert.equal(feedReads, feedBefore);
+  const feed = reconnect.waitForRequest(request => new URL(request.url()).pathname === "/api/v1/feed");
+  await chartStatus.getByRole("button", { name: "Open current chart" }).tap();
+  await feed;
+  assert.equal(new URL(reconnect.url()).searchParams.has("snapshot"), false);
+  await reconnect.close();
+
   // A restricted browser still renders the chart and allows theme changes.
   const restricted = await context.newPage();
   syncProbe = {
@@ -839,7 +877,7 @@ try {
   await restricted.locator("#agentTab").click();
   const visibleRange = restricted.locator("#inspectBody .inspectStamp");
   const notice = restricted.locator("#workspaceSyncNotice");
-  const waitForBars = count => visibleRange.getByText(count + " candles", { exact: true }).waitFor();
+  const waitForBars = count => visibleRange.getByText(labelForBars(count)).waitFor();
   const rangeOf = count => ({
     snapshot: id, from: String(candles.at(-count).time), to: String(candles.at(-1).time), zone: "Asia/Dubai",
   });

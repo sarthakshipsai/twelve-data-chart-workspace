@@ -441,22 +441,25 @@ function cancelIntervalLoad() {
   clearTimeout(intervalLoad.timer);
   intervalLoad = null;
 }
-function chartNotice(text, retry) {
+function chartNotice(text, retry, openCurrentChart) {
   const message = $("chartMessage");
   message.hidden = !text;
   message.classList.toggle("pendingFeedback", /^(?:Loading|Refreshing)\b/.test(text) && !retry);
   message.textContent = text;
-  if (retry) {
+  function action(label, callback) {
     const button = document.createElement("button");
+    button.type = "button";
     button.className = "raised";
-    button.textContent = "Retry";
+    button.textContent = label;
     button.onclick = () => {
       if (document.activeElement === button)
         $("intervals").focus({ preventScroll: true });
-      retry();
+      callback();
     };
     message.append(" ", button);
   }
+  if (retry) action("Retry", retry);
+  if (openCurrentChart) action("Open current chart", openCurrentChart);
 }
 function start({ useConfiguredInstrument = false } = {}) {
   cancelIntervalLoad();
@@ -464,9 +467,9 @@ function start({ useConfiguredInstrument = false } = {}) {
   const current = ++generation;
   events?.close();
   events = null;
-  if (frozenId) {
+  if (frozenId || new URLSearchParams(location.search).has("snapshot")) {
     frozenId = null;
-    history.replaceState(null, "", "/");
+    history.replaceState(history.state, "", "/");
   }
   frame = null;
   resetIntervalState();
@@ -1442,7 +1445,8 @@ function selectInstrument(row, { interval: target, analystRequested = false } = 
   if (!instruments.some((x) => x.id === row.id)) instruments.push(row);
   if (instruments.length > 12) instruments.splice(3, 1);
   browserPrefs.setItem("td-instruments", JSON.stringify(instruments.slice(3)));
-  if (symbol === row.id && !frozenId) return target == null ? undefined : changeInterval(target, "", analystRequested);
+  if (symbol === row.id && !frozenId && connection)
+    return target == null ? undefined : changeInterval(target, "", analystRequested);
   symbol = row.id;
   if (target != null) interval = target;
   browserPrefs.setItem("td-active-instrument", symbol);
@@ -1993,11 +1997,16 @@ function warmIndicators() {
 $("indicatorBtn").addEventListener("pointerenter", warmIndicators, { once: true });
 $("indicatorBtn").addEventListener("focus", warmIndicators, { once: true });
 document.fonts.ready.then(() => invalidate());
-const requestedParams = new URLSearchParams(location.search);
-const requested = requestedParams.get("snapshot");
-if (requested) {
+async function openSavedChart(requestedParams) {
+  const current = generation;
+  const requested = requestedParams.get("snapshot");
+  chartNotice("Loading saved chart…");
   try {
-    frame = await api("/api/v1/snapshots/" + encodeURIComponent(requested));
+    const saved = await api("/api/v1/snapshots/" + encodeURIComponent(requested), undefined, AbortSignal.timeout(15_000));
+    if (current !== generation) return;
+    if (!Array.isArray(saved?.candles) || !Array.isArray(saved.indicators))
+      throw Error("Invalid saved chart response.");
+    frame = saved;
     frozenId = requested;
     chartType = frame.chartType || "candles";
     chartStyleControl();
@@ -2067,12 +2076,17 @@ if (requested) {
     chart.setViewport({ bars: visibleCount, follow: true });
     controls();
     $("feedBtn").querySelector("span").textContent = "Frozen view";
+    chartNotice("");
     invalidate();
-  } catch {
-    start({ useConfiguredInstrument: true });
-    modal(
-      "Snapshot unavailable",
-      "<p>This snapshot has expired or the server restarted. Opening the current provider feed.</p>",
-    );
+  } catch (error) {
+    if (current !== generation) return;
+    $("streamState").textContent = "Saved chart unavailable";
+    const expired = error.status === 404;
+    chartNotice(expired ? "This saved chart has expired." : marketDataMessage(error, "The saved chart could not be loaded."),
+      expired ? undefined : () => openSavedChart(requestedParams),
+      () => start({ useConfiguredInstrument: true }));
   }
-} else start({ useConfiguredInstrument: true });
+}
+const requestedParams = new URLSearchParams(location.search);
+if (requestedParams.has("snapshot")) void openSavedChart(requestedParams);
+else start({ useConfiguredInstrument: true });

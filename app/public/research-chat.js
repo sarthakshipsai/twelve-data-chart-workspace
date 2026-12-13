@@ -261,12 +261,20 @@ function setError(message = "") {
   error.hidden = !message;
 }
 
-function reportNotice(message = "", error = false, waiting = false) {
+function reportNotice(message = "", error = false, waiting = false, retry) {
   const status = byId("researchReportStatus");
   status.textContent = message;
   status.hidden = !message;
   status.classList.toggle("researchError", error);
   status.classList.toggle("pendingFeedback", waiting);
+  if (retry) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "raised";
+    button.textContent = "Retry report";
+    button.onclick = retry;
+    status.append(" ", button);
+  }
 }
 
 function showPreview(next, focus = false) {
@@ -552,6 +560,8 @@ function scrollToReport(reveal) {
 
 async function openResult(id, { reveal = true, attach = false, selectContext = true } = {}) {
   const ticket = ++reportRequest, session = chat;
+  if (mountedRun?.id !== id) clearReport();
+  reportLoading = false;
   chat.reportId = id;
   if (selectContext) chat.runId = id;
   linkRun(id);
@@ -564,8 +574,6 @@ async function openResult(id, { reveal = true, attach = false, selectContext = t
   if (id) saveLocal();
   threadStatus();
   if (!id) {
-    clearReport();
-    reportLoading = false;
     reportNotice();
     showPreview(preview);
     return;
@@ -581,9 +589,13 @@ async function openResult(id, { reveal = true, attach = false, selectContext = t
     byId("researchReportEmpty").hidden = true;
     reportNotice("Loading the recorded report…", false, true);
     try {
-      run = await api("/api/v1/research/runs/" + encodeURIComponent(id));
+      run = await api("/api/v1/research/runs/" + encodeURIComponent(id), undefined, AbortSignal.timeout(15_000));
+      if (run?.id !== id || !run.plan || !(isEquityScreen(run.plan)
+        ? Array.isArray(run.matches) && run.coverage
+        : Array.isArray(run.rows)))
+        throw Error("Invalid saved research report.");
       cacheRun(run);
-    } catch {
+    } catch (error) {
       if (ticket !== reportRequest) return;
       reportLoading = false;
       const earlier = findRun(id, session);
@@ -591,11 +603,17 @@ async function openResult(id, { reveal = true, attach = false, selectContext = t
         mountReport(earlier);
         scrollToReport(reveal);
       } else clearReport();
-      reportNotice(earlier
-        ? isEquityScreen(earlier.plan)
-          ? "The full screen has expired. Saved coverage and top matches appear below. Run again for an updated screen."
-          : "The recorded chart series has expired. The saved figures are shown below. Rerun to refresh the chart."
-        : "This research run has expired. Start a new chat to run a strategy.", true);
+      if (error.status === 404) {
+        reportNotice(earlier
+          ? isEquityScreen(earlier.plan)
+            ? "The full screen has expired. Saved coverage and top matches appear below. Run again for an updated screen."
+            : "The recorded chart series has expired. The saved figures are shown below. Rerun to refresh the chart."
+          : "This research run has expired. Start a new chat to run a strategy.", true);
+      } else {
+        const message = marketDataMessage(error, "The recorded report could not be loaded.");
+        reportNotice(message + (earlier ? " Saved figures appear below." : ""), true, false,
+          () => openResult(id, { reveal, attach, selectContext }));
+      }
       return;
     }
   } else cacheRun(run);
@@ -605,6 +623,7 @@ async function openResult(id, { reveal = true, attach = false, selectContext = t
   mountReport(run);
   scrollToReport(reveal);
   reportNotice();
+  return true;
 }
 
 function showChat(next, { focus = true, direct = null } = {}) {
@@ -751,8 +770,9 @@ function answerCandle(run, { focus, runId }) {
 
 async function locateCandle(focus, reveal = true) {
   const session = chat;
-  if (mountedRun?.id !== focus.runId) await openResult(focus.runId, { reveal });
-  else if (reveal) setPanel("results");
+  if (mountedRun?.id !== focus.runId || !fullRuns.has(focus.runId)) {
+    if (!await openResult(focus.runId, { reveal })) return;
+  } else if (reveal) setPanel("results");
   if (chat !== session || mountedRun?.id !== focus.runId) return;
   if (report?.focusCandle?.(focus.symbol, focus.time)) {
     resultsPane.scrollTop = 0;

@@ -125,14 +125,19 @@ function recordAgentRequest(method, path, status, startedAt) {
 let hostedReady;
 const hosted = typeof document === "object" && document.querySelector?.('meta[name="td-hosted-workspace"]');
 function ensureHostedWorkspace() {
+  if (hostedReady) return hostedReady;
+  const signal = AbortSignal.timeout(15000);
   const bootstrap = async () => {
-    const response = await fetch("/api/v1/workspace/session", { method: "POST", signal: AbortSignal.timeout(15000) });
+    const response = await fetch("/api/v1/workspace/session", { method: "POST", signal });
     if (!response.ok) {
       const { error } = await response.json().catch(() => ({}));
       throw Object.assign(Error(error || "The hosted workspace is unavailable."), { status: response.status });
     }
   };
-  hostedReady ??= (navigator.locks ? navigator.locks.request("td-hosted-workspace", bootstrap) : bootstrap()).catch((error) => {
+  const pending = navigator.locks
+    ? navigator.locks.request("td-hosted-workspace", { signal }, bootstrap)
+    : bootstrap();
+  hostedReady = pending.catch((error) => {
     hostedReady = null;
     throw error;
   });
