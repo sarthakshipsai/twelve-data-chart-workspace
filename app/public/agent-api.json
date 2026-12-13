@@ -1,14 +1,115 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Twelve Data chart analysis API",
+    "title": "Twelve Data Chart Workspace API",
     "version": "1.2.0",
-    "description": "Unix seconds and instrument-specific quote currency. Daily and longer candles carry exchange trading dates encoded at UTC midnight. The chart and agent share one candle engine. Use a frozen snapshot to identify one exact rendered revision."
+    "description": "HTTP interface for the Twelve Data Chart Workspace. The workspace uses its own server-side Twelve Data credentials. Hosted clients reuse the workspace cookie across requests and send the exact HTTPS Origin on writes. Timestamps use Unix seconds. Daily and longer candles carry exchange trading dates encoded at UTC midnight."
   },
+  "servers": [
+    { "url": "/", "description": "Origin serving this document" },
+    { "url": "http://127.0.0.1:4182", "description": "Default local workspace" }
+  ],
+  "security": [{ "HostedWorkspace": [] }, {}],
   "paths": {
+    "/api/v1/workspace/session": {
+      "post": {
+        "operationId": "openHostedWorkspace",
+        "description": "Hosted workspaces only. Start or resume a session. Save the workspace cookie from Set-Cookie and use it on subsequent reads and writes. Send an empty body.",
+        "security": [],
+        "parameters": [{ "$ref": "#/components/parameters/WorkspaceOrigin" }],
+        "responses": {
+          "200": {
+            "description": "Workspace ready. An initial or refreshed session includes Set-Cookie.",
+            "headers": {
+              "Set-Cookie": {
+                "description": "Secure, HttpOnly, SameSite=Lax __Host-td-workspace cookie with Path=/.",
+                "schema": { "type": "string" }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": { "type": "object", "required": ["ready"], "properties": { "ready": { "const": true } } }
+              }
+            }
+          },
+          "403": { "description": "The request origin does not match the configured workspace." },
+          "429": { "description": "The workspace or client has reached a rate limit." },
+          "503": { "description": "The workspace service is at capacity." }
+        }
+      }
+    },
+    "/api/v1/connect": {
+      "post": {
+        "operationId": "connectChartFeed",
+        "description": "Hosted and local workspaces. Select one Twelve Data listing, bootstrap history, and start the feed when available. Send an empty body.",
+        "parameters": [
+          { "$ref": "#/components/parameters/WorkspaceOrigin" },
+          { "$ref": "#/components/parameters/Instrument" },
+          {
+            "name": "daily",
+            "in": "query",
+            "description": "Set to true for a listing that supplies daily and longer history.",
+            "schema": { "type": "boolean", "default": false }
+          },
+          {
+            "name": "initialInterval",
+            "in": "query",
+            "description": "Optionally prefetch this chart interval. Daily-only listings require a daily or longer interval.",
+            "schema": { "$ref": "#/components/schemas/IntervalMinutes" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Feed status and ready intervals. Check initialIntervalError when the optional prefetch was requested.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["provider"],
+                  "properties": {
+                    "provider": { "$ref": "#/components/schemas/Feed" },
+                    "initialIntervalError": {
+                      "type": "object",
+                      "required": ["interval", "status", "message"],
+                      "properties": {
+                        "interval": { "$ref": "#/components/schemas/IntervalMinutes" },
+                        "status": { "type": "integer" },
+                        "message": { "type": "string" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Invalid symbol or interval." },
+          "403": { "description": "Workspace or Twelve Data access is unavailable." },
+          "429": { "description": "A workspace rate limit or provider credit limit was reached." }
+        }
+      }
+    },
+    "/api/v1/disconnect": {
+      "post": {
+        "operationId": "disconnectChartFeed",
+        "description": "Hosted and local workspaces. Pause the current provider connection. Send an empty body. Retained chart data and saved results can still be read.",
+        "parameters": [{ "$ref": "#/components/parameters/WorkspaceOrigin" }],
+        "responses": {
+          "200": {
+            "description": "Feed disconnected.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object", "required": ["ok"], "properties": { "ok": { "const": true } } }
+              }
+            }
+          },
+          "403": { "description": "Workspace access is unavailable." }
+        }
+      }
+    },
     "/api/v1/chart": {
       "get": {
         "operationId": "readChart",
+        "description": "Read the current chart frame for the selected listing and view. Use the returned streamId and revision together to capture this frame.",
         "parameters": [
           {
             "name": "symbol",
@@ -141,7 +242,7 @@
         ],
         "responses": {
           "200": {
-            "description": "The chart captured by the user.",
+            "description": "The chart captured by the user. Hosted callers must reuse the session that created the snapshot.",
             "content": {
               "application/json": {
                 "schema": {
@@ -160,6 +261,11 @@
       "get": {
         "operationId": "streamChart",
         "description": "Each frame is an authoritative replacement for the series. Updates carry streamId, baseRevision, revision, sorted candle upserts in bars, oldest retained time in firstTime, feed status and optional gap recovery metadata. baseRevision identifies the previous emitted revision even when revisions have been coalesced. A correction may target an earlier candle. Reload from a fresh frame when the epoch changes or baseRevision does not match the retained revision.",
+        "parameters": [
+          { "name": "symbol", "in": "query", "schema": { "type": "string", "default": "BTC/USD" } },
+          { "name": "interval", "in": "query", "schema": { "$ref": "#/components/schemas/IntervalMinutes" } },
+          { "name": "indicators", "in": "query", "schema": { "type": "string" }, "description": "Comma-separated built-in indicator IDs." }
+        ],
         "responses": {
           "200": {
             "description": "Chart updates",
@@ -187,7 +293,8 @@
     "/api/v1/indicator": {
       "post": {
         "operationId": "loadIndicator",
-        "description": "Local desk only. Submit route and params including the connected symbol and provider interval. Uses the indicated credits on a cache miss.",
+        "description": "Hosted and local workspaces. Submit route and params including the connected symbol and provider interval. Uses the indicated credits on a cache miss.",
+        "parameters": [{ "$ref": "#/components/parameters/WorkspaceOrigin" }],
         "requestBody": {
           "required": true,
           "content": {
@@ -217,7 +324,7 @@
     "/api/v1/history": {
       "get": {
         "operationId": "loadInterval",
-        "description": "Load up to 5000 native candles for the selected interval. Requires the connected symbol. One credit on a cache miss.",
+        "description": "Load native candles for a connected symbol and interval. Retention is up to 1,600 bars per hosted interval and 5,000 locally. One credit on a cache miss.",
         "parameters": [
           {
             "name": "symbol",
@@ -266,7 +373,7 @@
     "/api/v1/workspace": {
       "get": {
         "operationId": "readVisibleWorkspace",
-        "description": "Read the most recently selected local viewport. For a frozen chart it returns the visible part of the saved source, with its original candle and study values and the selected display timezone.",
+        "description": "Read the most recently selected viewport in the current workspace. For a frozen chart it returns the visible part of the saved source, with its original candle and study values and the selected display timezone.",
         "responses": {
           "200": {
             "description": "Chart evidence for the active viewport."
@@ -275,6 +382,28 @@
             "description": "Open a chart to share its viewport first."
           }
         }
+      },
+      "post": {
+        "operationId": "selectVisibleWorkspace",
+        "description": "Select the chart view returned by GET /api/v1/workspace. Use chart query options for a live view, or snapshot with optional from, to and zone for a saved view. Send an empty body.",
+        "parameters": [
+          { "$ref": "#/components/parameters/WorkspaceOrigin" },
+          { "name": "snapshot", "in": "query", "schema": { "type": "string", "format": "uuid" } },
+          { "name": "symbol", "in": "query", "schema": { "type": "string", "default": "BTC/USD" } },
+          { "name": "interval", "in": "query", "schema": { "$ref": "#/components/schemas/IntervalMinutes" } },
+          { "name": "from", "in": "query", "schema": { "type": "integer" } },
+          { "name": "to", "in": "query", "schema": { "type": "integer" } },
+          { "name": "zone", "in": "query", "schema": { "$ref": "#/components/schemas/DisplayZone" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "View selected.",
+            "content": { "application/json": { "schema": { "type": "object", "required": ["ok"], "properties": { "ok": { "const": true } } } } }
+          },
+          "400": { "description": "Invalid chart view." },
+          "404": { "description": "Saved chart expired or belongs to another workspace." },
+          "409": { "description": "Connect the chart feed or load the requested interval." }
+        }
       }
     },
     "/api/v1/feed": {
@@ -282,7 +411,20 @@
         "operationId": "readFeedStatus",
         "responses": {
           "200": {
-            "description": "Server feed status, selected provider symbol, and whether the public server manages the connection."
+            "description": "Server feed status, selected provider symbol, and deployment mode.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["provider", "managed"],
+                  "properties": {
+                    "provider": { "anyOf": [{ "$ref": "#/components/schemas/Feed" }, { "type": "null" }] },
+                    "managed": { "type": "boolean", "description": "The legacy PUBLIC_MODE=1 shared feed manages the connection." },
+                    "hosted": { "const": true, "description": "Present in HOSTED_WORKSPACES mode." }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -290,8 +432,9 @@
     "/api/v1/snapshot": {
       "post": {
         "operationId": "captureChart",
-        "description": "Retain the chosen viewport for human and machine readers. Supply a revision for a live capture or a source snapshot ID to take a subview of previously saved evidence. Subviews reuse the exact retained candles, transformed values and studies. Retention is bounded to the 128 most recent captures in this process.",
+        "description": "Send an empty body. To freeze a live chart, use the same query as the chart read with its exact revision and echo its streamId. Alternatively, supply snapshot to take a subview of saved evidence with the inherited revision, candle and study values. Hosted retention is 16 captures per workspace. Local retention is 128.",
         "parameters": [
+          { "$ref": "#/components/parameters/WorkspaceOrigin" },
           {
             "name": "snapshot",
             "in": "query",
@@ -402,7 +545,7 @@
             "name": "revision",
             "in": "query",
             "required": false,
-            "description": "Revision shown by the caller. Required for a live capture. A saved subview keeps its source revision.",
+            "description": "Required for a live capture. Use the exact revision returned by GET /api/v1/chart for this query or the retained SSE frame. Omit when selecting a subview by snapshot ID.",
             "schema": {
               "type": "integer"
             }
@@ -411,7 +554,7 @@
             "name": "streamId",
             "in": "query",
             "required": false,
-            "description": "Epoch shown by the caller.",
+            "description": "Echo the streamId from the same frame as revision to bind the capture to that chart producer.",
             "schema": {
               "type": "string",
               "format": "uuid"
@@ -448,7 +591,7 @@
             "description": "Source snapshot expired or unknown."
           },
           "409": {
-            "description": "Epoch or revision has expired."
+            "description": "The feed or study is unavailable, the producer epoch differs, or the live revision is missing or has expired. Read a fresh chart frame to retry a stale capture."
           }
         }
       }
@@ -458,6 +601,7 @@
         "operationId": "compareClosedIntervals",
         "description": "Read native history for selected intervals and append comparison evidence to a new saved chart. Each uncached interval costs one history credit.",
         "parameters": [
+          { "$ref": "#/components/parameters/WorkspaceOrigin" },
           {
             "name": "snapshot",
             "in": "query",
@@ -476,6 +620,18 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "cutoff",
+            "in": "query",
+            "description": "Optional historical cutoff in Unix seconds, at or before the snapshot cutoff.",
+            "schema": { "type": "integer" }
+          },
+          {
+            "name": "indicator",
+            "in": "query",
+            "description": "Optional EMA study ID such as ema9 on one intraday comparison interval.",
+            "schema": { "type": "string" }
           }
         ],
         "responses": {
@@ -512,10 +668,479 @@
           }
         }
       }
+    },
+    "/api/v1/pattern-scan": {
+      "post": {
+        "operationId": "scanClosedPatterns",
+        "description": "Hosted and local workspaces. Detect candlestick patterns and formation candidates using completed candles. Send an empty body. Uncached provider history can consume credits.",
+        "parameters": [
+          { "$ref": "#/components/parameters/WorkspaceOrigin" },
+          { "$ref": "#/components/parameters/Instrument" },
+          {
+            "name": "intervals",
+            "in": "query",
+            "description": "Distinct chart intervals in minutes, encoded as comma-separated values.",
+            "style": "form",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 12,
+              "uniqueItems": true,
+              "items": { "$ref": "#/components/schemas/IntervalMinutes" },
+              "default": [15, 60, 240, 1440]
+            }
+          },
+          {
+            "name": "lookback",
+            "in": "query",
+            "description": "Maximum number of completed candles to examine per interval.",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 500, "default": 80 }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "description": "Filter by a pattern or formation name such as doji, gravestone doji, bullish engulfing, triangle or channel. Omit to scan all.",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "description": "Inclusive candle-open time in Unix seconds. Must be at or before cutoff.",
+            "schema": { "type": "integer", "minimum": 1 }
+          },
+          {
+            "name": "cutoff",
+            "in": "query",
+            "description": "Latest eligible candle close in Unix seconds. Defaults to the saved chart cutoff when snapshot is supplied, otherwise the current time.",
+            "schema": { "type": "integer", "minimum": 1 }
+          },
+          {
+            "name": "snapshot",
+            "in": "query",
+            "description": "Same-workspace saved chart ID for the same symbol. Its cutoff bounds the scan.",
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Scan scope and per-interval evidence. Inspect each result status for coverage.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PatternScan" } } }
+          },
+          "400": { "description": "Invalid symbol, interval, pattern, lookback or time bounds." },
+          "404": { "description": "Saved chart expired or belongs to another session." },
+          "409": { "description": "A connected instrument or saved evidence is required for the requested scope." }
+        }
+      }
+    },
+    "/api/v1/research/plan": {
+      "post": {
+        "operationId": "planResearch",
+        "description": "Hosted and local workspaces. Draft a validated screen or backtest from text, or return a follow-up question. Supported requests can be parsed locally, and free-form planning uses the configured analyst model. JSON body limit is 24,000 bytes.",
+        "parameters": [{ "$ref": "#/components/parameters/WorkspaceOrigin" }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["question"],
+                "properties": {
+                  "question": { "type": "string", "minLength": 1, "maxLength": 2000 },
+                  "clarification": { "type": "string", "maxLength": 3200 },
+                  "priorPlan": { "$ref": "#/components/schemas/ResearchPlan" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated draft plan or a question requesting clarification.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    { "type": "object", "required": ["plan"], "properties": { "plan": { "$ref": "#/components/schemas/ResearchPlan" } } },
+                    { "type": "object", "required": ["question"], "properties": { "question": { "type": "string" } } }
+                  ]
+                }
+              }
+            }
+          },
+          "400": { "description": "Invalid research question, clarification or prior plan." },
+          "503": { "description": "The analyst model or hosted workspace is temporarily unavailable." }
+        }
+      }
+    },
+    "/api/v1/research/run": {
+      "post": {
+        "operationId": "runResearch",
+        "description": "Hosted and local workspaces. Run an explicit screen or long-only backtest using deterministic rules and market history. The JSON body is the plan itself. The run may include per-symbol failures or partial coverage. JSON body limit is 24,000 bytes.",
+        "parameters": [{ "$ref": "#/components/parameters/WorkspaceOrigin" }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ResearchPlan" } } }
+        },
+        "responses": {
+          "201": {
+            "description": "Saved run result with its ID.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ResearchRun" } } }
+          },
+          "400": { "description": "Invalid plan or date range." },
+          "409": { "description": "Provider credentials or required history are unavailable." },
+          "429": { "description": "A hosted request or provider credit limit was reached." }
+        }
+      }
+    },
+    "/api/v1/research/runs/{id}": {
+      "get": {
+        "operationId": "readResearchRun",
+        "description": "Hosted and local workspaces. Replay a saved run. Use the originating session on hosted deployments.",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Stored research result.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ResearchRun" } } }
+          },
+          "404": { "description": "Run expired or belongs to another workspace." }
+        }
+      }
+    },
+    "/api/v1/research/chart": {
+      "post": {
+        "operationId": "askAboutChart",
+        "description": "Hosted and local workspaces. Ask the configured analyst model about the saved chart. The workspace may fetch additional Twelve Data evidence within the chart's scope. JSON body limit is 128,000 bytes.",
+        "parameters": [{ "$ref": "#/components/parameters/WorkspaceOrigin" }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["snapshotId", "question"],
+                "properties": {
+                  "snapshotId": { "type": "string", "format": "uuid" },
+                  "question": { "type": "string", "minLength": 1, "maxLength": 8000 },
+                  "conversation": { "$ref": "#/components/schemas/Conversation" },
+                  "anchor": { "type": ["integer", "null"], "description": "Unix seconds of the final visible candle, for a reading pinned to that candle." },
+                  "historical": { "type": "boolean", "description": "Set true to limit provider evidence to historical data." }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Analyst answer, with structured title, body and evidence when available.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["text"],
+                  "properties": {
+                    "text": { "type": "string" },
+                    "title": { "type": "string" },
+                    "body": { "type": "string" },
+                    "facts": { "type": "array", "items": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 2 } },
+                    "note": { "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Invalid chart question, snapshot ID or anchor." },
+          "404": { "description": "Chart capture is missing, empty or expired." },
+          "503": { "description": "The analyst model or hosted workspace is temporarily unavailable." }
+        }
+      }
+    },
+    "/api/v1/research/chat": {
+      "post": {
+        "operationId": "askAboutResearch",
+        "description": "Hosted and local workspaces. Ask about a saved run, or submit a general research question. Some figures have deterministic answers. Free-form replies use the configured analyst model. JSON body limit is 24,000 bytes.",
+        "parameters": [{ "$ref": "#/components/parameters/WorkspaceOrigin" }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["question", "consent"],
+                "properties": {
+                  "question": { "type": "string", "minLength": 1, "maxLength": 2400 },
+                  "consent": { "const": true, "description": "The caller confirmed submitting the question to Twelve Analyst." },
+                  "runId": { "type": "string", "format": "uuid" },
+                  "conversation": { "$ref": "#/components/schemas/Conversation" },
+                  "zone": { "$ref": "#/components/schemas/DisplayZone" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Analyst reply with optional focus in a saved run.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["text", "source", "runId"],
+                  "properties": {
+                    "text": { "type": "string" },
+                    "source": { "const": "Twelve Analyst" },
+                    "runId": { "type": ["string", "null"], "format": "uuid" },
+                    "focus": {
+                      "type": "object",
+                      "properties": { "symbol": { "type": "string" }, "time": { "type": "integer" } }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Invalid question, conversation or consent." },
+          "404": { "description": "The requested research run expired or belongs to another workspace." },
+          "503": { "description": "The analyst model or hosted workspace is temporarily unavailable." }
+        }
+      }
     }
   },
   "components": {
+    "securitySchemes": {
+      "HostedWorkspace": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "__Host-td-workspace",
+        "description": "Server-issued session cookie. Reuse it for access to the same chart, snapshots and research runs on the same HTTPS origin. Local loopback requests use the shared local process."
+      }
+    },
+    "parameters": {
+      "WorkspaceOrigin": {
+        "name": "Origin",
+        "in": "header",
+        "description": "Required for hosted writes. Send the exact HTTPS origin serving the workspace, without a trailing slash. Same-origin browser requests supply it.",
+        "schema": { "type": "string", "format": "uri" }
+      },
+      "Instrument": {
+        "name": "symbol",
+        "in": "query",
+        "required": true,
+        "description": "One Twelve Data listing. Qualify the ticker as ticker@MIC or ticker:exchange when needed.",
+        "schema": { "type": "string", "minLength": 1 },
+        "example": "BTC/USD"
+      }
+    },
     "schemas": {
+      "IntervalMinutes": {
+        "type": "integer",
+        "enum": [1, 5, 15, 30, 45, 60, 120, 240, 480, 1440, 10080, 43200]
+      },
+      "DisplayZone": {
+        "type": "string",
+        "enum": ["Asia/Dubai", "Asia/Tokyo", "Asia/Hong_Kong", "Asia/Singapore", "Asia/Kolkata", "Europe/London", "America/New_York", "UTC"],
+        "default": "Asia/Dubai"
+      },
+      "Feed": {
+        "type": "object",
+        "required": ["symbol", "state", "readyIntervals"],
+        "properties": {
+          "symbol": { "type": "string" },
+          "state": { "type": "string" },
+          "readyIntervals": { "type": "array", "items": { "$ref": "#/components/schemas/IntervalMinutes" } }
+        }
+      },
+      "PatternScan": {
+        "type": "object",
+        "required": ["symbol", "cutoff", "lookback", "requestedPattern", "results", "scope"],
+        "properties": {
+          "symbol": { "type": "string" },
+          "cutoff": { "type": "integer" },
+          "start": { "type": "integer" },
+          "lookback": { "type": "integer" },
+          "requestedPattern": { "type": ["string", "null"] },
+          "scope": { "type": "string" },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["interval", "status", "examined"],
+              "properties": {
+                "interval": { "$ref": "#/components/schemas/IntervalMinutes" },
+                "status": { "enum": ["ok", "unavailable", "skipped"] },
+                "examined": { "type": "integer", "minimum": 0 },
+                "from": { "type": ["integer", "null"] },
+                "to": { "type": ["integer", "null"] },
+                "latest": { "type": ["object", "null"] },
+                "recent": { "type": ["object", "null"] },
+                "strongest": { "type": ["object", "null"] },
+                "message": { "type": "string" }
+              }
+            }
+          }
+        }
+      },
+      "Conversation": {
+        "type": "array",
+        "description": "The server uses the last six messages and up to 1,600 characters per message.",
+        "items": {
+          "type": "object",
+          "required": ["role", "text"],
+          "properties": {
+            "role": { "enum": ["user", "assistant"] },
+            "text": { "type": "string" }
+          }
+        }
+      },
+      "ResearchPlan": {
+        "oneOf": [
+          { "$ref": "#/components/schemas/StrategyPlan" },
+          { "$ref": "#/components/schemas/EquityScreenPlan" }
+        ]
+      },
+      "StrategyPlan": {
+        "type": "object",
+        "required": ["mode", "strategy", "symbols", "interval", "bars", "feeBps"],
+        "additionalProperties": false,
+        "properties": {
+          "mode": { "enum": ["screen", "backtest"] },
+          "strategy": { "enum": ["channel", "rsi", "custom"] },
+          "symbols": { "type": "array", "minItems": 1, "maxItems": 6, "items": { "type": "string", "minLength": 1 } },
+          "interval": { "$ref": "#/components/schemas/IntervalMinutes" },
+          "bars": { "type": "integer", "minimum": 2, "maximum": 1000 },
+          "feeBps": { "type": "number", "minimum": 0, "maximum": 100, "description": "Fee in basis points per side." },
+          "dateRange": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to"],
+            "description": "Inclusive exchange trading dates, in chronological order. Takes precedence over bars.",
+            "properties": {
+              "from": { "type": "string", "format": "date" },
+              "to": { "type": "string", "format": "date" }
+            }
+          },
+          "slippageBps": { "type": "number", "minimum": 0, "maximum": 100, "description": "Slippage in basis points per side." },
+          "sizing": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["capital", "units"],
+            "description": "Starting capital in quote currency and units per trade. Defaults to a fully invested fractional position when omitted.",
+            "properties": {
+              "capital": { "type": "number", "minimum": 0.01, "maximum": 1000000000000 },
+              "units": { "type": "number", "minimum": 0.00000001, "maximum": 1000000000 }
+            }
+          },
+          "rules": {
+            "type": "object",
+            "required": ["entry", "exit"],
+            "additionalProperties": false,
+            "properties": {
+              "entry": { "$ref": "#/components/schemas/SignalRule" },
+              "exit": {
+                "oneOf": [
+                  { "$ref": "#/components/schemas/SignalRule" },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["kind", "bars"],
+                    "properties": { "kind": { "const": "hold" }, "bars": { "type": "integer", "minimum": 1, "maximum": 250 } }
+                  }
+                ]
+              },
+              "contractingRange": { "type": "boolean", "default": false }
+            }
+          }
+        },
+        "dependentSchemas": {
+          "dateRange": { "properties": { "interval": { "const": 1440 } } }
+        },
+        "if": { "properties": { "strategy": { "const": "custom" } } },
+        "then": { "required": ["rules"] },
+        "else": { "properties": { "rules": false } },
+        "examples": [
+          { "mode": "backtest", "strategy": "channel", "symbols": ["BTC/USD"], "interval": 1440, "bars": 120, "feeBps": 5 }
+        ]
+      },
+      "SignalRule": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "period"],
+            "properties": { "kind": { "const": "donchian" }, "period": { "type": "integer", "minimum": 2, "maximum": 200 } }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "period", "threshold"],
+            "properties": {
+              "kind": { "const": "rsi" },
+              "period": { "type": "integer", "minimum": 2, "maximum": 200 },
+              "threshold": { "type": "number", "minimum": 1, "maximum": 99 }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "fast", "slow"],
+            "description": "SMA crossover. The fast period must be less than the slow period.",
+            "properties": {
+              "kind": { "const": "smaCross" },
+              "fast": { "type": "integer", "minimum": 2, "maximum": 199 },
+              "slow": { "type": "integer", "minimum": 3, "maximum": 200 }
+            }
+          }
+        ]
+      },
+      "EquityScreenPlan": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["mode", "strategy", "universe", "highWeeks", "withinPct", "volumePeriod", "minVolumeMultiple"],
+        "properties": {
+          "mode": { "const": "screen" },
+          "strategy": { "const": "equityHighVolume" },
+          "universe": { "const": "NIFTY500" },
+          "highWeeks": { "type": "integer", "minimum": 1, "maximum": 52 },
+          "withinPct": { "type": "number", "minimum": 0, "exclusiveMaximum": 100 },
+          "volumePeriod": { "type": "integer", "minimum": 2, "maximum": 200 },
+          "minVolumeMultiple": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 },
+          "session": { "enum": ["today", "latest"], "default": "today", "description": "Today's NSE session or the latest completed session." }
+        }
+      },
+      "ResearchRun": {
+        "type": "object",
+        "required": ["id", "asOf", "plan"],
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "asOf": { "type": "integer", "description": "Run timestamp in Unix seconds." },
+          "plan": { "$ref": "#/components/schemas/ResearchPlan" },
+          "source": { "const": "Twelve Data" },
+          "rule": { "type": "object" },
+          "rows": {
+            "type": "array",
+            "description": "One row per strategy symbol containing measured results, supporting series or an error.",
+            "items": {
+              "type": "object",
+              "required": ["symbol"],
+              "properties": {
+                "symbol": { "type": "string" },
+                "error": { "type": "string" },
+                "series": { "type": "array", "items": { "type": "object" } },
+                "trades": { "type": "array", "items": { "type": "object" } }
+              }
+            }
+          },
+          "queries": { "type": "array", "items": { "type": "object" }, "description": "Upstream history request evidence." },
+          "kind": { "const": "equityHighVolume" },
+          "status": { "enum": ["no-session", "unavailable", "partial", "complete"] },
+          "sessionDate": { "type": ["string", "null"], "format": "date" },
+          "matches": { "type": "array", "items": { "type": "object" } },
+          "coverage": { "type": "object" }
+        },
+        "oneOf": [{ "required": ["source", "rows", "queries"] }, { "required": ["kind", "status", "matches", "coverage"] }]
+      },
       "Candle": {
         "type": "object",
         "required": ["time", "open", "high", "low", "close", "complete"],
@@ -550,6 +1175,7 @@
       },
       "Chart": {
         "type": "object",
+        "required": ["schema", "source", "symbol", "streamId", "revision", "intervalMinutes", "candles", "visibleRange"],
         "properties": {
           "schema": {
             "const": "market-chart.v1"
@@ -583,6 +1209,10 @@
           "timezone": {
             "const": "UTC"
           },
+          "priceCurrency": {
+            "type": ["string", "null"],
+            "description": "Instrument-specific quote currency when available."
+          },
           "formation": {
             "type": "object",
             "description": "Candidate on completed visible market candles, fitted boundaries, swing touches and the reason for a result or abstention."
@@ -611,7 +1241,12 @@
             }
           },
           "visibleRange": {
-            "type": "object"
+            "type": "object",
+            "required": ["from", "to"],
+            "properties": {
+              "from": { "type": ["integer", "null"] },
+              "to": { "type": ["integer", "null"] }
+            }
           },
           "summary": {
             "type": ["object", "null"],

@@ -116,6 +116,29 @@
 .dailyPricesScroll th { color: var(--muted); font-size: 11px; font-weight: 600; }
 .dailyPricesHint { display: none; }
 
+.agentApiSection {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 12px;
+}
+#dialogBody .agentApiSection h3 { margin: 0; font-size: 13px; }
+#agentChartStatus:empty, .agentRequests:empty { display: none; }
+.agentRequests { list-style: none; padding: 0; margin: 7px 0 0; }
+.agentRequests li {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  padding-block: 7px;
+  font-size: 12px;
+}
+.agentRequests li + li { border-top: 1px solid var(--line); }
+.agentApiSection code { color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+.agentRequests code { display: block; }
+.agentRequestOutcome { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.agentOperations { display: grid; gap: 8px; margin-bottom: 0; }
+.agentOperations dd { margin: 0; }
+
 @media (max-width: 655px) {
   .dataToolsPage { width: calc(100% - 28px); }
   .dataPageHeading { margin-bottom: 16px; }

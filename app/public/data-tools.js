@@ -1,4 +1,4 @@
-import { api, esc, icon, logo, modal, marketDataMessage } from "./shared.js";
+import { api, esc, icon, logo, modal, marketDataMessage, readAgentRequests } from "./shared.js";
 import { wireProvider } from "./explorer.js";
 import { tradingDates } from "./chart-tools.js";
 import { candleShape, candlePattern, candleSchedule, isNamedCandleShape } from "./candle-shape.js";
@@ -92,6 +92,92 @@ $("theme").onclick = () => {
 themeButton();
 $("dismiss").innerHTML = icon("close");
 $("dismiss").onclick = () => $("drawer").close();
+
+const agentRequestLabels = new Map([
+  ["/api/v1/workspace", "Read visible chart"],
+  ["/api/v1/chart", "Read chart"],
+  ["/api/v1/snapshot", "Save chart view"],
+  ["/api/v1/snapshots/{id}", "Read saved chart"],
+  ["/api/v1/sessions", "Read market sessions"],
+  ["/api/v1/compare", "Compare timeframes"],
+  ["/api/v1/pattern-scan", "Scan chart patterns"],
+  ["/api/v1/research/chart", "Chart Analyst request"],
+  ["/api/v1/research/plan", "Plan a strategy"],
+  ["/api/v1/research/chat", "Research Chat request"],
+  ["/api/v1/research/run", "Run a screen or backtest"],
+  ["/api/v1/research/runs/{id}", "Read saved strategy run"],
+]);
+
+function renderAgentRequests() {
+  const list = $("agentRequests");
+  if (!$("drawer").open || !list) return;
+  const entries = readAgentRequests().slice(0, 8);
+  $("agentRequestsEmpty").hidden = entries.length > 0;
+  list.innerHTML = entries.map(({ method, path, status, durationMs }) => {
+    const outcome = typeof status === "number" ? "HTTP " + status : status;
+    return `<li><div><strong>${esc(agentRequestLabels.get(path) || "Workspace API request")}</strong>
+      <code>${esc(method)} ${esc(path)}</code></div>
+      <span class="agentRequestOutcome">${esc(outcome)} · ${esc(durationMs)} ms</span></li>`;
+  }).join("");
+}
+
+function openAgentApi() {
+  modal("Agent API", `
+    <p>Read the chart and research evidence agents use.</p>
+    <nav class="actions" aria-label="Agent API reference">
+      <a class="raised" href="/agent-api.json" target="_blank" rel="noopener">OpenAPI JSON ↗</a>
+      <a class="raised" href="https://github.com/sarthakshipsai/twelve-data-chart-workspace/blob/main/app/AGENT-API.md" target="_blank" rel="noopener">Developer guide ↗</a>
+    </nav>
+    <section class="agentApiSection" aria-labelledby="agentChartTitle">
+      <h3 id="agentChartTitle">Current chart</h3>
+      <p>Read the most recent chart view in this browser workspace.</p>
+      <button class="primary" id="readAgentChart" type="button">Read chart JSON</button>
+      <p id="agentChartStatus" class="subtle" role="status"></p>
+      <details id="agentChartResponse" hidden><summary>View JSON response</summary><pre tabindex="0"></pre></details>
+    </section>
+    <section class="agentApiSection" aria-labelledby="agentActivityTitle">
+      <h3 id="agentActivityTitle">Recent requests</h3>
+      <p>Requests this tab sent to the workspace API.</p>
+      <p id="agentRequestsEmpty">No requests recorded yet.</p>
+      <ul id="agentRequests" class="agentRequests"></ul>
+    </section>
+    <details class="agentApiSection"><summary>Common API operations</summary>
+      <dl class="agentOperations">
+        <div><dt>Read the visible chart</dt><dd><code>GET /api/v1/workspace</code></dd></div>
+        <div><dt>Capture a chart view</dt><dd><code>POST /api/v1/snapshot</code></dd></div>
+        <div><dt>Read a saved chart</dt><dd><code>GET /api/v1/snapshots/{id}</code></dd></div>
+        <div><dt>Scan chart patterns</dt><dd><code>POST /api/v1/pattern-scan</code></dd></div>
+        <div><dt>Run a screen or backtest</dt><dd><code>POST /api/v1/research/run</code></dd></div>
+      </dl>
+    </details>`);
+  renderAgentRequests();
+
+  const button = $("readAgentChart");
+  const result = $("agentChartResponse");
+  const status = $("agentChartStatus");
+  button.onclick = async () => {
+    button.disabled = true;
+    status.textContent = "Reading chart…";
+    result.hidden = true;
+    result.open = false;
+    try {
+      const chart = await api("/api/v1/workspace", undefined, AbortSignal.timeout(10000));
+      const count = chart.candles.length;
+      status.textContent = [chart.symbol, count + (count === 1 ? " candle" : " candles"), "Revision " + chart.revision].join(" · ");
+      result.querySelector("pre").textContent = JSON.stringify(chart, null, 2);
+      result.hidden = false;
+    } catch (error) {
+      status.textContent = error.status === 409
+        ? "Open a chart and let the candles load, then try again."
+        : "The chart could not be read. Try again.";
+    } finally {
+      button.disabled = false;
+      renderAgentRequests();
+    }
+  };
+}
+
+$("agentApi").onclick = openAgentApi;
 
 const provider = wireProvider({ api, esc, icon, modal, onPlan(account) {
   $("mode").textContent = account.plan === "unconfigured" ? "No data connection" :
@@ -451,5 +537,9 @@ void Promise.all([api("/api/catalog"), provider.ready]).then(([entries]) => {
   catalogFailed = true;
   renderAccess();
 });
-if (location.hash === "#connection") $("connection").click();
-if (location.hash === "#explorer") $("explorer").click();
+function openLinkedDialog() {
+  const target = { "#connection": "connection", "#explorer": "explorer", "#agent-api": "agentApi" }[location.hash];
+  if (target) $(target).click();
+}
+window.addEventListener("hashchange", openLinkedDialog);
+openLinkedDialog();

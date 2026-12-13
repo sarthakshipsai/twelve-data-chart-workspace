@@ -13,7 +13,7 @@ The launcher serves the application at [localhost:4193](http://127.0.0.1:4193/).
 
 ## Browser workspaces
 
-For a shared installation, run `server.mjs` with `HOSTED_WORKSPACES=1`, `PUBLIC_MODE=0`, and `HOSTED_ORIGIN` set to the exact external HTTPS origin. Forward requests to the loopback service through an HTTPS reverse proxy that overwrites the client-IP header, supports event streams without buffering, and preserves the request origin. Secure cookies assign separate chart sessions and report stores. Set up the analyst CLI under a dedicated service account. The local MCP bridge is documented in [MCP.md](MCP.md).
+For a shared installation, run `server.mjs` with `HOSTED_WORKSPACES=1`, `PUBLIC_MODE=0`, and `HOSTED_ORIGIN` set to the exact external HTTPS origin. Forward requests to the loopback service through an HTTPS reverse proxy that overwrites the client-IP header, supports event streams without buffering, and preserves the request origin. Secure cookies assign separate chart sessions and report stores. Set up the analyst CLI under a dedicated service account for free-form replies. [Agent HTTP API](AGENT-API.md) · [Local MCP bridge](MCP.md)
 
 ## Try the engine on its own
 

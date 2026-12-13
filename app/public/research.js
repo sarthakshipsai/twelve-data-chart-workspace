@@ -460,17 +460,14 @@ export function mountAnalyst(
     if (!snapshot) return {
       body: "I couldn’t read this view. Choose Use current chart and try again.",
     };
+    const fallback = "A reply is unavailable right now. Try again in a moment.";
     modelController = new AbortController();
     try {
-      const response = await fetch("/api/v1/research/chart", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question, snapshotId: snapshot.id, anchor, conversation, historical: Boolean(historical) }),
-        signal: modelController.signal,
-      });
-      const result = await response.json();
-      if (!response.ok || typeof result.text !== "string" || !result.text.trim())
-        return { body: marketDataMessage(result.error, "A reply is unavailable right now. Try again in a moment.") };
+      const result = await api("/api/v1/research/chart",
+        { question, snapshotId: snapshot.id, anchor, conversation, historical: Boolean(historical) },
+        modelController.signal);
+      if (typeof result.text !== "string" || !result.text.trim())
+        return { body: marketDataMessage(result.error, fallback) };
       const structured = typeof result.body === "string" && result.body.trim().length > 0;
       const facts = Array.isArray(result.facts) ? result.facts.filter(pair => Array.isArray(pair) &&
         pair.length === 2 && pair.every(value => typeof value === "string" && value.trim())).slice(0, 4) : [];
@@ -481,8 +478,8 @@ export function mountAnalyst(
         note: structured && typeof result.note === "string" ? result.note : "",
         modelReply: true,
       };
-    } catch {
-      return { body: "A reply is unavailable right now. Try again in a moment." };
+    } catch (error) {
+      return { body: error?.status ? marketDataMessage(error, fallback) : fallback };
     }
   }
 

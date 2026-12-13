@@ -1,6 +1,6 @@
 # Twelve Data Chart Workspace
 
-A real-time market chart and research workspace built on Twelve Data. Traders can inspect candles, apply indicators, screen instruments and backtest strategies. HTTP and MCP interfaces expose the chart data to agents. [Live application](https://12data.sarthakshipsai.com/)
+A real-time market chart and research workspace built on Twelve Data. Traders can inspect candles, apply indicators, screen instruments and backtest strategies. HTTP and MCP interfaces expose the chart data to agents. [Live application](https://12data.sarthakshipsai.com/) · [Agent HTTP API](app/AGENT-API.md)
 
 ## Stack and architecture
 
@@ -30,4 +30,4 @@ test -e .env || cp .env.example .env
 
 Set `TWELVE_DATA_API_KEY` in `app/.env`, then run `npm start` from `app/`. The workspace listens at [localhost:4182](http://127.0.0.1:4182/). For free-form analyst replies, install the Codex CLI and authenticate with `codex login`.
 
-Run `npm test` from `app/` for the regression suite. See the [chart API](app/CHART-LIBRARY.md), [MCP interface](app/MCP.md), [benchmark methodology](app/BENCHMARK.md) and [release instructions](app/README.md#run-the-local-production-release).
+Run `npm test` from `app/` for the regression suite. See the [chart library API](app/CHART-LIBRARY.md), [MCP interface](app/MCP.md), [benchmark methodology](app/BENCHMARK.md) and [release instructions](app/README.md#run-the-local-production-release).

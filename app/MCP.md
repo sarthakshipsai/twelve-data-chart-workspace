@@ -2,18 +2,18 @@
 
 ## Local connection
 
-Run the chart workspace with `node server.mjs`. Configure an MCP client for Streamable HTTP at the workspace's loopback origin followed by `/mcp`. The examples use port `4191`. Use the port printed when your server starts.
+Run `npm start` from `app/`. Configure an MCP client for Streamable HTTP at the workspace's loopback origin followed by `/mcp`. The development server defaults to port `4182`. Use the port printed when your server starts.
 
 ```sh
-codex mcp add twelve-chart --url http://127.0.0.1:4191/mcp
-claude mcp add --transport http twelve-chart http://127.0.0.1:4191/mcp
-gemini mcp add --transport http twelve-chart http://127.0.0.1:4191/mcp
+codex mcp add twelve-chart --url http://127.0.0.1:4182/mcp
+claude mcp add --transport http twelve-chart http://127.0.0.1:4182/mcp
+gemini mcp add --transport http twelve-chart http://127.0.0.1:4182/mcp
 ```
 
 A desktop client that supports stdio can launch Node with the absolute path to `chart-agent.mjs`. Set `PORT` in the subprocess environment to match the running chart instance. Snapshots and strategy runs are held in that process and are cleared when it restarts. [Codex configuration](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) · [Claude Code configuration](https://code.claude.com/docs/en/mcp) · [Gemini CLI configuration](https://geminicli.com/docs/tools/mcp-server/)
 
 ```sh
-codex mcp add twelve-chart --env PORT=4191 -- node '/absolute/path/to/app/chart-agent.mjs'
+codex mcp add twelve-chart --env PORT=4182 -- node '/absolute/path/to/app/chart-agent.mjs'
 ```
 
 ## Available tools
@@ -32,9 +32,9 @@ The tools read retained data without consuming additional Twelve Data credits. A
 `GET /api/v1/agent-connection` reports `enabled`, `endpoint`, `transport`, `scope`, `auth` and `protocolVersions`. The client can verify the connection by listing the local gateway's four tools.
 
 ```sh
-curl -s http://127.0.0.1:4191/api/v1/agent-connection
+curl -s http://127.0.0.1:4182/api/v1/agent-connection
 
-curl -s http://127.0.0.1:4191/mcp \
+curl -s http://127.0.0.1:4182/mcp \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
   -H 'MCP-Protocol-Version: 2026-07-28' \
@@ -44,7 +44,9 @@ curl -s http://127.0.0.1:4191/mcp \
 
 The endpoint uses stateless Streamable HTTP with JSON responses. Revision `2026-07-28` uses per-request metadata and `server/discover`. Clients using `2025-11-25`, `2025-06-18` or `2025-03-26` negotiate their revision with `initialize` and send `notifications/initialized`. POST bodies are limited to 16 KiB and five seconds of receive time. Tool data is capped at 8 MiB of JSON before MCP encoding. [Current MCP Streamable HTTP specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http) · [Legacy handshake specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle)
 
-## Optional hosted connection
+## Optional shared-feed connection
+
+Hosted browser workspaces use the [session-scoped HTTP API](AGENT-API.md). The configuration below applies to a separate shared-feed deployment.
 
 A hosted chart process keeps MCP disabled until the operator configures `PUBLIC_MODE=1`, sets `MCP_PUBLIC_ORIGIN` to the exact HTTPS chart origin, and injects a random `MCP_BEARER_TOKEN` of at least 32 characters through the host’s secret store. Terminate TLS at the reverse proxy, forward the configured public `Host` and preserve the incoming `Origin` and `Authorization` headers. The MCP route authenticates the bearer on each request. If an Origin header is present, it must match the configured HTTPS origin. Keep the Node origin isolated behind the proxy.
 

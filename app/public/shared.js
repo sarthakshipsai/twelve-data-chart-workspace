@@ -71,6 +71,57 @@ export function isGreeting(text) {
   return /^(?:(?:hi|hello|hey|hiya|yo)(?:[\s,]+(?:there|twelve analyst))?|good (?:morning|afternoon|evening))[\s,.!?👋]*$/iu.test(text.trim());
 }
 
+const agentRequestKey = "td-agent-requests";
+const agentRequestLimit = 12;
+const agentRoutes = new Set([
+  "GET /api/v1/chart",
+  "GET /api/v1/workspace",
+  "GET /api/v1/sessions",
+  "GET /api/v1/snapshots/{id}",
+  "GET /api/v1/research/runs/{id}",
+  "POST /api/v1/snapshot",
+  "POST /api/v1/compare",
+  "POST /api/v1/pattern-scan",
+  "POST /api/v1/research/run",
+  "POST /api/v1/research/chart",
+  "POST /api/v1/research/plan",
+  "POST /api/v1/research/chat",
+]);
+const networkError = "Network error";
+const aborted = "Aborted";
+let unsavedAgentRequests;
+
+function agentRoute(path, method) {
+  if (typeof path !== "string") return;
+  const route = path.split(/[?#]/, 1)[0]
+    .replace(/^(\/api\/v1\/(?:snapshots|research\/runs))\/[^/]+$/, "$1/{id}");
+  if (agentRoutes.has(`${method} ${route}`)) return route;
+}
+
+export function readAgentRequests() {
+  let requests;
+  try { requests = unsavedAgentRequests ?? JSON.parse(sessionStorage.getItem(agentRequestKey)); } catch {}
+  if (!Array.isArray(requests)) return [];
+  return requests.slice(0, agentRequestLimit).flatMap((entry) => {
+    const { method, path, status, durationMs } = entry ?? {};
+    if (typeof method !== "string" || typeof path !== "string" || !agentRoutes.has(`${method} ${path}`) ||
+        !Number.isFinite(durationMs) || durationMs < 0 ||
+        !(Number.isInteger(status) || status === networkError || status === aborted)) return [];
+    return [{ method, path, status, durationMs }];
+  });
+}
+
+function recordAgentRequest(method, path, status, startedAt) {
+  const durationMs = Math.round(performance.now() - startedAt);
+  const requests = [{ method, path, status, durationMs }, ...readAgentRequests()].slice(0, agentRequestLimit);
+  try {
+    sessionStorage.setItem(agentRequestKey, JSON.stringify(requests));
+    unsavedAgentRequests = undefined;
+  } catch {
+    unsavedAgentRequests = requests;
+  }
+}
+
 let hostedReady;
 const hosted = typeof document === "object" && document.querySelector?.('meta[name="td-hosted-workspace"]');
 function ensureHostedWorkspace() {
@@ -90,17 +141,20 @@ function ensureHostedWorkspace() {
 
 export async function api(path, body, signal) {
   if (hosted && path.startsWith("/api/") && path !== "/api/catalog") await ensureHostedWorkspace();
-  const r = await fetch(
-    path,
-    body
-      ? {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body),
-          signal,
-        }
-      : { signal },
-  );
+  const method = body ? "POST" : "GET";
+  const request = body
+    ? { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal }
+    : { signal };
+  const route = agentRoute(path, method);
+  const startedAt = route ? performance.now() : 0;
+  let r;
+  try {
+    r = await fetch(path, request);
+  } catch (error) {
+    if (route) recordAgentRequest(method, route, signal?.aborted || error?.name === "AbortError" ? aborted : networkError, startedAt);
+    throw error;
+  }
+  if (route) recordAgentRequest(method, route, r.status, startedAt);
   if (!r.ok) {
     let message = "Request failed.";
     try { message = (await r.json()).error || message; } catch {}

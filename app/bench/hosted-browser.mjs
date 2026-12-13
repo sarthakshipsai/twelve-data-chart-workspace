@@ -67,6 +67,28 @@ try {
   }, [path, body]);
   assert.equal((await call(a, "/api/v1/feed")).data.provider.symbol, "BTC/USD");
   assert.equal((await call(b, "/api/v1/feed")).data.provider.symbol, "ETH/USD");
+  await a.page.locator("#agentNav").click();
+  const share = a.page.locator("#drawer");
+  const snapshotLink = await share.getByRole("link", { name: /Saved chart JSON/ }).getAttribute("href");
+  const snapshot = await call(a, snapshotLink);
+  assert.equal(snapshot.status, 200);
+  assert.equal(snapshot.data.symbol, "BTC/USD");
+  assert.ok(snapshot.data.candles.length > 0);
+  assert.equal((await call(b, snapshotLink)).status, 404);
+
+  await share.getByRole("link", { name: "Agent API", exact: true }).click();
+  const agentPanel = a.page.getByRole("dialog", { name: "Agent API" });
+  await agentPanel.locator("#agentRequests").getByText("POST /api/v1/snapshot", { exact: true }).waitFor();
+  await a.page.setViewportSize({ width: 390, height: 844 });
+  assert.equal(await a.page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  await agentPanel.getByRole("button", { name: "Read chart JSON" }).click();
+  await agentPanel.getByText(/BTC\/USD · [1-9]\d* candles? · Revision/).waitFor();
+  await agentPanel.getByText("View JSON response", { exact: true }).click();
+  const visible = JSON.parse(await agentPanel.locator("#agentChartResponse pre").textContent());
+  assert.equal(visible.symbol, "BTC/USD");
+  assert.ok(visible.candles.length > 0);
+  await agentPanel.locator("#agentRequests").getByText("GET /api/v1/workspace", { exact: true }).waitFor();
+  assert.equal((await a.context.request.get(origin + "/agent-api.json")).status(), 200);
   const plan = (symbol) => ({ mode: "backtest", strategy: "channel", symbols: [symbol], interval: 1440, bars: 30, feeBps: 0 });
   const [first, second] = await Promise.all([call(a, "/api/v1/research/run", plan("BTC/USD")), call(b, "/api/v1/research/run", plan("ETH/USD"))]);
   assert.equal(first.status, 201);

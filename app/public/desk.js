@@ -1904,7 +1904,11 @@ async function capture() {
           "Open this view again with the same dates and indicators. The link works on this Mac while the view is saved.") +
         '</p><div class="actions"><button class="primary" id="copy">Copy chart link</button><a class="raised" href="' +
         esc(human) +
-        '" target="_blank" rel="noopener">Open saved chart ↗</a></div><p id="shareStatus" class="subtle" role="status" hidden></p>',
+        '" target="_blank" rel="noopener">Open saved chart ↗</a></div>' +
+        '<p><a href="/api/v1/snapshots/' +
+        encodeURIComponent(snap.id) +
+        '" target="_blank" rel="noopener">Saved chart JSON ↗</a> · <a href="/data.html#agent-api">Agent API</a></p>' +
+        '<p id="shareStatus" class="subtle" role="status" hidden></p>',
     );
     $("copy").onclick = async () => {
       try {
