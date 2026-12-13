@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#111214" />
+    <title>Twelve Data · Chart workspace</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/app.css" />
+    <link rel="stylesheet" href="/desk.css" />
+    <link rel="stylesheet" href="/instrument-finder.css" />
+    <link rel="stylesheet" href="/instrument-art.css" />
+    <link rel="stylesheet" href="/market-sessions.css" />
+    <link rel="stylesheet" href="/chart-dock.css" />
+    <link rel="stylesheet" href="/workspace-shell.css">
+    <link rel="modulepreload" href="/chart-engine/index.js" />
+    <link rel="modulepreload" href="/chart-engine/core.js" />
+    <link rel="modulepreload" href="/chart-engine/input.js" />
+    <link rel="modulepreload" href="/chart-engine/renderer.js" />
+    <link rel="modulepreload" href="/chart-engine/scale.js" />
+    <link rel="modulepreload" href="/chart-engine/series.js" />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("er-theme") === "light" ? "light" : "dark";
+      } catch {}
+    </script>
+  </head>
+  <body class="chartWorkspace">
+    <header class="top workspaceHeader">
+      <a class="brand" href="/" aria-label="Twelve Data charts">
+        <img class="wordLight" alt="" src="/logos/twelvedata-silver.svg">
+        <img class="wordDark" alt="" src="/logos/twelvedata-graphite.svg">
+        <img class="compactMark" alt="" src="/mark.svg">
+      </a>
+      <nav class="topNav" aria-label="Workspace"><a href="/" id="chartsNav" class="active" aria-current="page">Charts</a><a href="/research-chat.html">Research Chat</a><a href="/data.html" id="dataNav">Data tools</a><a href="/benchmark.html">Benchmark</a></nav>
+      <div class="topRight"><button type="button" class="iconButton" id="theme" title="Switch theme" aria-label="Switch theme"></button></div>
+    </header>
+    <div class="shell">
+      <main class="desk">
+        <div class="deskGrid">
+          <section class="card terminal" aria-label="Price chart">
+            <header class="instrumentHeader">
+              <div class="instrumentLine">
+                <h1>
+                  <button
+                    id="findMarket"
+                    class="symbolSwitch"
+                    aria-haspopup="dialog"
+                    title="Search symbols (/ or ⌘/Ctrl K)"
+                  >
+                    <span id="headLogo"></span><span id="tickerName"></span
+                    ><svg
+                      class="icon symbolArrow"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </button>
+                </h1>
+                <div class="instrumentActions">
+                  <button
+                    id="watchlistButton"
+                    class="iconButton"
+                    aria-label="Watchlist"
+                    aria-haspopup="dialog"
+                    aria-controls="watchlistPanel"
+                    aria-expanded="false"
+                    title="Watchlist"
+                  ></button>
+                  <button type="button" class="iconButton" id="agentNav" disabled aria-label="Share chart" title="Share chart"></button>
+                  <div id="toolLaunchSlot"></div>
+                </div>
+              </div>
+              <div id="pair"></div>
+              <div class="quoteBand">
+                <div class="quoteLine">
+                  <div id="price">—</div>
+                  <span id="change">—</span><small id="changePeriod"></small>
+                </div>
+              </div>
+              <div class="quoteMeta">
+                <span id="quoteStamp"></span
+                ><span id="streamState">Connecting…</span>
+              </div>
+            </header>
+            <section
+              id="marketSessions"
+              class="marketSessions"
+              aria-label="Dubai clock and regional sessions"
+            ></section>
+            <div class="toolbar">
+              <button id="intervals" class="picker"></button>
+              <button id="chartType" class="picker"></button>
+              <span class="toolDivider"></span>
+              <button
+                class="toolDrop"
+                id="indicatorBtn"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="studyPanel"
+              ></button>
+              <button type="button" id="chartSettings" class="iconButton" aria-label="Chart settings" title="Chart settings" aria-haspopup="dialog" aria-controls="chartPreferences" aria-expanded="false"></button>
+              <button class="smallBtn"
+                id="expandChart"
+                title="Expand chart"
+                aria-label="Expand chart"
+                aria-pressed="false"
+              >
+                <span aria-hidden="true">⛶</span><span class="exitFocusText">Back to workspace</span>
+              </button>
+            </div>
+            <p id="chartMessage" role="status" hidden></p>
+            <div id="pickNotice" role="status" hidden>
+              <span
+                >Select a candle. Arrow keys move, Enter
+                selects.</span
+              ><button type="button">Cancel</button>
+            </div>
+            <div class="candleStrip">
+              <div
+                class="candleRead"
+                id="candleRead"
+                aria-label="Market candle values"
+              ></div>
+              <button id="backToAnalysis" type="button" hidden>Back to Twelve Analyst</button>
+              <button id="clearCandle" type="button" hidden>
+                Clear selection
+              </button>
+            </div>
+            <div class="overlayLegend" id="overlayLegend" aria-label="Price overlays"></div>
+            <div class="canvasShell">
+              <canvas
+                id="canvas"
+                tabindex="0"
+                aria-label="Market chart. Drag or scroll the right price axis to scale candles. Left and Right inspect candles, Up and Down pan price, Shift with Up or Down zooms price. Zero fits prices. Plus and minus zoom time, and Home returns to latest."
+              ></canvas>
+              <div class="candleLens" id="candleLens" hidden></div>
+            </div>
+            <div class="chartNavigation" role="group" aria-label="Chart navigation">
+              <div class="timeZoom">
+                <button type="button" id="zoomOut" title="Show more candles (−)"><span aria-hidden="true">−</span><span class="zoomLabel">Zoom out</span></button>
+                <button type="button" id="zoomIn" title="Show fewer candles (+)"><span aria-hidden="true">+</span><span class="zoomLabel">Zoom in</span></button>
+              </div>
+              <div class="chartScaleActions">
+                <button type="button" id="fitPrice" title="Fit prices to visible candles (0)" disabled>Fit price</button>
+                <button type="button" id="resetView" title="Restore the starting time window and price scale" disabled>Reset view</button>
+              </div>
+              <div class="plotTools" role="group" aria-label="Drawing tools">
+                <button id="hideAnnotation" type="button" aria-label="Hide analyst annotation" title="Hide analyst annotation" hidden></button>
+                <button
+                  id="measure"
+                  type="button"
+                  aria-label="Measure between two candles"
+                  title="Measure between two candles (M)"
+                  aria-pressed="false"
+                ></button>
+              </div>
+            </div>
+            <div id="measureRead" class="measureRead" hidden>
+              <output></output
+              ><button aria-label="Clear measurement">Clear</button>
+            </div>
+            <div id="studyPanes"></div>
+            <small role="status" id="studyNotice"></small>
+            <div class="navigator">
+              <svg
+                id="navigator"
+                aria-hidden="true"
+                preserveAspectRatio="none"
+                viewBox="0 0 800 30"
+              ></svg
+              ><input
+                id="historyPan"
+                type="range"
+                aria-label="Pan visible chart through loaded history"
+                min="0"
+                max="100"
+                value="100"
+              />
+            </div>
+            <div class="chartFoot">
+              <div class="rangePresets" aria-label="Visible history">
+                <button data-range="1D">1D</button><button data-range="5D">5D</button><button data-range="1M" title="One month">1 mo</button><button data-range="6M" title="Six months">6 mo</button><button data-range="YTD">YTD</button><button data-range="1Y">1Y</button><button data-range="All">All</button>
+              </div>
+              <dl class="visibleRangeStats" aria-label="Prices across the visible candles">
+                <div><dt>Visible high</dt><dd id="visibleHigh">—</dd></div>
+                <div><dt>Visible low</dt><dd id="visibleLow">—</dd></div>
+              </dl>
+            </div>
+          </section>
+          <aside id="chartDock" aria-label="Chart tools" hidden>
+            <div id="dockContent">
+              <div id="toolDockSlot"></div>
+              <section
+                class="card inspector"
+                id="inspector"
+                aria-label="Chart details"
+                hidden
+              >
+                <div class="inspectTabs" role="group" aria-label="Details view">
+                  <button type="button" class="on" id="candleTab" aria-pressed="true">
+                    Candle</button
+                  ><button type="button" id="agentTab" aria-pressed="false">
+                    Visible range
+                  </button>
+                </div>
+                <div id="inspectBody"></div>
+                <div class="inspectRange">
+                  <span>Visible high / low</span><b id="range">—</b>
+                </div>
+                <div class="detailActions">
+                  <button type="button" id="instrumentNav"></button
+                  ><button type="button" id="snapshot" disabled></button>
+                </div>
+                <small id="workspaceSyncNotice" role="status" hidden></small>
+              </section>
+              <section
+                class="card analystPanel"
+                id="chartAnalyst"
+                aria-label="Twelve Analyst"
+                hidden
+              ></section>
+            </div>
+          </aside>
+        </div>
+        <footer class="marketAttribution">
+          <span>Market data provided by</span>
+          <a href="https://twelvedata.com/" target="_blank" rel="noreferrer" aria-label="Twelve Data">
+            <img class="onLight" src="/logos/twelvedata-silver.svg" width="100" height="18" alt="">
+            <img class="onDark" src="/logos/twelvedata-graphite.svg" width="100" height="18" alt="">
+          </a>
+        </footer>
+      </main>
+    </div>
+    <div id="dockSwitch" role="group" aria-label="Chart panels">
+      <button
+        id="askQuick"
+        type="button"
+        aria-controls="chartAnalyst"
+        aria-label="Twelve Analyst"
+        aria-expanded="false"
+      ></button>
+      <button
+        id="inspectToggle"
+        type="button"
+        aria-controls="inspector"
+        aria-label="Chart details"
+        aria-expanded="false"
+      ></button>
+    </div>
+    <section popover="manual" id="chartPreferences" class="workspaceFlyout" role="dialog" aria-labelledby="preferencesTitle">
+      <div class="flyTitle"><h2 id="preferencesTitle">Chart settings</h2><button id="closePreferences" class="iconButton" type="button" aria-label="Close chart settings">×</button></div>
+      <label>Time zone<select id="zone" aria-label="Chart timezone"></select></label>
+      <label>Time axis<select id="timeMode" aria-label="Time axis spacing"><option value="ordinal">Trading bars</option><option value="elapsed">Elapsed time</option></select></label>
+      <label>Session shading<select id="sessionShade" aria-label="Shade a session on the chart"><option value="">Off</option><option>Sydney</option><option>Tokyo</option><option>London</option><option>New York</option></select></label>
+      <div class="chartSettingsActions">
+        <button id="latest" type="button">Go to latest candle</button>
+        <button id="feedBtn" type="button"><span>Market feed</span></button>
+        <button id="help" type="button">Chart shortcuts</button>
+      </div>
+    </section>
+    <dialog id="toolSheet" aria-label="Chart tools"></dialog>
+    <section
+      popover="manual"
+      role="dialog"
+      id="studyPanel"
+      class="workspaceFlyout"
+      aria-labelledby="studyHeading"
+    >
+      <div class="flyTitle">
+        <h2 id="studyHeading">Indicators</h2>
+        <button
+          class="iconButton"
+          id="closeStudies"
+          aria-label="Close indicators"
+        >
+          ×
+        </button>
+      </div>
+      <div id="studyContent"></div>
+    </section>
+    <section
+      popover="manual"
+      role="dialog"
+      id="sessionPanel"
+      class="workspaceFlyout"
+      aria-label="Market sessions"
+    ></section>
+    <section
+      popover="manual"
+      role="dialog"
+      id="watchlistPanel"
+      class="workspaceFlyout"
+      aria-labelledby="watchlistTitle"
+    >
+      <div class="flyTitle">
+        <h2 id="watchlistTitle">Watchlist</h2>
+        <button id="searchFromWatchlist" type="button">Search symbols</button>
+      </div>
+      <div class="watchlistRows"></div>
+      <button type="button" id="saveCurrentSymbol">Save current symbol</button>
+    </section>
+    <dialog id="drawer">
+      <div class="dialogTop">
+        <h2 id="dialogTitle"></h2>
+        <button id="dismiss" class="iconButton" aria-label="Close dialog">
+          ✕
+        </button>
+      </div>
+      <div id="dialogBody"></div>
+    </dialog>
+    <script type="module" src="/desk.js"></script>
+  </body>
+</html>

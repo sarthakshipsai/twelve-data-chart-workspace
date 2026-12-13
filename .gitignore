@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.account-cache.json*
+.DS_Store
+release/
+*.log

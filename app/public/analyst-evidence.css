@@ -1,0 +1,189 @@
+.answerReading .readingMeta {
+  display: block;
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.answerReading > .modelReply {
+  margin-top: 0;
+  color: var(--text);
+  white-space: pre-wrap;
+}
+
+.answerSequence {
+  margin: 11px 0 12px;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.answerSequence li {
+  position: relative;
+  padding: 0 0 10px 17px;
+}
+
+.answerSequence li:last-child {
+  padding-bottom: 0;
+}
+
+.answerSequence li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset: 8px auto -8px 3px;
+  width: 1px;
+  background: var(--line);
+}
+
+.answerSequence li::after {
+  content: "";
+  position: absolute;
+  inset: 5px auto auto 0;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--neutral);
+  border-radius: 50%;
+  background: var(--panel);
+}
+
+.answerSequence li:last-child::after {
+  border-color: var(--blue);
+  background: var(--blue);
+}
+
+.sequencePrice {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px 8px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.sequencePrice span {
+  font-weight: 560;
+}
+
+.sequencePrice strong {
+  text-align: end;
+  font-weight: 650;
+}
+
+.sequenceTiming {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.volCompare {
+  display: grid;
+  gap: 5px;
+  margin: 11px 0 8px;
+  padding: 8px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--lower);
+  font-variant-numeric: tabular-nums;
+}
+
+.volCompare figcaption,
+.volumeRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 8px;
+  align-items: baseline;
+}
+
+.volCompare figcaption {
+  font-size: 11px;
+  font-weight: 560;
+}
+
+.volCompare figcaption strong {
+  color: var(--blue);
+  font-weight: 650;
+}
+
+.volumeRow,
+.volumeCutoff {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.volumeRow b {
+  color: var(--text);
+  max-width: 15ch;
+  font-weight: 600;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.volTrack {
+  grid-column: 1 / -1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.volTrack i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--blue);
+}
+
+.volumeRow + .volumeRow i {
+  background: var(--neutral);
+}
+
+.answerReading .answerShare:focus-visible {
+  outline: 1.5px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.answerReading .answerShare {
+  display: inline-block;
+  margin-top: 5px;
+  color: var(--blue);
+  font-size: 11px;
+  padding-block: 5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.analystStarters { display: grid; gap: 7px; list-style: none; margin: 0; padding: 0; }
+.analystStarters button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.45;
+  text-align: start;
+}
+.analystStarters button:hover, .analystStarters button:focus-visible {
+  border-color: var(--neutral); background: var(--lower);
+}
+.analystCompareHint { margin: 5px 3px 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
+#analysisNavigation { margin: 0; padding: 7px 12px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+
+@media (min-width: 560px) and (max-width: 820px) {
+  .deskGrid.hasChartDock .analystBody {
+    padding-inline: 11px;
+  }
+
+  .deskGrid.hasChartDock .sequencePrice {
+    font-size: 11px;
+  }
+}

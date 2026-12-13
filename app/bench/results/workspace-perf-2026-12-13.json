@@ -1,0 +1,74 @@
+{
+  "environment": {
+    "browser": "chrome 158.0.8127.108",
+    "host": "darwin 25.6.0 arm64 Apple M1",
+    "memoryGiB": 8,
+    "node": "v24.11.0",
+    "viewport": "1280 × 850 CSS px at DPR 2",
+    "fixture": "BTC/USD · 360 recorded 1m candles · SMA 20"
+  },
+  "metric": "Milliseconds to the next animation-frame callback after the nonempty chart draw or answer DOM update. Load starts at navigation; interaction starts at the trusted event timestamp. p95 uses nearest rank.",
+  "runs": {
+    "1x": {
+      "load": {
+        "n": 7,
+        "median": 155.1,
+        "p95": 284.4,
+        "min": 142.9,
+        "max": 284.4
+      },
+      "hover": {
+        "n": 40,
+        "median": 31.3,
+        "p95": 32.2,
+        "min": 26.9,
+        "max": 33
+      },
+      "zoom": {
+        "n": 40,
+        "median": 47.7,
+        "p95": 48.7,
+        "min": 18.1,
+        "max": 48.8
+      },
+      "answer": {
+        "n": 40,
+        "median": 15.1,
+        "p95": 15.8,
+        "min": 14.1,
+        "max": 16.2
+      }
+    },
+    "4x": {
+      "load": {
+        "n": 7,
+        "median": 487.8,
+        "p95": 600,
+        "min": 405.4,
+        "max": 600
+      },
+      "hover": {
+        "n": 40,
+        "median": 31.5,
+        "p95": 32.1,
+        "min": 29.3,
+        "max": 32.5
+      },
+      "zoom": {
+        "n": 40,
+        "median": 47.9,
+        "p95": 48.9,
+        "min": 39.1,
+        "max": 49.2
+      },
+      "answer": {
+        "n": 40,
+        "median": 14.3,
+        "p95": 20.9,
+        "min": 11.3,
+        "max": 21.3
+      }
+    }
+  },
+  "upstreamRequests": 0
+}

@@ -1,0 +1,133 @@
+.dataToolsPage {
+  width: min(100% - 40px, 1060px);
+  margin: clamp(26px, 6vh, 60px) auto;
+}
+
+.dataPageHeading { margin-bottom: 23px; }
+.dataPageHeading h1 { margin: 0; font-size: clamp(28px, 4vw, 42px); letter-spacing: -.045em; }
+.dataPageHeading p { margin: 7px 0 19px; font-size: 14px; }
+.dataToolsPage :is(p, small), #mode { color: var(--muted); }
+.dataToolsPage p:empty { display: none; }
+
+.dataConnection, #datasetForm {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.dataConnection #mode { font-size: 12px; margin-inline-start: 4px; }
+.dataToolsPage button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; }
+.dataToolsPage button .icon { width: 15px; height: 15px; }
+
+.dataWorkspace {
+  display: grid;
+  grid-template-columns: minmax(235px, .85fr) minmax(0, 1.65fr);
+  align-items: start;
+  gap: 16px;
+}
+
+.dataPicker, .marketDataset {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  padding: clamp(15px, 2.7vw, 26px);
+}
+
+.dataPicker h2 { margin: 0 0 18px; font-size: 17px; letter-spacing: -.02em; }
+.dataPicker label { display: block; margin: 0 0 5px; font-size: 12px; font-weight: 600; }
+.dataWorkspace input, .dataPicker .fieldChoice {
+  padding-inline: 9px;
+  border: 1px solid var(--neutral);
+  border-radius: 6px;
+  background: var(--lower);
+  color: var(--text);
+  font: 500 13px/1.35 Montserrat, Arial, sans-serif;
+}
+.dataPicker .fieldChoice { justify-content: space-between; }
+.dataPicker .fieldChoice[aria-expanded="true"] { border-color: var(--faint); }
+.dataPicker .fieldChoice:focus-visible { outline: 1.5px solid var(--muted); outline-offset: 2px; }
+.dataPicker :is(.fieldChoice, input) { width: 100%; min-height: 44px; margin: 0 0 14px; }
+.dataPicker #marketSymbol { margin-bottom: 7px; font-variant-numeric: tabular-nums; }
+.dataPicker #datasetRoute-choice { margin-bottom: 0; }
+.marketPresets { display: flex; gap: 5px; flex-wrap: wrap; }
+.marketPresets button {
+  min-height: 32px;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--lower);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.marketPresets button:hover, .marketPresets button[aria-pressed="true"] { border-color: var(--faint); color: var(--text); }
+.dataPicker #symbolHelp { margin: 7px 0 17px; max-width: 30ch; font-size: 11px; line-height: 1.5; }
+
+.dataMarketHead { display: flex; align-items: center; gap: 8px; }
+#marketMark:empty { display: none; }
+#marketMark .assetLogo { width: 26px; height: 26px; }
+.marketDataset h2 { margin: 5px 0 8px; font-size: clamp(21px, 3vw, 26px); letter-spacing: -.035em; }
+#marketName { margin: 0; font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
+#datasetDescription { margin: 0 0 19px; font-size: 13px; line-height: 1.55; }
+.datasetTerms {
+  display: flex;
+  gap: 14px 26px;
+  flex-wrap: wrap;
+  margin: 0 0 17px;
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+}
+.datasetTerms dt { font-size: 11px; color: var(--muted); }
+.datasetTerms dd { margin: 3px 0 0; font-size: 13px; font-weight: 600; }
+#datasetForm { align-items: end; }
+#datasetForm label { display: grid; gap: 4px; font-size: 12px; font-weight: 600; }
+#datasetForm input { width: 128px; min-height: 40px; }
+#datasetStatus { margin: 12px 0 0; font-size: 12px; line-height: 1.5; }
+#datasetResult { overflow-wrap: anywhere; font-size: 13px; font-variant-numeric: tabular-nums; }
+#datasetResult:not(:empty) { margin-top: 14px; }
+#datasetResult dl { margin: 8px 0; }
+#datasetResult dl div {
+  display: grid;
+  grid-template-columns: minmax(8ch, 1fr) minmax(0, 2fr);
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+#datasetResult dt { color: var(--muted); }
+#datasetResult dd { margin: 0; text-align: end; }
+#datasetResult details { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 8px; }
+#datasetResult summary { color: var(--text); cursor: pointer; padding: 4px 0; }
+#datasetResult details[open] > summary { margin-bottom: 8px; }
+#datasetResult article + article { border-top: 1px solid var(--line); margin-top: 14px; }
+.dataQuote { padding: 8px 0 16px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 10px; }
+.dataQuote small { width: 100%; font-size: 11px; }
+.dataQuote strong { font-size: clamp(21px, 3vw, 32px); letter-spacing: -.035em; line-height: 1.3; }
+.dataQuote span { font-weight: 600; }
+.marketDataset [data-move="up"] { color: var(--gain-ink); }
+.marketDataset [data-move="down"] { color: var(--loss-ink); }
+.dailyPricesScroll { max-width: 100%; overflow-x: auto; }
+.dailyPricesScroll table { border-collapse: collapse; width: 100%; white-space: nowrap; }
+.dailyPricesScroll th, .dailyPricesScroll td { text-align: end; padding: 9px 9px 9px 0; border-bottom: 1px solid var(--line); }
+.dailyPricesScroll th:first-child, .dailyPricesScroll td:first-child { text-align: start; }
+.dailyPricesScroll th { color: var(--muted); font-size: 11px; font-weight: 600; }
+.dailyPricesHint { display: none; }
+
+@media (max-width: 655px) {
+  .dataToolsPage { width: calc(100% - 28px); }
+  .dataPageHeading { margin-bottom: 16px; }
+  .dataWorkspace { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .dataPicker h2 { margin-bottom: 12px; }
+}
+
+@media (max-width: 440px) {
+  .dailyPricesHint { display: block; font-size: 11px; margin: 6px 0 0; }
+}
+
+@media (any-pointer: coarse) {
+  .dataToolsPage button { min-height: 44px; }
+  .marketPresets button { min-height: 36px; }
+}

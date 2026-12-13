@@ -1,0 +1,209 @@
+{
+  "environment": {
+    "channel": "chrome",
+    "headless": true,
+    "browser": "158.0.8127.108",
+    "product": "darwin",
+    "release": "25.6.0",
+    "architecture": "arm64",
+    "cpu": "Apple M1",
+    "memoryGiB": 8,
+    "node": "v24.11.0",
+    "viewport": "1440x900 CSS px at DPR 2, then 390x844 CSS px at DPR 2"
+  },
+  "workload": {
+    "historyPerChart": 5000,
+    "initialVisiblePerChart": 300,
+    "coldLoad": {
+      "applyBothMs": {
+        "samples": 1,
+        "p50": 12.3,
+        "p95": 12.3,
+        "max": 12.3
+      },
+      "drawCallbackPerChartMs": {
+        "samples": 2,
+        "p50": 0.5,
+        "p95": 13,
+        "max": 13
+      },
+      "updateEndToBothRenderCallbacksMs": {
+        "samples": 1,
+        "p50": 13.6,
+        "p95": 13.6,
+        "max": 13.6
+      },
+      "updateEndToFollowingRafMs": {
+        "samples": 1,
+        "p50": 14.6,
+        "p95": 14.6,
+        "max": 14.6
+      }
+    },
+    "warmLoad": {
+      "applyBothMs": {
+        "samples": 1,
+        "p50": 8.4,
+        "p95": 8.4,
+        "max": 8.4
+      },
+      "drawCallbackPerChartMs": {
+        "samples": 2,
+        "p50": 0.2,
+        "p95": 0.4,
+        "max": 0.4
+      },
+      "updateEndToBothRenderCallbacksMs": {
+        "samples": 1,
+        "p50": 1.3,
+        "p95": 1.3,
+        "max": 1.3
+      },
+      "updateEndToFollowingRafMs": {
+        "samples": 1,
+        "p50": 8.1,
+        "p95": 8.1,
+        "max": 8.1
+      }
+    },
+    "steady": {
+      "ticksPerChart": 12,
+      "cadenceMs": 1000,
+      "applyBothMs": {
+        "samples": 12,
+        "p50": 0.1,
+        "p95": 0.4,
+        "max": 0.4
+      },
+      "drawCallbackPerChartMs": {
+        "samples": 24,
+        "p50": 0.4,
+        "p95": 0.7,
+        "max": 0.9
+      },
+      "updateEndToBothRenderCallbacksMs": {
+        "samples": 12,
+        "p50": 1.2,
+        "p95": 16.1,
+        "max": 16.1
+      },
+      "updateEndToFollowingRafMs": {
+        "samples": 12,
+        "p50": 14.6,
+        "p95": 32.7,
+        "max": 32.7
+      }
+    },
+    "burst": {
+      "batches": 90,
+      "revisionsPerChartPerBatch": 16,
+      "applyBothMs": {
+        "samples": 90,
+        "p50": 0.2,
+        "p95": 0.3,
+        "max": 1.1
+      },
+      "drawCallbackPerChartMs": {
+        "samples": 180,
+        "p50": 0.4,
+        "p95": 0.7,
+        "max": 1
+      },
+      "updateEndToBothRenderCallbacksMs": {
+        "samples": 90,
+        "p50": 17.3,
+        "p95": 18.3,
+        "max": 18.6
+      },
+      "updateEndToFollowingRafMs": {
+        "samples": 90,
+        "p50": 33.2,
+        "p95": 33.7,
+        "max": 34.3
+      }
+    },
+    "interaction": {
+      "rAFIntervalMs": {
+        "samples": 90,
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8
+      },
+      "interactionSubmissionMs": {
+        "samples": 90,
+        "p50": 0.1,
+        "p95": 0.2,
+        "max": 1.5
+      },
+      "drawCallbackPerChartMs": {
+        "samples": 180,
+        "p50": 0.4,
+        "p95": 0.6,
+        "max": 1
+      },
+      "intervalsAbove25ms": 0
+    },
+    "resize": {
+      "applyBothMs": {
+        "samples": 6,
+        "p50": 0.1,
+        "p95": 0.1,
+        "max": 0.1
+      },
+      "drawCallbackPerChartMs": {
+        "samples": 12,
+        "p50": 0.4,
+        "p95": 0.6,
+        "max": 0.6
+      },
+      "updateEndToBothRenderCallbacksMs": {
+        "samples": 6,
+        "p50": 17.3,
+        "p95": 17.8,
+        "max": 17.8
+      },
+      "updateEndToFollowingRafMs": {
+        "samples": 6,
+        "p50": 33.2,
+        "p95": 34,
+        "max": 34
+      }
+    },
+    "viewport": {
+      "historyPinnedDuringAppend": true,
+      "crosshairSkipsMissingIntervals": true
+    }
+  },
+  "mobile": {
+    "stacked": true,
+    "fit": true,
+    "resizePreservedAnchors": true,
+    "resizedBackingStorePx": [
+      620,
+      460
+    ],
+    "visibleBeforePinch": 300,
+    "visibleAfterPinch": [
+      151,
+      151
+    ]
+  },
+  "lifecycle": {
+    "pairs": 25,
+    "destroyedCharts": 50,
+    "lateCallbacks": 0,
+    "remainingMountedNodes": 0
+  },
+  "memoryBefore": {
+    "usedHeapBytes": 2780556,
+    "documents": 1,
+    "nodes": 20,
+    "jsEventListeners": 13
+  },
+  "memoryAfter": {
+    "usedHeapBytes": 2789252,
+    "documents": 1,
+    "nodes": 20,
+    "jsEventListeners": 13
+  }
+}

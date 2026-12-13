@@ -1,0 +1,276 @@
+{
+  "runs": [
+    {
+      "engine": "Chrome",
+      "browser": "158.0.8127.108",
+      "results": [
+        {
+          "interval": 5,
+          "label": "5m",
+          "history": true,
+          "quote": "Last candle · 9 Dec, 12:00:00 Dubai",
+          "cutoff": 1796802900
+        },
+        {
+          "interval": 15,
+          "label": "15m",
+          "history": true,
+          "quote": "Last candle · 9 Dec, 12:00:00 Dubai",
+          "cutoff": 1796802300
+        },
+        {
+          "interval": 30,
+          "label": "30m",
+          "history": true,
+          "quote": "Last candle · 9 Dec, 12:00:00 Dubai",
+          "cutoff": 1796801400
+        },
+        {
+          "interval": 45,
+          "label": "45m",
+          "history": true,
+          "quote": "Last candle · 9 Dec, 12:00:00 Dubai",
+          "cutoff": 1796800500
+        },
+        {
+          "interval": 60,
+          "label": "1h",
+          "history": true,
+          "quote": "Last candle · 9 Dec, 12:00:00 Dubai",
+          "cutoff": 1796799600
+        },
+        {
+          "interval": 120,
+          "label": "2h",
+          "history": true,
+          "quote": "Last candle · 9 Dec, 12:00:00 Dubai",
+          "cutoff": 1796796000
+        },
+        {
+          "interval": 240,
+          "label": "4h",
+          "history": true,
+          "quote": "Last candle · 9 Dec, 12:00:00 Dubai",
+          "cutoff": 1796788800
+        },
+        {
+          "interval": 480,
+          "label": "8h",
+          "history": true,
+          "quote": "Last candle · 9 Dec, 12:00:00 Dubai",
+          "cutoff": 1796774400
+        },
+        {
+          "interval": 1440,
+          "label": "1D",
+          "history": true,
+          "quote": "Last candle · 2026-12-10",
+          "cutoff": 1796774400
+        },
+        {
+          "interval": 10080,
+          "label": "1W",
+          "history": true,
+          "quote": "Last candle · 2026-12-07",
+          "cutoff": 1795996800
+        },
+        {
+          "interval": 43200,
+          "label": "1M",
+          "history": true,
+          "quote": "Last candle · 2026-12-01",
+          "cutoff": 1793491200
+        },
+        {
+          "interval": 1,
+          "label": "1m",
+          "history": false,
+          "quote": "Last candle · 9 Dec, 12:00:00 Dubai",
+          "cutoff": 1796803140
+        }
+      ],
+      "sessionAnswers": [
+        {
+          "interval": 15,
+          "title": "Tokyo regional FX window is active",
+          "body": "Weekday FX reference hours as of 9 Dec, 11:45:00 · Dubai."
+        },
+        {
+          "interval": 1440,
+          "title": "Choose an intraday candle for session hours",
+          "body": "This candle spans multiple session windows. Switch to an intraday interval and select a candle at the time you want to check."
+        },
+        {
+          "interval": 10080,
+          "title": "Choose an intraday candle for session hours",
+          "body": "This candle spans multiple session windows. Switch to an intraday interval and select a candle at the time you want to check."
+        },
+        {
+          "interval": 43200,
+          "title": "Choose an intraday candle for session hours",
+          "body": "This candle spans multiple session windows. Switch to an intraday interval and select a candle at the time you want to check."
+        }
+      ],
+      "dateLabelsPreservedInNewYork": true,
+      "staleHistoryAndStreamIgnored": true,
+      "keptActiveChartWhileLoading": true,
+      "recoveredAfterHistoryFailure": true,
+      "recoveredAfterStreamFailure": true,
+      "recoveredAfterFeedLoss": true,
+      "halfHourAxis": true,
+      "drawnMumbai": [
+        "8 Dec, 18:30",
+        "8 Dec, 21:30",
+        "9 Dec, 00:30",
+        "9 Dec, 04:30",
+        "9 Dec, 07:30",
+        "9 Dec, 10:30",
+        "9 Dec, 13:30"
+      ],
+      "connectionRequests": [
+        "GET /api/v1/feed",
+        "POST /api/v1/connect"
+      ],
+      "retryAfterFeedLoss": [
+        "GET /api/v1/feed",
+        "POST /api/v1/connect"
+      ],
+      "upstreamRequests": 0
+    },
+    {
+      "engine": "WebKit",
+      "browser": "26.5",
+      "results": [
+        {
+          "interval": 5,
+          "label": "5m",
+          "history": true,
+          "quote": "Last candle · 9 Dec, 12:00:00 Dubai",
+          "cutoff": 1796802900
+        },
+        {
+          "interval": 15,
+          "label": "15m",
+          "history": true,
+          "quote": "Last candle · 9 Dec, 12:00:00 Dubai",
+          "cutoff": 1796802300
+        },
+        {
+          "interval": 30,
+          "label": "30m",
+          "history": true,
+          "quote": "Last candle · 9 Dec, 12:00:00 Dubai",
+          "cutoff": 1796801400
+        },
+        {
+          "interval": 45,
+          "label": "45m",
+          "history": true,
+          "quote": "Last candle · 9 Dec, 12:00:00 Dubai",
+          "cutoff": 1796800500
+        },
+        {
+          "interval": 60,
+          "label": "1h",
+          "history": true,
+          "quote": "Last candle · 9 Dec, 12:00:00 Dubai",
+          "cutoff": 1796799600
+        },
+        {
+          "interval": 120,
+          "label": "2h",
+          "history": true,
+          "quote": "Last candle · 9 Dec, 12:00:00 Dubai",
+          "cutoff": 1796796000
+        },
+        {
+          "interval": 240,
+          "label": "4h",
+          "history": true,
+          "quote": "Last candle · 9 Dec, 12:00:00 Dubai",
+          "cutoff": 1796788800
+        },
+        {
+          "interval": 480,
+          "label": "8h",
+          "history": true,
+          "quote": "Last candle · 9 Dec, 12:00:00 Dubai",
+          "cutoff": 1796774400
+        },
+        {
+          "interval": 1440,
+          "label": "1D",
+          "history": true,
+          "quote": "Last candle · 2026-12-10",
+          "cutoff": 1796774400
+        },
+        {
+          "interval": 10080,
+          "label": "1W",
+          "history": true,
+          "quote": "Last candle · 2026-12-07",
+          "cutoff": 1795996800
+        },
+        {
+          "interval": 43200,
+          "label": "1M",
+          "history": true,
+          "quote": "Last candle · 2026-12-01",
+          "cutoff": 1793491200
+        },
+        {
+          "interval": 1,
+          "label": "1m",
+          "history": false,
+          "quote": "Last candle · 9 Dec, 12:00:00 Dubai",
+          "cutoff": 1796803140
+        }
+      ],
+      "sessionAnswers": [
+        {
+          "interval": 15,
+          "title": "Tokyo regional FX window is active",
+          "body": "Weekday FX reference hours as of 9 Dec at 11:45:00 · Dubai."
+        },
+        {
+          "interval": 1440,
+          "title": "Choose an intraday candle for session hours",
+          "body": "This candle spans multiple session windows. Switch to an intraday interval and select a candle at the time you want to check."
+        },
+        {
+          "interval": 10080,
+          "title": "Choose an intraday candle for session hours",
+          "body": "This candle spans multiple session windows. Switch to an intraday interval and select a candle at the time you want to check."
+        },
+        {
+          "interval": 43200,
+          "title": "Choose an intraday candle for session hours",
+          "body": "This candle spans multiple session windows. Switch to an intraday interval and select a candle at the time you want to check."
+        }
+      ],
+      "dateLabelsPreservedInNewYork": true,
+      "staleHistoryAndStreamIgnored": true,
+      "keptActiveChartWhileLoading": true,
+      "recoveredAfterHistoryFailure": true,
+      "recoveredAfterStreamFailure": true,
+      "recoveredAfterFeedLoss": true,
+      "halfHourAxis": true,
+      "drawnMumbai": [
+        "8 Dec, 18:30",
+        "9 Dec, 00:30",
+        "9 Dec, 04:30",
+        "9 Dec, 07:30",
+        "9 Dec, 10:30"
+      ],
+      "connectionRequests": [
+        "GET /api/v1/feed",
+        "POST /api/v1/connect"
+      ],
+      "retryAfterFeedLoss": [
+        "GET /api/v1/feed",
+        "POST /api/v1/connect"
+      ],
+      "upstreamRequests": 0
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#111214" />
+    <title>Twelve Data · Research Chat</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/app.css" />
+    <link rel="stylesheet" href="/desk.css" />
+    <link rel="stylesheet" href="/instrument-art.css" />
+    <link rel="stylesheet" href="/research-report.css" />
+    <link rel="stylesheet" href="/research-chat.css" />
+    <link rel="stylesheet" href="/workspace-shell.css">
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("er-theme") === "light" ? "light" : "dark";
+      } catch {}
+    </script>
+  </head>
+  <body class="researchChatPage">
+    <header class="top workspaceHeader">
+      <a class="brand" href="/" aria-label="Twelve Data charts">
+        <img class="wordLight" alt="" src="/logos/twelvedata-silver.svg">
+        <img class="wordDark" alt="" src="/logos/twelvedata-graphite.svg">
+        <img class="compactMark" alt="" src="/mark.svg">
+      </a>
+      <nav class="topNav" aria-label="Workspace"><a href="/">Charts</a><a href="/research-chat.html" class="active" aria-current="page">Research Chat</a><a href="/data.html">Data tools</a><a href="/benchmark.html">Benchmark</a></nav>
+      <div class="topRight"><button type="button" class="iconButton" id="researchTheme" title="Switch theme" aria-label="Switch theme"></button></div>
+    </header>
+    <div id="researchWorkspace" class="researchWorkspace">
+      <aside id="researchHistoryPanel" class="researchHistoryPanel" aria-labelledby="researchHistoryTitle" hidden>
+        <div class="researchHistoryHeading">
+          <h2 id="researchHistoryTitle">History</h2>
+          <button id="closeResearchHistory" type="button" class="iconButton" aria-label="Close history" title="Close history"></button>
+        </div>
+        <button type="button" class="researchQuietButton researchNewChat" data-new-research-chat>New chat</button>
+        <div id="researchHistory" class="researchHistoryContent"></div>
+        <p id="researchHistoryStorage" class="researchHistoryStorage">Stored in this browser</p>
+      </aside>
+      <main id="researchMain" class="researchMain" data-panel="chat" data-chat-empty="true" data-report-open="false">
+        <div class="researchMobileTabs" role="tablist" aria-label="Research workspace">
+          <button id="researchChatTab" type="button" role="tab" data-panel="chat" aria-controls="researchChatPane" aria-selected="true">Chat</button>
+          <button id="researchResultsTab" type="button" role="tab" data-panel="results" aria-controls="researchResultsPane" aria-selected="false" tabindex="-1">Results</button>
+        </div>
+        <section id="researchChatPane" class="researchChatPane" aria-label="Chat">
+          <header class="researchChatHeader" aria-label="Conversation controls">
+            <button id="openResearchHistory" type="button" class="researchQuietButton researchHistoryButton" aria-controls="researchHistoryPanel" aria-expanded="false">History</button>
+            <button type="button" class="researchQuietButton" data-new-research-chat>New chat</button>
+          </header>
+          <div id="researchThread" class="researchThread">
+            <section id="researchWelcome" class="researchWelcome" aria-labelledby="researchHeading">
+              <div class="researchSignature"><img src="/mark.svg" width="26" height="26" alt="" /> Twelve Analyst</div>
+              <h1 id="researchHeading">Explore a market</h1>
+              <p>Ask a market question, screen for a signal, or test a strategy on historical prices.</p>
+            </section>
+            <section id="researchLinkedWelcome" class="researchWelcome researchLinkedWelcome" aria-labelledby="researchLinkedTitle" hidden>
+              <div class="researchSignature"><img src="/mark.svg" width="26" height="26" alt="" /> Twelve Analyst</div>
+              <h1 id="researchLinkedTitle"></h1>
+            </section>
+            <section id="researchTranscript" class="researchTranscript" role="log" aria-label="Research conversation" aria-live="polite" aria-relevant="additions text" hidden></section>
+            <p id="researchActivity" class="researchActivity" role="status" hidden></p>
+          </div>
+          <div class="researchComposeArea">
+            <p id="researchPromptError" class="researchError" role="alert" hidden></p>
+            <form id="researchComposer" class="researchComposer" aria-label="Twelve Analyst">
+              <label class="researchVisuallyHidden" for="researchQuestion">Research prompt</label>
+              <textarea id="researchQuestion" rows="2" maxlength="1500" required placeholder="Ask about a market or describe a strategy."></textarea>
+              <div id="selectedResearchRun" class="selectedResearchRun" hidden>
+                <span></span>
+                <button type="button" id="removeResearchRun" class="researchTextButton" aria-label="Remove run context" title="Remove run context"></button>
+              </div>
+              <div class="researchComposerActions">
+                <div id="researchTask" class="researchTask" role="group" aria-label="Research task">
+                  <button type="button" data-task="ask" aria-pressed="true">Ask</button>
+                  <button type="button" data-task="screen" aria-pressed="false">Screen</button>
+                  <button type="button" data-task="backtest" aria-pressed="false">Backtest</button>
+                </div>
+                <button type="button" id="resumeResearchReview" class="primary" hidden>Review plan</button>
+                <button id="researchSubmit" type="submit" class="primary" disabled>Send</button>
+              </div>
+            </form>
+            <section id="researchExamples" class="researchExamples" aria-labelledby="researchExamplesTitle" hidden>
+              <div class="researchExampleHeading">
+                <h2 id="researchExamplesTitle">Example prompts</h2>
+                <button id="researchMoreExamples" class="researchTextButton" type="button" aria-controls="researchStarters" hidden>More examples</button>
+              </div>
+              <ul id="researchStarters" class="researchStarters" role="list" aria-labelledby="researchExamplesTitle"></ul>
+              <p id="researchExampleStatus" class="researchVisuallyHidden" role="status"></p>
+            </section>
+          </div>
+        </section>
+        <section id="researchResultsPane" class="researchResultsPane" aria-label="Results">
+          <section id="researchPreview" class="researchPreview" aria-labelledby="researchPlanTitle" hidden></section>
+          <p id="researchReportStatus" class="researchReportStatus" role="status" hidden></p>
+          <div id="researchReportEmpty" class="researchReportEmpty">
+            <p>Run a strategy to see its results here.</p>
+          </div>
+          <div id="researchReport"></div>
+        </section>
+      </main>
+    </div>
+    <dialog id="researchHistoryDialog" class="researchHistoryDialog" aria-labelledby="researchHistoryTitle"></dialog>
+    <script type="module" src="/research-chat.js"></script>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Chart library · Integration demo</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="./embed.css" />
+    <link rel="modulepreload" href="../chart-engine/index.js" />
+    <link rel="modulepreload" href="../chart-engine/core.js" />
+    <link rel="modulepreload" href="../chart-engine/input.js" />
+    <link rel="modulepreload" href="../chart-engine/renderer.js" />
+    <link rel="modulepreload" href="../chart-engine/scale.js" />
+    <link rel="modulepreload" href="../chart-engine/series.js" />
+  </head>
+  <body>
+    <header>
+      <a href="/">← Chart workspace</a
+      ><img src="/logos/twelvedata-graphite.svg" alt="Twelve Data" />
+    </header>
+    <main>
+      <h1>Chart library</h1>
+      <p>
+        Two independent charts replay a deterministic sample feed. Times are shown
+        in Dubai.
+      </p>
+      <div class="actions">
+        <button id="play" disabled>Play at 1 bar/s</button
+        ><button id="step" disabled>Step</button
+        ><button id="delivery" disabled>Deliver out of order</button
+        ><button id="mount" disabled>Unmount charts</button>
+      </div>
+      <div class="charts">
+        <section>
+          <h2>Minute candles <small>1m</small></h2>
+          <div class="plot" id="minute"></div>
+        </section>
+        <section>
+          <h2>Five-minute candles <small>5m</small></h2>
+          <div class="plot" id="five"></div>
+        </section>
+      </div>
+      <p id="status" role="status">Loading sample observations…</p>
+      <details>
+        <summary>Integration example</summary>
+        <pre><code>import { createChart } from "/chart-engine/index.js";
+
+const chart = createChart(host, { intervalSeconds: 60 });
+chart.setHistory(candles, { revision: 1 });
+chart.updateBars(changedCandles, { revision: 2 });
+chart.resize();
+chart.destroy();</code></pre>
+      </details>
+    </main>
+    <script type="module" src="./embed.js"></script>
+  </body>
+</html>

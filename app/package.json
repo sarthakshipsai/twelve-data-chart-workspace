@@ -1,0 +1,17 @@
+{
+  "name": "twelve-data-chart-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "build:release": "node scripts/build-release.mjs",
+    "start:release": "node scripts/start-release.mjs",
+    "test": "node --test test/*.test.mjs",
+    "verify:review": "npm test && node --test bench/reliability.mjs && node bench/http-fanout.mjs",
+    "verify:embed": "node bench/embed-contract.mjs",
+    "verify:release": "node bench/release.mjs"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

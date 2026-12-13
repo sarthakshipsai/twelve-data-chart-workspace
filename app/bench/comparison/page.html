@@ -1,0 +1,31 @@
+<!doctype html> <meta charset="utf-8" /><title>Isolated chart benchmark</title>
+<!-- engine stylesheet -->
+<!-- engine preloads -->
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: #151a22;
+    height: 900px;
+    display: grid;
+    grid-template-columns: 700px 700px;
+    gap: 10px;
+    padding: 12px;
+    align-content: start;
+    color: #cad4e4;
+  }
+  .chart {
+    width: 700px;
+    height: 410px;
+    overflow: hidden;
+  }
+  .uplot {
+    background-color: #151a22;
+  }
+</style>
+<div class="chart" data-index="0"></div>
+<div class="chart" data-index="1"></div>
+<!-- engine scripts -->
+<script src="/workload.js" type="module"></script>

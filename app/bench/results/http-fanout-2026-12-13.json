@@ -1,0 +1,12 @@
+{
+  "transport": "HTTP SSE on loopback",
+  "readers": 32,
+  "barsPerReader": 5000,
+  "deliveries": 384,
+  "providerSockets": 1,
+  "fixtureHistoryReads": 1,
+  "allReadersReadyMs": 173.5,
+  "ingestToClientJsonP95Ms": 60.17,
+  "flushPeriodMs": 50,
+  "upstreamRequests": 0
+}

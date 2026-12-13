@@ -1,0 +1,650 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Twelve Data chart analysis API",
+    "version": "1.2.0",
+    "description": "Unix seconds and instrument-specific quote currency. Daily and longer candles carry exchange trading dates encoded at UTC midnight. The chart and agent share one candle engine. Use a frozen snapshot to identify one exact rendered revision."
+  },
+  "paths": {
+    "/api/v1/chart": {
+      "get": {
+        "operationId": "readChart",
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Connected instrument, optionally qualified as ticker@MIC or ticker:exchange."
+            }
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["provider"],
+              "default": "provider"
+            }
+          },
+          {
+            "name": "interval",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "enum": [1, 5, 15, 30, 45, 60, 120, 240, 480, 1440, 10080, 43200]
+            }
+          },
+          {
+            "name": "zone",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "Asia/Dubai"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "enum": [
+                "candles",
+                "hollow",
+                "heikin",
+                "bars",
+                "hlc",
+                "line",
+                "area"
+              ]
+            }
+          },
+          {
+            "name": "studies",
+            "in": "query",
+            "description": "Comma-separated IDs from loaded provider studies",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "indicators",
+            "in": "query",
+            "description": "Comma-separated study IDs, e.g. sma20,ema9,bb20,rsi14,macd12x26x9,atr14,roc10,mom10,wma20. Use one per type and a period of 2 through 200. Empty selects none. bb20 adds bb20Upper, bb20Middle and bb20Lower using two population standard deviations. RSI uses Wilder smoothing, reports null until the first full window of changes, and returns 50 for an entirely flat window with zero average gain and loss.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "timeMode",
+            "in": "query",
+            "required": false,
+            "description": "Trading bars or elapsed-time gap spacing.",
+            "schema": {
+              "type": "string",
+              "enum": ["ordinal", "elapsed"]
+            }
+          },
+          {
+            "name": "measure",
+            "in": "query",
+            "required": false,
+            "description": "Two comma-separated UTC candle anchors in the visible range.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Candle history, selected indicator values, visible range and deterministic summary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Chart"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Provider feed not connected for this symbol."
+          }
+        }
+      }
+    },
+    "/api/v1/snapshots/{id}": {
+      "get": {
+        "operationId": "readFrozenChart",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The chart captured by the user.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Chart"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown or expired snapshot."
+          }
+        }
+      }
+    },
+    "/api/v1/stream": {
+      "get": {
+        "operationId": "streamChart",
+        "description": "Each frame is an authoritative replacement for the series. Updates carry streamId, baseRevision, revision, sorted candle upserts in bars, oldest retained time in firstTime, feed status and optional gap recovery metadata. baseRevision identifies the previous emitted revision even when revisions have been coalesced. A correction may target an earlier candle. Reload from a fresh frame when the epoch changes or baseRevision does not match the retained revision.",
+        "responses": {
+          "200": {
+            "description": "Chart updates",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/indicators": {
+      "get": {
+        "operationId": "listIndicators",
+        "responses": {
+          "200": {
+            "description": "All documented technical studies with groups, parameters, credit costs and current access."
+          }
+        }
+      }
+    },
+    "/api/v1/indicator": {
+      "post": {
+        "operationId": "loadIndicator",
+        "description": "Local desk only. Submit route and params including the connected symbol and provider interval. Uses the indicated credits on a cache miss.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["route", "params"],
+                "properties": {
+                  "route": {
+                    "type": "string"
+                  },
+                  "params": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Study ID, fields, configuration, observation timestamps and values."
+          }
+        }
+      }
+    },
+    "/api/v1/history": {
+      "get": {
+        "operationId": "loadInterval",
+        "description": "Load up to 5000 native candles for the selected interval. Requires the connected symbol. One credit on a cache miss.",
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "interval",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [1, 5, 15, 30, 45, 60, 120, 240, 480, 1440, 10080, 43200]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Interval ready."
+          }
+        }
+      }
+    },
+    "/api/v1/sessions": {
+      "get": {
+        "operationId": "readMarketSessions",
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Weekday session windows in UTC seconds, coverage and relative range on completed observed minute candles. Spread and day volume are nullable provider fields."
+          }
+        }
+      }
+    },
+    "/api/v1/workspace": {
+      "get": {
+        "operationId": "readVisibleWorkspace",
+        "description": "Read the most recently selected local viewport. For a frozen chart it returns the visible part of the saved source, with its original candle and study values and the selected display timezone.",
+        "responses": {
+          "200": {
+            "description": "Chart evidence for the active viewport."
+          },
+          "409": {
+            "description": "Open a chart to share its viewport first."
+          }
+        }
+      }
+    },
+    "/api/v1/feed": {
+      "get": {
+        "operationId": "readFeedStatus",
+        "responses": {
+          "200": {
+            "description": "Server feed status, selected provider symbol, and whether the public server manages the connection."
+          }
+        }
+      }
+    },
+    "/api/v1/snapshot": {
+      "post": {
+        "operationId": "captureChart",
+        "description": "Retain the chosen viewport for human and machine readers. Supply a revision for a live capture or a source snapshot ID to take a subview of previously saved evidence. Subviews reuse the exact retained candles, transformed values and studies. Retention is bounded to the 128 most recent captures in this process.",
+        "parameters": [
+          {
+            "name": "snapshot",
+            "in": "query",
+            "description": "Optional source snapshot ID. Supply from, to and zone to crop or relabel the saved evidence. Instrument, timeframe, chart type and studies are inherited.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "symbol",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Connected instrument, optionally qualified as ticker@MIC or ticker:exchange."
+            }
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["provider"],
+              "default": "provider"
+            }
+          },
+          {
+            "name": "interval",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "enum": [1, 5, 15, 30, 45, 60, 120, 240, 480, 1440, 10080, 43200]
+            }
+          },
+          {
+            "name": "zone",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "Asia/Dubai"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "enum": [
+                "candles",
+                "hollow",
+                "heikin",
+                "bars",
+                "hlc",
+                "line",
+                "area"
+              ]
+            }
+          },
+          {
+            "name": "studies",
+            "in": "query",
+            "description": "Comma-separated IDs from loaded provider studies",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "indicators",
+            "in": "query",
+            "description": "Comma-separated study IDs, e.g. sma20,ema9,bb20,rsi14,macd12x26x9,atr14,roc10,mom10,wma20. Use one per type and a period of 2 through 200. Empty selects none. bb20 adds bb20Upper, bb20Middle and bb20Lower using two population standard deviations. RSI uses Wilder smoothing, reports null until the first full window of changes, and returns 50 for an entirely flat window with zero average gain and loss.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "timeMode",
+            "in": "query",
+            "required": false,
+            "description": "Trading bars or elapsed-time gap spacing.",
+            "schema": {
+              "type": "string",
+              "enum": ["ordinal", "elapsed"]
+            }
+          },
+          {
+            "name": "measure",
+            "in": "query",
+            "required": false,
+            "description": "Two comma-separated UTC candle anchors in the visible range.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "revision",
+            "in": "query",
+            "required": false,
+            "description": "Revision shown by the caller. Required for a live capture. A saved subview keeps its source revision.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "streamId",
+            "in": "query",
+            "required": false,
+            "description": "Epoch shown by the caller.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Immutable chart evidence",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "chart": {
+                      "$ref": "#/components/schemas/Chart"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unsupported timezone or a range outside the saved evidence."
+          },
+          "404": {
+            "description": "Source snapshot expired or unknown."
+          },
+          "409": {
+            "description": "Epoch or revision has expired."
+          }
+        }
+      }
+    },
+    "/api/v1/compare": {
+      "post": {
+        "operationId": "compareClosedIntervals",
+        "description": "Read native history for selected intervals and append comparison evidence to a new saved chart. Each uncached interval costs one history credit.",
+        "parameters": [
+          {
+            "name": "snapshot",
+            "in": "query",
+            "required": true,
+            "description": "Existing chart ID.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "intervals",
+            "in": "query",
+            "required": true,
+            "description": "One or two distinct comma-separated interval lengths in minutes.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "New chart and interval evidence with a fixed historical cutoff.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "chart": {
+                      "$ref": "#/components/schemas/Chart"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid interval selection."
+          },
+          "404": {
+            "description": "Source snapshot expired."
+          },
+          "409": {
+            "description": "Instrument changed or disconnected."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Candle": {
+        "type": "object",
+        "required": ["time", "open", "high", "low", "close", "complete"],
+        "properties": {
+          "time": {
+            "type": "integer",
+            "description": "Bar open, UTC Unix seconds"
+          },
+          "open": {
+            "type": "number"
+          },
+          "high": {
+            "type": "number"
+          },
+          "low": {
+            "type": "number"
+          },
+          "close": {
+            "type": "number"
+          },
+          "complete": {
+            "type": "boolean",
+            "description": "Bar period ended by feed asOf. Gaps are not forward-filled."
+          },
+          "sma20": {
+            "type": ["number", "null"]
+          },
+          "ema9": {
+            "type": ["number", "null"]
+          }
+        }
+      },
+      "Chart": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "market-chart.v1"
+          },
+          "source": {
+            "enum": ["provider"]
+          },
+          "symbol": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "integer"
+          },
+          "quoteTime": {
+            "type": "integer",
+            "description": "UTC Unix time of the latest provider tick, or minute bar open if awaiting a tick."
+          },
+          "quoteKind": {
+            "enum": ["bar", "tick"]
+          },
+          "quotePrice": {
+            "type": "number",
+            "description": "Latest observed provider tick or bootstrap candle close in the selected listing’s quote currency."
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "intervalMinutes": {
+            "enum": [1, 5, 15, 30, 45, 60, 120, 240, 480, 1440, 10080, 43200]
+          },
+          "timezone": {
+            "const": "UTC"
+          },
+          "formation": {
+            "type": "object",
+            "description": "Candidate on completed visible market candles, fitted boundaries, swing touches and the reason for a result or abstention."
+          },
+          "tokyoWindow": {
+            "type": ["object", "null"],
+            "description": "Visible bars opening in Tokyo 09:00–18:00 on the latest chart UTC date."
+          },
+          "displayZone": {
+            "type": "string"
+          },
+          "chartType": {
+            "type": "string"
+          },
+          "providerStudies": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "displayCandles": {
+            "type": "array",
+            "description": "Heikin Ashi chart values seeded from full history before slicing. Market OHLC is available in candles.",
+            "items": {
+              "type": "object"
+            }
+          },
+          "visibleRange": {
+            "type": "object"
+          },
+          "summary": {
+            "type": ["object", "null"],
+            "description": "OHLC for the visible range, percent change from first open, candle count and last completed bar time."
+          },
+          "candles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Candle"
+            }
+          },
+          "streamId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Producer epoch for revision ordering."
+          },
+          "timeMode": {
+            "enum": ["ordinal", "elapsed"]
+          },
+          "recovery": {
+            "type": ["object", "null"],
+            "description": "Gap-reconciliation state and observed coverage."
+          },
+          "measurement": {
+            "type": ["object", "null"],
+            "description": "Two visible closes, elapsed seconds, observed bar count, extremal prices and close-to-close return."
+          },
+          "comparison": {
+            "type": "object",
+            "description": "One historical cutoff and up to three interval readings. Each reading contains up to 20 closed candles, the measured window and observed prices or the reason history was unavailable."
+          }
+        }
+      }
+    }
+  }
+}

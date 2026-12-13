@@ -1,0 +1,417 @@
+.chartWorkspace .deskGrid.hasChartDock {
+  grid-template-columns: minmax(0, 1fr) clamp(294px, 25%, 376px);
+  align-items: start;
+}
+#chartDock {
+  position: sticky;
+  top: 10px;
+  min-width: 0;
+}
+#dockContent {
+  display: flex;
+  flex-direction: column;
+  height: clamp(460px, calc(100dvh - 98px), 880px);
+  min-height: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+#toolDockSlot {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+}
+#dockSwitch {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+#dockSwitch > button:not(.iconButton) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 33px;
+  padding: 5px 9px;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+#dockSwitch > button:hover {
+  color: var(--text);
+  background: var(--lower);
+}
+#dockSwitch > button[aria-expanded="true"] {
+  color: var(--text);
+  border-color: var(--line);
+  background: var(--lower);
+  box-shadow: inset 0 1px var(--high);
+}
+#dockSwitch .icon {
+  width: 15px;
+  height: 15px;
+}
+#dockSwitch #closeAnalyst {
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+}
+#toolLaunchSlot:empty {
+  display: none;
+}
+#toolLaunchSlot #dockSwitch {
+  border-left: 1px solid var(--line);
+  padding-left: 5px;
+}
+.chartWorkspace #dockContent > .card {
+  flex: 1;
+  position: static;
+  min-height: 0;
+  height: auto;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--panel);
+}
+#dockContent > .inspector {
+  overflow-y: auto;
+  padding: 14px;
+}
+#dockContent .analystContext {
+  align-items: center;
+  padding: 8px 15px;
+}
+#dockContent .inspectTabs {
+  align-self: stretch;
+}
+#dockContent .detailActions {
+  display: grid;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+#dockContent .detailActions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+}
+#dockContent .detailActions .icon {
+  width: 15px;
+  height: 15px;
+}
+#toolSheet {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(390px, 100%);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 0;
+  color: var(--text);
+  background: var(--panel);
+  border: 0;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+}
+#toolSheet::backdrop {
+  background: rgb(16 22 30 / 0.2);
+}
+#toolSheet #dockContent {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+#toolSheet #dockContent .inspector #inspectBody {
+  display: block;
+}
+#toolSheet #dockContent .inspector .pairGrid {
+  grid-template-columns: repeat(2, 1fr);
+}
+#toolSheet .analystBody {
+  flex: 1;
+}
+#toolSheet #askForm {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+#pickNotice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 14px;
+  background: var(--wash);
+  color: var(--text);
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+#pickNotice button {
+  font-size: 11px;
+  color: var(--blue);
+}
+.chartWorkspace .toolbar #expandChart {
+  margin-left: auto;
+}
+@media (max-width: 520px) {
+  #toolLaunchSlot #dockSwitch > button:not(.iconButton) {
+    min-height: 35px;
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+  #toolLaunchSlot #dockSwitch .icon {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  .instrumentLine {
+    flex-wrap: wrap;
+  }
+  .instrumentActions {
+    margin-left: auto;
+  }
+}
+.chartWorkspace.chartFocus .deskGrid {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  padding: 8px;
+  background: var(--lower);
+  overflow: auto;
+  align-content: start;
+}
+.chartWorkspace.chartFocus .terminal {
+  position: static;
+}
+.chartWorkspace.chartFocus .canvasShell {
+  height: max(300px, calc(100dvh - 365px));
+}
+.chartWorkspace.chartFocus #dockContent {
+  height: calc(100dvh - 16px);
+  max-height: none;
+}
+#dockSwitch .analystMark {
+  width: 16px;
+  height: 16px;
+}
+#toolDockSlot #askQuick {
+  padding-inline-start: 7px;
+}
+#toolDockSlot #askQuick[aria-expanded="true"] {
+  background: var(--wash);
+}
+@media (min-width: 1001px) {
+  .chartWorkspace .deskGrid .terminal {
+    display: flex;
+    flex-direction: column;
+    height: max(660px, calc(100dvh - 96px));
+    container-type: inline-size;
+  }
+  .chartWorkspace .terminal > :not(.canvasShell) {
+    flex: 0 0 auto;
+  }
+  .chartWorkspace .deskGrid .terminal .canvasShell {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 208px;
+  }
+  .chartWorkspace .deskGrid #studyPanes:not(:empty) {
+    flex: 0 1 auto;
+    max-height: 24%;
+    min-height: 44px;
+    overflow-y: auto;
+  }
+  .chartWorkspace.chartFocus .deskGrid .terminal {
+    height: max(610px, calc(100dvh - 16px));
+  }
+  .chartWorkspace .terminal .instrumentHeader {
+    display: grid;
+    grid-template-areas: "instrument quote" "pair stamp";
+    grid-template-columns: minmax(175px, 0.65fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 3px 18px;
+    padding-block: 14px;
+  }
+  .chartWorkspace .terminal .instrumentLine {
+    grid-area: instrument;
+    justify-content: start;
+  }
+  .chartWorkspace .terminal #pair {
+    grid-area: pair;
+    margin: 0;
+  }
+  .chartWorkspace .terminal .quoteBand {
+    grid-area: quote;
+    justify-content: end;
+  }
+  .chartWorkspace .terminal .quoteMeta {
+    grid-area: stamp;
+    margin: 0;
+    justify-content: end;
+  }
+  .chartWorkspace .terminal #price {
+    font-size: clamp(25px, 2.2vw, 37px);
+  }
+  .chartWorkspace .terminal .symbolSwitch {
+    font-size: clamp(19px, 1.6vw, 28px);
+  }
+  .chartWorkspace .terminal .quoteLine {
+    column-gap: 5px;
+    justify-content: end;
+  }
+  .chartWorkspace .terminal .quoteLine #changePeriod {
+    font-size: 10px;
+  }
+  @container (max-width: 670px) {
+    .chartWorkspace .terminal .instrumentHeader {
+      grid-template-columns: minmax(145px, 0.6fr) minmax(0, 1fr);
+      gap: 4px 9px;
+      padding-inline: 12px;
+    }
+    .chartWorkspace .terminal .quoteLine #changePeriod {
+      display: none;
+    }
+  }
+  .chartWorkspace .deskGrid:not(.hasChartDock) .instrumentLine {
+    flex-wrap: wrap;
+  }
+}
+@media (min-width: 1200px) {
+  .chartWorkspace .deskGrid.hasChartDock {
+    grid-template-columns: minmax(0, 1fr) clamp(310px, 24vw, 380px);
+  }
+}
+#backToAnalysis { white-space: nowrap; padding: 4px 6px; color: var(--blue); font-size: 11px; }
+@media (min-width: 560px) { #backToAnalysis { display: none; } }
+.chartWorkspace .terminal #chartSettings { margin-inline-start: auto; width: 32px; height: 31px; }
+.chartWorkspace .terminal #expandChart { margin-left: 0; }
+.chartWorkspace .terminal #indicatorBtn { gap: 5px; }
+.chartWorkspace .terminal .studyCount { color: var(--muted); font-size: 10px; font-weight: 600; }
+.chartWorkspace .plotTools { display: flex; gap: 4px; }
+.chartWorkspace .chartFoot { border-block-start: 1px solid var(--line); align-items: center; padding: 5px 12px; gap: 6px; }
+.chartWorkspace .chartFoot .rangePresets { display: flex; padding: 0; gap: 1px; align-items: center; border: 0; }
+.chartWorkspace .chartFoot .rangePresets button { border: 1px solid transparent; background: transparent; margin: 0; min-height: 29px; }
+.chartWorkspace .chartFoot .rangePresets button:hover,
+.chartWorkspace .chartFoot .rangePresets [aria-pressed="true"] { background: var(--lower); color: var(--text); border-color: var(--line); }
+.chartWorkspace .chartFoot .zoomTools { display: flex; gap: 3px; align-items: center; margin-inline-start: auto; }
+#chartPreferences { width: min(300px, calc(100vw - 16px)); }
+#chartPreferences label { display: flex; justify-content: space-between; align-items: center; gap: 14px; font-size: 12px; padding: 7px 0; }
+#chartPreferences select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 5px; color: var(--text); background: var(--lower); }
+@media (min-width: 560px) and (max-width: 820px) {
+  .chartWorkspace .desk { padding: 6px; }
+  .chartWorkspace .deskGrid.hasChartDock { grid-template-columns: minmax(0, 1fr) clamp(216px, 38vw, 288px); gap: 6px; }
+  .deskGrid.hasChartDock #dockContent { height: max(490px, calc(100dvh - 79px)); }
+  .deskGrid.hasChartDock .terminal { container-type: inline-size; display: flex; flex-direction: column; height: max(690px, calc(100dvh - 79px)); }
+  .deskGrid.hasChartDock .terminal > :not(.canvasShell) { flex: 0 0 auto; }
+  .deskGrid.hasChartDock .terminal .instrumentHeader { padding: 10px 12px; }
+  .chartWorkspace .deskGrid.hasChartDock .terminal .canvasShell { flex: 1 1 auto; height: auto; min-height: 196px; }
+  .deskGrid.hasChartDock #studyPanes:not(:empty) { max-height: 20%; overflow-y: auto; }
+  .deskGrid.hasChartDock .marketSessions { padding-inline: 10px; }
+  .deskGrid.hasChartDock #toolDockSlot { padding: 7px; }
+  .deskGrid.hasChartDock #dockSwitch > button:not(.iconButton) { padding-inline: 4px; gap: 3px; font-size: 11px; white-space: nowrap; }
+  .deskGrid.hasChartDock .analysisContextActions { gap: 8px; }
+  .deskGrid.hasChartDock .terminal .toolbar { gap: 2px; padding-inline: 5px; flex-wrap: nowrap; }
+  .deskGrid.hasChartDock .terminal .toolbar .picker,
+  .deskGrid.hasChartDock .terminal .toolbar .toolDrop { padding-inline: 4px; font-size: 11px; }
+  .deskGrid.hasChartDock .terminal .toolbar .toolDivider { display: none; }
+  .deskGrid.hasChartDock .terminal .chartFoot { padding-inline: 5px; }
+  .deskGrid.hasChartDock .terminal .rangePresets button { padding-inline: 4px; }
+  .deskGrid.hasChartDock .terminal .quoteLine #price { font-size: 27px; }
+  .deskGrid.hasChartDock .terminal .quoteMeta { font-size: 10px; }
+}
+.candleLens {
+  position: absolute;
+  inset-inline-start: 12px;
+  bottom: 42px;
+  width: min(232px, 44%);
+  box-sizing: border-box;
+  padding: 9px 12px;
+  pointer-events: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+.candleLens[hidden] { display: none; }
+.chartWorkspace #canvas:focus-visible { outline: 1px solid var(--faint); outline-offset: -1px; }
+.chartWorkspace .analystPanel :where(button, summary):focus-visible { outline-color: var(--muted); }
+.candleLens.lensRight { inset-inline: auto 78px; }
+.shapeHead { display: flex; align-items: center; gap: 7px; }
+.shapeHead svg { width: 17px; height: 28px; flex: none; stroke: currentColor; fill: currentColor; }
+.shapeHead[data-direction="up"] svg { color: #089981; }
+.shapeHead[data-direction="down"] svg { color: #f23645; }
+.shapeHead strong, .shapeHead small { display: block; }
+.shapeHead strong { font-size: 12px; font-weight: 640; line-height: 1.4; }
+.shapeHead small { color: var(--muted); font-size: 10px; line-height: 1.45; }
+.candlePattern { display: block; margin-top: 4px; color: var(--blue); font-size: 11px; font-weight: 620; line-height: 1.4; }
+.candleLens p, .detailCandleShape p { margin: 5px 0 0; color: var(--text); font-size: 11px; line-height: 1.45; }
+.detailCandleShape { border-block-start: 1px solid var(--line); margin-block: 4px 12px; padding-block-start: 9px; }
+@media (max-width: 560px) {
+  .candleLens { width: min(200px, 46%); inset-inline-start: 6px; padding: 7px 9px; }
+  .candleLens.lensRight { inset-inline: auto 66px; }
+}
+.chartWorkspace.chartFocus { overflow: hidden; }
+.chartWorkspace.chartFocus :is(.workspaceHeader, .desk > footer, #chartDock, #marketSessions,
+  .instrumentActions, #pair, #change, #changePeriod, .navigator, .chartFoot,
+  #chartSettings, .toolbar .toolDivider, #candleRead, #backToAnalysis) { display: none; }
+.chartWorkspace.chartFocus .deskGrid {
+  display: block;
+  width: 100%;
+  height: 100dvh;
+  padding: 0;
+  overflow: hidden;
+  background: var(--panel);
+}
+.chartWorkspace.chartFocus .deskGrid .terminal {
+  position: relative;
+  inset: auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.chartWorkspace.chartFocus .terminal > :not(.canvasShell) { flex: 0 0 auto; }
+.chartWorkspace.chartFocus .terminal .instrumentHeader {
+  display: grid;
+  grid-template-areas: "instrument quote" "instrument stamp";
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1px 12px;
+  padding: 8px 14px;
+}
+.chartFocus .instrumentLine { grid-area: instrument; }
+.chartFocus .quoteBand { grid-area: quote; justify-content: end; }
+.chartWorkspace.chartFocus .instrumentHeader .quoteMeta { grid-area: stamp; justify-content: end; margin: 0; font-size: 10px; }
+.chartFocus .quoteMeta #quoteStamp { display: none; }
+.chartFocus .quoteMeta #streamState::before { content: none; }
+.chartWorkspace.chartFocus .instrumentHeader #price { font-size: clamp(17px, 2vw, 22px); }
+.chartWorkspace.chartFocus .terminal .toolbar { display: flex; min-height: 36px; gap: 3px; padding: 3px 8px; flex-wrap: wrap; }
+.chartWorkspace.chartFocus .terminal .toolbar #expandChart { margin-left: auto; color: var(--text); }
+.chartWorkspace.chartFocus .deskGrid .terminal .canvasShell {
+  flex: 1 1 0;
+  height: auto;
+  min-height: min(110px, 22dvh);
+  margin-inline: 6px;
+}
+.chartFocus .candleStrip { position: relative; height: 0; min-height: 0; padding: 0; z-index: 1; }
+.chartFocus #clearCandle { position: absolute; top: 3px; right: 118px; margin: 0; background: var(--panel); }
+.chartWorkspace.chartFocus .deskGrid #studyPanes:not(:empty) { flex: 0 1 auto; min-height: 0; max-height: 20dvh; overflow: auto; }
+.focusPrices { margin: 6px 0 0; padding-top: 5px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 9px; font-size: 10px; }
+.focusPrices div { display: flex; justify-content: space-between; flex-wrap: wrap; column-gap: 3px; }
+.focusPrices dt { color: var(--muted); }
+.focusPrices dd { margin: 0; color: var(--text); font-variant-numeric: tabular-nums; }
+.chartFocus .candleLens.compact { width: max-content; max-width: min(232px, 46%); padding: 5px 9px; }
+.chartFocus .candleLens .priceSource { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; }
+@media (max-width: 440px) {
+  .chartWorkspace.chartFocus .toolbar > button { padding-inline: 5px; font-size: 11px; }
+  .chartFocus .focusPrices { grid-template-columns: 1fr; }
+}

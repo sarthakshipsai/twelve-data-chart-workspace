@@ -1,0 +1,6697 @@
+{
+  "date": "2026-12-13",
+  "sourceDigests": {
+    "comparison-all-2026-12-13.jsonl": "6cfe01cacdc2a0bb368b0cb8fb47a5ebdcbe41cda550943e101a5fe69cd8b05c",
+    "comparison-opening-2026-12-13.jsonl": "92833dcfb686d04344f5d3780cbfd67bdbab325087acada0c9a0fa4180a7f003",
+    "workspace-perf-2026-12-13.json": "626d9782f8dee4724aea249c4ef719b376aaa17b0a7a86f349e30c360f9a50d5",
+    "browser-2026-12-13.json": "1f4e92dabf0002cf272b76156f61ca29990cc90dd3da08e984de104b734e3641",
+    "http-fanout-2026-12-13.json": "24c2c6586e5103cdf2b6dac1f295b027aab538772aaef44258edc6c89b854cd1",
+    "interval-switching-2026-12-13.json": "18500dbb20f8a332962c73e2bae6841975eb1a1c5768239194f91970f99793c4",
+    "reliability-2026-12-13.txt": "ec803af47245f743ebd0d8c8d58ec5c7e3ec1d7553df2c1259b834c869d7c666"
+  },
+  "method": "Each engine draws two 700 × 410 charts in the same desktop browser. Each receives 5,000 deterministic one-minute candles with about 300 visible. Opening includes loading local files in a fresh browser context. Setup begins with the data prepared. The harness checks the final price after updates and changes the viewport for 90 frames. Some adapters batch revisions or defer a redraw. End-to-frame timings capture that work.",
+  "comparison": {
+    "environment": {
+      "startedAt": "2026-12-13T12:39:59.849Z",
+      "browser": "158.0.8127.108",
+      "platform": "darwin",
+      "release": "25.6.0",
+      "architecture": "arm64",
+      "cpu": "Apple M1",
+      "memoryGiB": 8,
+      "node": "v24.11.0",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "deviceScaleFactor": 1
+      },
+      "libraries": {
+        "local": "workspace",
+        "lwc": "5.4.0",
+        "uplot": "1.6.32",
+        "echarts": "6.1.0",
+        "highcharts": "12.4.0",
+        "amcharts": "5.14.4",
+        "d3": "7.9.0"
+      },
+      "localEngineSha256": "b6d87797a51db79bb615d57c631b7fb235fc335b1e7415144461bd1d33e70f2d",
+      "workload": {
+        "charts": 2,
+        "candlesPerChart": 5000,
+        "visibleOnOpen": 300,
+        "warmupBatches": 8,
+        "singleBatches": 8,
+        "singleCadenceMs": 1000,
+        "burstBatches": 48,
+        "burstRevisions": 16,
+        "panFrames": 90
+      }
+    },
+    "runs": [
+      {
+        "name": "local",
+        "result": {
+          "canvases": [
+            [
+              [
+                700,
+                410,
+                700,
+                410
+              ]
+            ],
+            [
+              [
+                700,
+                410,
+                700,
+                410
+              ]
+            ]
+          ],
+          "loadSyncMs": 6.9,
+          "openFrameMs": 43.8,
+          "openPageMs": 94.1,
+          "openingPhases": {
+            "beforeHarnessMs": 37.4,
+            "harnessToFixtureMs": 10.7,
+            "fixtureMs": 2.2,
+            "mountMs": 1.7,
+            "loadAndViewportMs": 5.2,
+            "afterSubmitToFrameMs": 36.9
+          },
+          "cleanupSyncMs": 0.5,
+          "singleUp": {
+            "submit": {
+              "n": 8,
+              "p50": 0,
+              "p95": 0.1,
+              "max": 0.1
+            },
+            "firstDraw": {
+              "n": 8,
+              "p50": 0.3,
+              "p95": 17.1,
+              "max": 17.1
+            },
+            "followingRAF": {
+              "n": 8,
+              "p50": 15.7,
+              "p95": 33.2,
+              "max": 33.2
+            },
+            "drawn": 8
+          },
+          "burstUp": {
+            "submit": {
+              "n": 48,
+              "p50": 0,
+              "p95": 0.1,
+              "max": 0.1
+            },
+            "firstDraw": {
+              "n": 48,
+              "p50": 16.8,
+              "p95": 17,
+              "max": 17.5
+            },
+            "followingRAF": {
+              "n": 48,
+              "p50": 33.3,
+              "p95": 33.9,
+              "max": 34
+            },
+            "drawn": 48
+          },
+          "interaction": {
+            "rAF": {
+              "n": 90,
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 16.8
+            },
+            "submit": {
+              "n": 90,
+              "p50": 0,
+              "p95": 0.1,
+              "max": 0.1
+            },
+            "above25ms": 0,
+            "drew": 90
+          }
+        },
+        "errors": [],
+        "blockedRequests": [],
+        "engineModules": 6,
+        "referenceBundles": []
+      },
+      {
+        "name": "lwc",
+        "result": {
+          "canvases": [
+            [
+              [
+                640,
+                382,
+                640,
+                382
+              ],
+              [
+                640,
+                382,
+                640,
+                382
+              ],
+              [
+                60,
+                382,
+                60,
+                382
+              ],
+              [
+                60,
+                382,
+                60,
+                382
+              ],
+              [
+                640,
+                28,
+                640,
+                28
+              ],
+              [
+                640,
+                28,
+                640,
+                28
+              ],
+              [
+                60,
+                28,
+                60,
+                28
+              ]
+            ],
+            [
+              [
+                638,
+                382,
+                638,
+                382
+              ],
+              [
+                638,
+                382,
+                638,
+                382
+              ],
+              [
+                62,
+                382,
+                62,
+                382
+              ],
+              [
+                62,
+                382,
+                62,
+                382
+              ],
+              [
+                638,
+                28,
+                638,
+                28
+              ],
+              [
+                638,
+                28,
+                638,
+                28
+              ],
+              [
+                62,
+                28,
+                62,
+                28
+              ]
+            ]
+          ],
+          "loadSyncMs": 22.7,
+          "openFrameMs": 48.3,
+          "openPageMs": 102.2,
+          "openingPhases": {
+            "beforeHarnessMs": 41.4,
+            "harnessToFixtureMs": 9.8,
+            "fixtureMs": 2.7,
+            "mountMs": 11.7,
+            "loadAndViewportMs": 11,
+            "afterSubmitToFrameMs": 25.6
+          },
+          "cleanupSyncMs": 2.6,
+          "singleUp": {
+            "submit": {
+              "n": 8,
+              "p50": 0.3,
+              "p95": 0.7,
+              "max": 0.7
+            },
+            "firstDraw": {
+              "n": 8,
+              "p50": 4.1,
+              "p95": 18.1,
+              "max": 18.1
+            },
+            "followingRAF": {
+              "n": 8,
+              "p50": 15.5,
+              "p95": 33.1,
+              "max": 33.1
+            },
+            "drawn": 8
+          },
+          "burstUp": {
+            "submit": {
+              "n": 48,
+              "p50": 2.4,
+              "p95": 3.4,
+              "max": 3.7
+            },
+            "firstDraw": {
+              "n": 48,
+              "p50": 19,
+              "p95": 20.1,
+              "max": 20.7
+            },
+            "followingRAF": {
+              "n": 48,
+              "p50": 33.3,
+              "p95": 34,
+              "max": 34.2
+            },
+            "drawn": 48
+          },
+          "interaction": {
+            "rAF": {
+              "n": 90,
+              "p50": 16.7,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            "submit": {
+              "n": 90,
+              "p50": 0,
+              "p95": 0.1,
+              "max": 0.1
+            },
+            "above25ms": 0,
+            "drew": 90
+          }
+        },
+        "errors": [],
+        "blockedRequests": [],
+        "engineModules": 0,
+        "referenceBundles": [
+          "lwc.js"
+        ]
+      },
+      {
+        "name": "uplot",
+        "result": {
+          "canvases": [
+            [
+              [
+                700,
+                410,
+                700,
+                410
+              ]
+            ],
+            [
+              [
+                700,
+                410,
+                700,
+                410
+              ]
+            ]
+          ],
+          "loadSyncMs": 3.3,
+          "openFrameMs": 13.6,
+          "openPageMs": 62.3,
+          "openingPhases": {
+            "beforeHarnessMs": 45.6,
+            "harnessToFixtureMs": 1.1,
+            "fixtureMs": 2,
+            "mountMs": 0.3,
+            "loadAndViewportMs": 3,
+            "afterSubmitToFrameMs": 10.3
+          },
+          "cleanupSyncMs": 0.3,
+          "singleUp": {
+            "submit": {
+              "n": 8,
+              "p50": 0,
+              "p95": 0.2,
+              "max": 0.2
+            },
+            "firstDraw": {
+              "n": 8,
+              "p50": 0.8,
+              "p95": 1.7,
+              "max": 1.7
+            },
+            "followingRAF": {
+              "n": 8,
+              "p50": 15.1,
+              "p95": 32.8,
+              "max": 32.8
+            },
+            "drawn": 8
+          },
+          "burstUp": {
+            "submit": {
+              "n": 48,
+              "p50": 0,
+              "p95": 0.1,
+              "max": 0.1
+            },
+            "firstDraw": {
+              "n": 48,
+              "p50": 0.7,
+              "p95": 1,
+              "max": 1.1
+            },
+            "followingRAF": {
+              "n": 48,
+              "p50": 33.3,
+              "p95": 33.9,
+              "max": 34.2
+            },
+            "drawn": 48
+          },
+          "interaction": {
+            "rAF": {
+              "n": 90,
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 16.8
+            },
+            "submit": {
+              "n": 90,
+              "p50": 0,
+              "p95": 0.1,
+              "max": 0.2
+            },
+            "above25ms": 0,
+            "drew": 90
+          }
+        },
+        "errors": [],
+        "blockedRequests": [],
+        "engineModules": 0,
+        "referenceBundles": [
+          "uplot.css",
+          "uplot.js"
+        ]
+      },
+      {
+        "name": "echarts",
+        "result": {
+          "canvases": [
+            [
+              [
+                700,
+                410,
+                700,
+                410
+              ]
+            ],
+            [
+              [
+                700,
+                410,
+                700,
+                410
+              ]
+            ]
+          ],
+          "loadSyncMs": 78.6,
+          "openFrameMs": 81.7,
+          "openPageMs": 161.5,
+          "openingPhases": {
+            "beforeHarnessMs": 69,
+            "harnessToFixtureMs": 9.2,
+            "fixtureMs": 1.6,
+            "mountMs": 1.6,
+            "loadAndViewportMs": 77,
+            "afterSubmitToFrameMs": 3.1
+          },
+          "cleanupSyncMs": 0.5,
+          "singleUp": {
+            "submit": {
+              "n": 8,
+              "p50": 13.1,
+              "p95": 19.7,
+              "max": 19.7
+            },
+            "firstDraw": {
+              "n": 8,
+              "p50": 23.2,
+              "p95": 33.1,
+              "max": 33.1
+            },
+            "followingRAF": {
+              "n": 8,
+              "p50": 30.2,
+              "p95": 34.3,
+              "max": 34.3
+            },
+            "drawn": 8
+          },
+          "burstUp": {
+            "submit": {
+              "n": 48,
+              "p50": 6.3,
+              "p95": 7.6,
+              "max": 10.4
+            },
+            "firstDraw": {
+              "n": 48,
+              "p50": 22.3,
+              "p95": 24.3,
+              "max": 26.3
+            },
+            "followingRAF": {
+              "n": 48,
+              "p50": 33.3,
+              "p95": 33.9,
+              "max": 34.4
+            },
+            "drawn": 48
+          },
+          "interaction": {
+            "rAF": {
+              "n": 90,
+              "p50": 16.7,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            "submit": {
+              "n": 90,
+              "p50": 4.9,
+              "p95": 5.8,
+              "max": 6.5
+            },
+            "above25ms": 0,
+            "drew": 90
+          }
+        },
+        "errors": [],
+        "blockedRequests": [],
+        "engineModules": 0,
+        "referenceBundles": [
+          "echarts.js"
+        ]
+      },
+      {
+        "name": "highcharts",
+        "result": {
+          "canvases": [
+            [],
+            []
+          ],
+          "loadSyncMs": 51.3,
+          "openFrameMs": 53.1,
+          "openPageMs": 107.9,
+          "openingPhases": {
+            "beforeHarnessMs": 51.6,
+            "harnessToFixtureMs": 1.5,
+            "fixtureMs": 1.7,
+            "mountMs": 28.7,
+            "loadAndViewportMs": 22.6,
+            "afterSubmitToFrameMs": 1.8
+          },
+          "cleanupSyncMs": 4.8,
+          "singleUp": {
+            "submit": {
+              "n": 8,
+              "p50": 12.2,
+              "p95": 15.8,
+              "max": 15.8
+            },
+            "firstDraw": {
+              "n": 8,
+              "p50": 12.2,
+              "p95": 15.8,
+              "max": 15.8
+            },
+            "followingRAF": {
+              "n": 8,
+              "p50": 15.1,
+              "p95": 33,
+              "max": 33
+            },
+            "drawn": 8
+          },
+          "burstUp": {
+            "submit": {
+              "n": 48,
+              "p50": 6.3,
+              "p95": 7.3,
+              "max": 7.4
+            },
+            "firstDraw": {
+              "n": 48,
+              "p50": 6.3,
+              "p95": 7.3,
+              "max": 7.4
+            },
+            "followingRAF": {
+              "n": 48,
+              "p50": 33.3,
+              "p95": 33.8,
+              "max": 34.1
+            },
+            "drawn": 48
+          },
+          "interaction": {
+            "rAF": {
+              "n": 90,
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 16.8
+            },
+            "submit": {
+              "n": 90,
+              "p50": 5.7,
+              "p95": 7.6,
+              "max": 8.8
+            },
+            "above25ms": 0,
+            "drew": 90
+          }
+        },
+        "errors": [],
+        "blockedRequests": [],
+        "engineModules": 0,
+        "referenceBundles": [
+          "highcharts.js"
+        ]
+      },
+      {
+        "name": "amcharts",
+        "result": {
+          "canvases": [
+            [
+              [
+                700,
+                410,
+                700,
+                410
+              ],
+              [
+                700,
+                410,
+                700,
+                410
+              ]
+            ],
+            [
+              [
+                700,
+                410,
+                700,
+                410
+              ],
+              [
+                700,
+                410,
+                700,
+                410
+              ]
+            ]
+          ],
+          "loadSyncMs": 89,
+          "openFrameMs": 311.8,
+          "openPageMs": 363.2,
+          "openingPhases": {
+            "beforeHarnessMs": 40.6,
+            "harnessToFixtureMs": 8.8,
+            "fixtureMs": 2,
+            "mountMs": 38.6,
+            "loadAndViewportMs": 50.4,
+            "afterSubmitToFrameMs": 222.8
+          },
+          "cleanupSyncMs": 11.1,
+          "singleUp": {
+            "submit": {
+              "n": 8,
+              "p50": 0.3,
+              "p95": 0.8,
+              "max": 0.8
+            },
+            "firstDraw": {
+              "n": 8,
+              "p50": 29.3,
+              "p95": 42.8,
+              "max": 42.8
+            },
+            "followingRAF": {
+              "n": 8,
+              "p50": 33.9,
+              "p95": 49.1,
+              "max": 49.1
+            },
+            "drawn": 8
+          },
+          "burstUp": {
+            "submit": {
+              "n": 48,
+              "p50": 0.2,
+              "p95": 0.4,
+              "max": 0.4
+            },
+            "firstDraw": {
+              "n": 48,
+              "p50": 29.6,
+              "p95": 30.8,
+              "max": 31.4
+            },
+            "followingRAF": {
+              "n": 48,
+              "p50": 33.3,
+              "p95": 34.6,
+              "max": 35
+            },
+            "drawn": 48
+          },
+          "interaction": {
+            "rAF": {
+              "n": 90,
+              "p50": 16.7,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            "submit": {
+              "n": 90,
+              "p50": 0,
+              "p95": 0.1,
+              "max": 0.2
+            },
+            "above25ms": 0,
+            "drew": 90
+          }
+        },
+        "errors": [],
+        "blockedRequests": [],
+        "engineModules": 0,
+        "referenceBundles": [
+          "amcharts/index.js",
+          "amcharts/stock.js",
+          "amcharts/xy.js"
+        ]
+      },
+      {
+        "name": "d3",
+        "result": {
+          "canvases": [
+            [],
+            []
+          ],
+          "loadSyncMs": 10,
+          "openFrameMs": 14.1,
+          "openPageMs": 56,
+          "openingPhases": {
+            "beforeHarnessMs": 31.6,
+            "harnessToFixtureMs": 8.6,
+            "fixtureMs": 1.7,
+            "mountMs": 4.9,
+            "loadAndViewportMs": 5.1,
+            "afterSubmitToFrameMs": 4.1
+          },
+          "cleanupSyncMs": 0.2,
+          "singleUp": {
+            "submit": {
+              "n": 8,
+              "p50": 3.6,
+              "p95": 9.3,
+              "max": 9.3
+            },
+            "firstDraw": {
+              "n": 8,
+              "p50": 3.6,
+              "p95": 9.3,
+              "max": 9.3
+            },
+            "followingRAF": {
+              "n": 8,
+              "p50": 16.4,
+              "p95": 34,
+              "max": 34
+            },
+            "drawn": 8
+          },
+          "burstUp": {
+            "submit": {
+              "n": 48,
+              "p50": 3.7,
+              "p95": 4.5,
+              "max": 5.4
+            },
+            "firstDraw": {
+              "n": 48,
+              "p50": 3.7,
+              "p95": 4.5,
+              "max": 5.4
+            },
+            "followingRAF": {
+              "n": 48,
+              "p50": 33.3,
+              "p95": 34,
+              "max": 34.2
+            },
+            "drawn": 48
+          },
+          "interaction": {
+            "rAF": {
+              "n": 90,
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 16.8
+            },
+            "submit": {
+              "n": 90,
+              "p50": 2.5,
+              "p95": 3.4,
+              "max": 4.3
+            },
+            "above25ms": 0,
+            "drew": 90
+          }
+        },
+        "errors": [],
+        "blockedRequests": [],
+        "engineModules": 0,
+        "referenceBundles": [
+          "d3.js"
+        ]
+      },
+      {
+        "name": "d3",
+        "result": {
+          "canvases": [
+            [],
+            []
+          ],
+          "loadSyncMs": 13.3,
+          "openFrameMs": 18.1,
+          "openPageMs": 68.2,
+          "openingPhases": {
+            "beforeHarnessMs": 38.6,
+            "harnessToFixtureMs": 8.8,
+            "fixtureMs": 2.7,
+            "mountMs": 4.9,
+            "loadAndViewportMs": 8.4,
+            "afterSubmitToFrameMs": 4.8
+          },
+          "cleanupSyncMs": 0.3,
+          "singleUp": {
+            "submit": {
+              "n": 8,
+              "p50": 7.8,
+              "p95": 11,
+              "max": 11
+            },
+            "firstDraw": {
+              "n": 8,
+              "p50": 7.8,
+              "p95": 11,
+              "max": 11
+            },
+            "followingRAF": {
+              "n": 8,
+              "p50": 15.4,
+              "p95": 33.1,
+              "max": 33.1
+            },
+            "drawn": 8
+          },
+          "burstUp": {
+            "submit": {
+              "n": 48,
+              "p50": 2.1,
+              "p95": 2.5,
+              "max": 2.8
+            },
+            "firstDraw": {
+              "n": 48,
+              "p50": 2.1,
+              "p95": 2.5,
+              "max": 2.8
+            },
+            "followingRAF": {
+              "n": 48,
+              "p50": 33.3,
+              "p95": 34.1,
+              "max": 34.3
+            },
+            "drawn": 48
+          },
+          "interaction": {
+            "rAF": {
+              "n": 90,
+              "p50": 16.7,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            "submit": {
+              "n": 90,
+              "p50": 2.5,
+              "p95": 3.3,
+              "max": 3.7
+            },
+            "above25ms": 0,
+            "drew": 90
+          }
+        },
+        "errors": [],
+        "blockedRequests": [],
+        "engineModules": 0,
+        "referenceBundles": [
+          "d3.js"
+        ]
+      },
+      {
+        "name": "amcharts",
+        "result": {
+          "canvases": [
+            [
+              [
+                700,
+                410,
+                700,
+                410
+              ],
+              [
+                700,
+                410,
+                700,
+                410
+              ]
+            ],
+            [
+              [
+                700,
+                410,
+                700,
+                410
+              ],
+              [
+                700,
+                410,
+                700,
+                410
+              ]
+            ]
+          ],
+          "loadSyncMs": 77.7,
+          "openFrameMs": 235.2,
+          "openPageMs": 277,
+          "openingPhases": {
+            "beforeHarnessMs": 31.3,
+            "harnessToFixtureMs": 8.2,
+            "fixtureMs": 2.3,
+            "mountMs": 33.3,
+            "loadAndViewportMs": 44.4,
+            "afterSubmitToFrameMs": 157.5
+          },
+          "cleanupSyncMs": 11,
+          "singleUp": {
+            "submit": {
+              "n": 8,
+              "p50": 0.3,
+              "p95": 0.5,
+              "max": 0.5
+            },
+            "firstDraw": {
+              "n": 8,
+              "p50": 29,
+              "p95": 42.2,
+              "max": 42.2
+            },
+            "followingRAF": {
+              "n": 8,
+              "p50": 36,
+              "p95": 48.8,
+              "max": 48.8
+            },
+            "drawn": 8
+          },
+          "burstUp": {
+            "submit": {
+              "n": 48,
+              "p50": 0.2,
+              "p95": 0.4,
+              "max": 0.5
+            },
+            "firstDraw": {
+              "n": 48,
+              "p50": 29.6,
+              "p95": 31.1,
+              "max": 32.3
+            },
+            "followingRAF": {
+              "n": 48,
+              "p50": 33.4,
+              "p95": 36.3,
+              "max": 49.5
+            },
+            "drawn": 48
+          },
+          "interaction": {
+            "rAF": {
+              "n": 90,
+              "p50": 16.7,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            "submit": {
+              "n": 90,
+              "p50": 0,
+              "p95": 0.1,
+              "max": 0.2
+            },
+            "above25ms": 0,
+            "drew": 90
+          }
+        },
+        "errors": [],
+        "blockedRequests": [],
+        "engineModules": 0,
+        "referenceBundles": [
+          "amcharts/index.js",
+          "amcharts/stock.js",
+          "amcharts/xy.js"
+        ]
+      },
+      {
+        "name": "highcharts",
+        "result": {
+          "canvases": [
+            [],
+            []
+          ],
+          "loadSyncMs": 46.6,
+          "openFrameMs": 48.2,
+          "openPageMs": 97.3,
+          "openingPhases": {
+            "beforeHarnessMs": 45.6,
+            "harnessToFixtureMs": 1.6,
+            "fixtureMs": 1.9,
+            "mountMs": 25.9,
+            "loadAndViewportMs": 20.7,
+            "afterSubmitToFrameMs": 1.6
+          },
+          "cleanupSyncMs": 4.9,
+          "singleUp": {
+            "submit": {
+              "n": 8,
+              "p50": 9.3,
+              "p95": 16.2,
+              "max": 16.2
+            },
+            "firstDraw": {
+              "n": 8,
+              "p50": 9.3,
+              "p95": 16.2,
+              "max": 16.2
+            },
+            "followingRAF": {
+              "n": 8,
+              "p50": 15.5,
+              "p95": 32.6,
+              "max": 32.6
+            },
+            "drawn": 8
+          },
+          "burstUp": {
+            "submit": {
+              "n": 48,
+              "p50": 6.8,
+              "p95": 8,
+              "max": 10.8
+            },
+            "firstDraw": {
+              "n": 48,
+              "p50": 6.8,
+              "p95": 8,
+              "max": 10.8
+            },
+            "followingRAF": {
+              "n": 48,
+              "p50": 33.3,
+              "p95": 34.2,
+              "max": 34.3
+            },
+            "drawn": 48
+          },
+          "interaction": {
+            "rAF": {
+              "n": 90,
+              "p50": 16.7,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            "submit": {
+              "n": 90,
+              "p50": 5.8,
+              "p95": 7.5,
+              "max": 11.3
+            },
+            "above25ms": 0,
+            "drew": 90
+          }
+        },
+        "errors": [],
+        "blockedRequests": [],
+        "engineModules": 0,
+        "referenceBundles": [
+          "highcharts.js"
+        ]
+      },
+      {
+        "name": "echarts",
+        "result": {
+          "canvases": [
+            [
+              [
+                700,
+                410,
+                700,
+                410
+              ]
+            ],
+            [
+              [
+                700,
+                410,
+                700,
+                410
+              ]
+            ]
+          ],
+          "loadSyncMs": 75.1,
+          "openFrameMs": 78.3,
+          "openPageMs": 149.9,
+          "openingPhases": {
+            "beforeHarnessMs": 61.7,
+            "harnessToFixtureMs": 8.4,
+            "fixtureMs": 1.5,
+            "mountMs": 1.5,
+            "loadAndViewportMs": 73.6,
+            "afterSubmitToFrameMs": 3.2
+          },
+          "cleanupSyncMs": 0.5,
+          "singleUp": {
+            "submit": {
+              "n": 8,
+              "p50": 16.1,
+              "p95": 18.9,
+              "max": 18.9
+            },
+            "firstDraw": {
+              "n": 8,
+              "p50": 27.9,
+              "p95": 31,
+              "max": 31
+            },
+            "followingRAF": {
+              "n": 8,
+              "p50": 30.1,
+              "p95": 32.1,
+              "max": 32.1
+            },
+            "drawn": 8
+          },
+          "burstUp": {
+            "submit": {
+              "n": 48,
+              "p50": 6.4,
+              "p95": 7.8,
+              "max": 9.9
+            },
+            "firstDraw": {
+              "n": 48,
+              "p50": 22.6,
+              "p95": 23.7,
+              "max": 24.4
+            },
+            "followingRAF": {
+              "n": 48,
+              "p50": 33.3,
+              "p95": 34,
+              "max": 34.3
+            },
+            "drawn": 48
+          },
+          "interaction": {
+            "rAF": {
+              "n": 90,
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 16.8
+            },
+            "submit": {
+              "n": 90,
+              "p50": 4.8,
+              "p95": 5.7,
+              "max": 6.3
+            },
+            "above25ms": 0,
+            "drew": 90
+          }
+        },
+        "errors": [],
+        "blockedRequests": [],
+        "engineModules": 0,
+        "referenceBundles": [
+          "echarts.js"
+        ]
+      },
+      {
+        "name": "uplot",
+        "result": {
+          "canvases": [
+            [
+              [
+                700,
+                410,
+                700,
+                410
+              ]
+            ],
+            [
+              [
+                700,
+                410,
+                700,
+                410
+              ]
+            ]
+          ],
+          "loadSyncMs": 3.4,
+          "openFrameMs": 16.2,
+          "openPageMs": 50.9,
+          "openingPhases": {
+            "beforeHarnessMs": 31.7,
+            "harnessToFixtureMs": 0.9,
+            "fixtureMs": 2.1,
+            "mountMs": 0.2,
+            "loadAndViewportMs": 3.2,
+            "afterSubmitToFrameMs": 12.8
+          },
+          "cleanupSyncMs": 0.9,
+          "singleUp": {
+            "submit": {
+              "n": 8,
+              "p50": 0,
+              "p95": 0.1,
+              "max": 0.1
+            },
+            "firstDraw": {
+              "n": 8,
+              "p50": 0.8,
+              "p95": 1.3,
+              "max": 1.3
+            },
+            "followingRAF": {
+              "n": 8,
+              "p50": 15.2,
+              "p95": 32.4,
+              "max": 32.4
+            },
+            "drawn": 8
+          },
+          "burstUp": {
+            "submit": {
+              "n": 48,
+              "p50": 0,
+              "p95": 0.1,
+              "max": 0.2
+            },
+            "firstDraw": {
+              "n": 48,
+              "p50": 0.7,
+              "p95": 0.9,
+              "max": 1.1
+            },
+            "followingRAF": {
+              "n": 48,
+              "p50": 33.3,
+              "p95": 34,
+              "max": 34.3
+            },
+            "drawn": 48
+          },
+          "interaction": {
+            "rAF": {
+              "n": 90,
+              "p50": 16.7,
+              "p95": 16.8,
+              "max": 16.8
+            },
+            "submit": {
+              "n": 90,
+              "p50": 0,
+              "p95": 0.1,
+              "max": 0.2
+            },
+            "above25ms": 0,
+            "drew": 90
+          }
+        },
+        "errors": [],
+        "blockedRequests": [],
+        "engineModules": 0,
+        "referenceBundles": [
+          "uplot.css",
+          "uplot.js"
+        ]
+      },
+      {
+        "name": "lwc",
+        "result": {
+          "canvases": [
+            [
+              [
+                640,
+                382,
+                640,
+                382
+              ],
+              [
+                640,
+                382,
+                640,
+                382
+              ],
+              [
+                60,
+                382,
+                60,
+                382
+              ],
+              [
+                60,
+                382,
+                60,
+                382
+              ],
+              [
+                640,
+                28,
+                640,
+                28
+              ],
+              [
+                640,
+                28,
+                640,
+                28
+              ],
+              [
+                60,
+                28,
+                60,
+                28
+              ]
+            ],
+            [
+              [
+                638,
+                382,
+                638,
+                382
+              ],
+              [
+                638,
+                382,
+                638,
+                382
+              ],
+              [
+                62,
+                382,
+                62,
+                382
+              ],
+              [
+                62,
+                382,
+                62,
+                382
+              ],
+              [
+                638,
+                28,
+                638,
+                28
+              ],
+              [
+                638,
+                28,
+                638,
+                28
+              ],
+              [
+                62,
+                28,
+                62,
+                28
+              ]
+            ]
+          ],
+          "loadSyncMs": 22.9,
+          "openFrameMs": 49.7,
+          "openPageMs": 83,
+          "openingPhases": {
+            "beforeHarnessMs": 22.2,
+            "harnessToFixtureMs": 8.9,
+            "fixtureMs": 2.2,
+            "mountMs": 13.4,
+            "loadAndViewportMs": 9.5,
+            "afterSubmitToFrameMs": 26.8
+          },
+          "cleanupSyncMs": 2,
+          "singleUp": {
+            "submit": {
+              "n": 8,
+              "p50": 0.2,
+              "p95": 0.6,
+              "max": 0.6
+            },
+            "firstDraw": {
+              "n": 8,
+              "p50": 2.9,
+              "p95": 19,
+              "max": 19
+            },
+            "followingRAF": {
+              "n": 8,
+              "p50": 15.1,
+              "p95": 32.9,
+              "max": 32.9
+            },
+            "drawn": 8
+          },
+          "burstUp": {
+            "submit": {
+              "n": 48,
+              "p50": 2.7,
+              "p95": 3.4,
+              "max": 3.7
+            },
+            "firstDraw": {
+              "n": 48,
+              "p50": 19.2,
+              "p95": 20.7,
+              "max": 20.9
+            },
+            "followingRAF": {
+              "n": 48,
+              "p50": 33.3,
+              "p95": 33.6,
+              "max": 34.2
+            },
+            "drawn": 48
+          },
+          "interaction": {
+            "rAF": {
+              "n": 90,
+              "p50": 16.7,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            "submit": {
+              "n": 90,
+              "p50": 0,
+              "p95": 0.1,
+              "max": 0.1
+            },
+            "above25ms": 0,
+            "drew": 90
+          }
+        },
+        "errors": [],
+        "blockedRequests": [],
+        "engineModules": 0,
+        "referenceBundles": [
+          "lwc.js"
+        ]
+      },
+      {
+        "name": "local",
+        "result": {
+          "canvases": [
+            [
+              [
+                700,
+                410,
+                700,
+                410
+              ]
+            ],
+            [
+              [
+                700,
+                410,
+                700,
+                410
+              ]
+            ]
+          ],
+          "loadSyncMs": 6.1,
+          "openFrameMs": 13.8,
+          "openPageMs": 65.2,
+          "openingPhases": {
+            "beforeHarnessMs": 38.1,
+            "harnessToFixtureMs": 10.9,
+            "fixtureMs": 2.4,
+            "mountMs": 2.6,
+            "loadAndViewportMs": 3.5,
+            "afterSubmitToFrameMs": 7.7
+          },
+          "cleanupSyncMs": 0.8,
+          "singleUp": {
+            "submit": {
+              "n": 8,
+              "p50": 0.1,
+              "p95": 0.2,
+              "max": 0.2
+            },
+            "firstDraw": {
+              "n": 8,
+              "p50": 1.3,
+              "p95": 16.9,
+              "max": 16.9
+            },
+            "followingRAF": {
+              "n": 8,
+              "p50": 15.7,
+              "p95": 33.2,
+              "max": 33.2
+            },
+            "drawn": 8
+          },
+          "burstUp": {
+            "submit": {
+              "n": 48,
+              "p50": 0.1,
+              "p95": 0.2,
+              "max": 0.3
+            },
+            "firstDraw": {
+              "n": 48,
+              "p50": 17.4,
+              "p95": 18.1,
+              "max": 18.1
+            },
+            "followingRAF": {
+              "n": 48,
+              "p50": 33.3,
+              "p95": 33.4,
+              "max": 33.5
+            },
+            "drawn": 48
+          },
+          "interaction": {
+            "rAF": {
+              "n": 90,
+              "p50": 16.7,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            "submit": {
+              "n": 90,
+              "p50": 0.1,
+              "p95": 0.2,
+              "max": 0.9
+            },
+            "above25ms": 0,
+            "drew": 90
+          }
+        },
+        "errors": [],
+        "blockedRequests": [],
+        "engineModules": 6,
+        "referenceBundles": []
+      }
+    ],
+    "opening": {
+      "environment": {
+        "startedAt": "2026-12-13T12:38:11.179Z",
+        "browser": "158.0.8127.108",
+        "platform": "darwin",
+        "release": "25.6.0",
+        "architecture": "arm64",
+        "cpu": "Apple M1",
+        "memoryGiB": 8,
+        "node": "v24.11.0",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "deviceScaleFactor": 1
+        },
+        "libraries": {
+          "local": "workspace",
+          "lwc": "5.4.0",
+          "uplot": "1.6.32",
+          "echarts": "6.1.0",
+          "highcharts": "12.4.0",
+          "amcharts": "5.14.4",
+          "d3": "7.9.0"
+        },
+        "localEngineSha256": "b6d87797a51db79bb615d57c631b7fb235fc335b1e7415144461bd1d33e70f2d",
+        "workload": {
+          "charts": 2,
+          "candlesPerChart": 5000,
+          "visibleOnOpen": 300
+        },
+        "mode": "opening",
+        "order": "rotated-forward-reverse",
+        "repetitions": 14
+      },
+      "runs": [
+        {
+          "name": "local",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 6.6,
+            "openFrameMs": 15.8,
+            "openPageMs": 73.9,
+            "openingPhases": {
+              "beforeHarnessMs": 43.8,
+              "harnessToFixtureMs": 11.8,
+              "fixtureMs": 2.5,
+              "mountMs": 2.1,
+              "loadAndViewportMs": 4.5,
+              "afterSubmitToFrameMs": 9.2
+            },
+            "cleanupSyncMs": 0.3
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 6,
+          "referenceBundles": [],
+          "round": 1,
+          "position": 1
+        },
+        {
+          "name": "lwc",
+          "result": {
+            "canvases": [
+              [
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  60,
+                  28,
+                  60,
+                  28
+                ]
+              ],
+              [
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  62,
+                  28,
+                  62,
+                  28
+                ]
+              ]
+            ],
+            "loadSyncMs": 23.3,
+            "openFrameMs": 47,
+            "openPageMs": 81.9,
+            "openingPhases": {
+              "beforeHarnessMs": 23.5,
+              "harnessToFixtureMs": 9.3,
+              "fixtureMs": 2.1,
+              "mountMs": 14.5,
+              "loadAndViewportMs": 8.8,
+              "afterSubmitToFrameMs": 23.7
+            },
+            "cleanupSyncMs": 0.8
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "lwc.js"
+          ],
+          "round": 1,
+          "position": 2
+        },
+        {
+          "name": "uplot",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 2.8,
+            "openFrameMs": 12.7,
+            "openPageMs": 41.9,
+            "openingPhases": {
+              "beforeHarnessMs": 26.2,
+              "harnessToFixtureMs": 0.9,
+              "fixtureMs": 2.1,
+              "mountMs": 0.2,
+              "loadAndViewportMs": 2.6,
+              "afterSubmitToFrameMs": 9.9
+            },
+            "cleanupSyncMs": 0.1
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "uplot.css",
+            "uplot.js"
+          ],
+          "round": 1,
+          "position": 3
+        },
+        {
+          "name": "echarts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 85.4,
+            "openFrameMs": 88.6,
+            "openPageMs": 150.1,
+            "openingPhases": {
+              "beforeHarnessMs": 51.6,
+              "harnessToFixtureMs": 8.4,
+              "fixtureMs": 1.5,
+              "mountMs": 1.4,
+              "loadAndViewportMs": 84,
+              "afterSubmitToFrameMs": 3.2
+            },
+            "cleanupSyncMs": 0.3
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "echarts.js"
+          ],
+          "round": 1,
+          "position": 4
+        },
+        {
+          "name": "highcharts",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 45.8,
+            "openFrameMs": 47.1,
+            "openPageMs": 90.1,
+            "openingPhases": {
+              "beforeHarnessMs": 39.6,
+              "harnessToFixtureMs": 1.5,
+              "fixtureMs": 1.9,
+              "mountMs": 24.8,
+              "loadAndViewportMs": 21,
+              "afterSubmitToFrameMs": 1.3
+            },
+            "cleanupSyncMs": 5.3
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "highcharts.js"
+          ],
+          "round": 1,
+          "position": 5
+        },
+        {
+          "name": "amcharts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 78.3,
+            "openFrameMs": 234.8,
+            "openPageMs": 275.6,
+            "openingPhases": {
+              "beforeHarnessMs": 30.4,
+              "harnessToFixtureMs": 8.5,
+              "fixtureMs": 1.9,
+              "mountMs": 32.8,
+              "loadAndViewportMs": 45.5,
+              "afterSubmitToFrameMs": 156.5
+            },
+            "cleanupSyncMs": 7.9
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "amcharts/index.js",
+            "amcharts/stock.js",
+            "amcharts/xy.js"
+          ],
+          "round": 1,
+          "position": 6
+        },
+        {
+          "name": "d3",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 9.2,
+            "openFrameMs": 13.2,
+            "openPageMs": 54.9,
+            "openingPhases": {
+              "beforeHarnessMs": 31.3,
+              "harnessToFixtureMs": 8.7,
+              "fixtureMs": 1.7,
+              "mountMs": 4.5,
+              "loadAndViewportMs": 4.7,
+              "afterSubmitToFrameMs": 4
+            },
+            "cleanupSyncMs": 0.2
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "d3.js"
+          ],
+          "round": 1,
+          "position": 7
+        },
+        {
+          "name": "lwc",
+          "result": {
+            "canvases": [
+              [
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  60,
+                  28,
+                  60,
+                  28
+                ]
+              ],
+              [
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  62,
+                  28,
+                  62,
+                  28
+                ]
+              ]
+            ],
+            "loadSyncMs": 15.8,
+            "openFrameMs": 36.7,
+            "openPageMs": 68.9,
+            "openingPhases": {
+              "beforeHarnessMs": 21.3,
+              "harnessToFixtureMs": 8.8,
+              "fixtureMs": 2.1,
+              "mountMs": 7.5,
+              "loadAndViewportMs": 8.3,
+              "afterSubmitToFrameMs": 20.9
+            },
+            "cleanupSyncMs": 0.6
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "lwc.js"
+          ],
+          "round": 2,
+          "position": 1
+        },
+        {
+          "name": "uplot",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 3.2,
+            "openFrameMs": 13.2,
+            "openPageMs": 47.5,
+            "openingPhases": {
+              "beforeHarnessMs": 31.3,
+              "harnessToFixtureMs": 1,
+              "fixtureMs": 2,
+              "mountMs": 0.3,
+              "loadAndViewportMs": 2.9,
+              "afterSubmitToFrameMs": 10
+            },
+            "cleanupSyncMs": 0
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "uplot.css",
+            "uplot.js"
+          ],
+          "round": 2,
+          "position": 2
+        },
+        {
+          "name": "echarts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 64.1,
+            "openFrameMs": 67.2,
+            "openPageMs": 122.9,
+            "openingPhases": {
+              "beforeHarnessMs": 45.8,
+              "harnessToFixtureMs": 8.4,
+              "fixtureMs": 1.5,
+              "mountMs": 1.5,
+              "loadAndViewportMs": 62.6,
+              "afterSubmitToFrameMs": 3.1
+            },
+            "cleanupSyncMs": 0.3
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "echarts.js"
+          ],
+          "round": 2,
+          "position": 3
+        },
+        {
+          "name": "highcharts",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 38.1,
+            "openFrameMs": 39.3,
+            "openPageMs": 86.3,
+            "openingPhases": {
+              "beforeHarnessMs": 43.8,
+              "harnessToFixtureMs": 1.5,
+              "fixtureMs": 1.7,
+              "mountMs": 19.2,
+              "loadAndViewportMs": 18.9,
+              "afterSubmitToFrameMs": 1.2
+            },
+            "cleanupSyncMs": 4.8
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "highcharts.js"
+          ],
+          "round": 2,
+          "position": 4
+        },
+        {
+          "name": "amcharts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 73.2,
+            "openFrameMs": 228.6,
+            "openPageMs": 268,
+            "openingPhases": {
+              "beforeHarnessMs": 29.1,
+              "harnessToFixtureMs": 8.3,
+              "fixtureMs": 2,
+              "mountMs": 29.4,
+              "loadAndViewportMs": 43.8,
+              "afterSubmitToFrameMs": 155.4
+            },
+            "cleanupSyncMs": 7.1
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "amcharts/index.js",
+            "amcharts/stock.js",
+            "amcharts/xy.js"
+          ],
+          "round": 2,
+          "position": 5
+        },
+        {
+          "name": "d3",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 9.3,
+            "openFrameMs": 13.5,
+            "openPageMs": 51,
+            "openingPhases": {
+              "beforeHarnessMs": 27.2,
+              "harnessToFixtureMs": 8.5,
+              "fixtureMs": 1.8,
+              "mountMs": 4.5,
+              "loadAndViewportMs": 4.8,
+              "afterSubmitToFrameMs": 4.2
+            },
+            "cleanupSyncMs": 0.2
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "d3.js"
+          ],
+          "round": 2,
+          "position": 6
+        },
+        {
+          "name": "local",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 4.7,
+            "openFrameMs": 14,
+            "openPageMs": 48.3,
+            "openingPhases": {
+              "beforeHarnessMs": 23,
+              "harnessToFixtureMs": 9.3,
+              "fixtureMs": 2,
+              "mountMs": 1.2,
+              "loadAndViewportMs": 3.5,
+              "afterSubmitToFrameMs": 9.3
+            },
+            "cleanupSyncMs": 0.3
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 6,
+          "referenceBundles": [],
+          "round": 2,
+          "position": 7
+        },
+        {
+          "name": "uplot",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 2.8,
+            "openFrameMs": 12.8,
+            "openPageMs": 43.8,
+            "openingPhases": {
+              "beforeHarnessMs": 28,
+              "harnessToFixtureMs": 0.9,
+              "fixtureMs": 2.1,
+              "mountMs": 0.2,
+              "loadAndViewportMs": 2.6,
+              "afterSubmitToFrameMs": 10
+            },
+            "cleanupSyncMs": 0
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "uplot.css",
+            "uplot.js"
+          ],
+          "round": 3,
+          "position": 1
+        },
+        {
+          "name": "echarts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 65.8,
+            "openFrameMs": 68.9,
+            "openPageMs": 122.6,
+            "openingPhases": {
+              "beforeHarnessMs": 44.2,
+              "harnessToFixtureMs": 8.2,
+              "fixtureMs": 1.3,
+              "mountMs": 1.5,
+              "loadAndViewportMs": 64.3,
+              "afterSubmitToFrameMs": 3.1
+            },
+            "cleanupSyncMs": 0.4
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "echarts.js"
+          ],
+          "round": 3,
+          "position": 2
+        },
+        {
+          "name": "highcharts",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 38.7,
+            "openFrameMs": 40,
+            "openPageMs": 81.3,
+            "openingPhases": {
+              "beforeHarnessMs": 38.2,
+              "harnessToFixtureMs": 1.4,
+              "fixtureMs": 1.7,
+              "mountMs": 19.7,
+              "loadAndViewportMs": 19,
+              "afterSubmitToFrameMs": 1.3
+            },
+            "cleanupSyncMs": 4.8
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "highcharts.js"
+          ],
+          "round": 3,
+          "position": 3
+        },
+        {
+          "name": "amcharts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 75.3,
+            "openFrameMs": 238.4,
+            "openPageMs": 280.3,
+            "openingPhases": {
+              "beforeHarnessMs": 31.4,
+              "harnessToFixtureMs": 8.6,
+              "fixtureMs": 1.9,
+              "mountMs": 29.4,
+              "loadAndViewportMs": 45.9,
+              "afterSubmitToFrameMs": 163.1
+            },
+            "cleanupSyncMs": 7.1
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "amcharts/index.js",
+            "amcharts/stock.js",
+            "amcharts/xy.js"
+          ],
+          "round": 3,
+          "position": 4
+        },
+        {
+          "name": "d3",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 9.6,
+            "openFrameMs": 13.9,
+            "openPageMs": 49.6,
+            "openingPhases": {
+              "beforeHarnessMs": 25.2,
+              "harnessToFixtureMs": 8.8,
+              "fixtureMs": 1.7,
+              "mountMs": 4.7,
+              "loadAndViewportMs": 4.9,
+              "afterSubmitToFrameMs": 4.3
+            },
+            "cleanupSyncMs": 0.3
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "d3.js"
+          ],
+          "round": 3,
+          "position": 5
+        },
+        {
+          "name": "local",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 5.4,
+            "openFrameMs": 12.9,
+            "openPageMs": 47.2,
+            "openingPhases": {
+              "beforeHarnessMs": 23.1,
+              "harnessToFixtureMs": 9.1,
+              "fixtureMs": 2.1,
+              "mountMs": 1.6,
+              "loadAndViewportMs": 3.8,
+              "afterSubmitToFrameMs": 7.5
+            },
+            "cleanupSyncMs": 0.4
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 6,
+          "referenceBundles": [],
+          "round": 3,
+          "position": 6
+        },
+        {
+          "name": "lwc",
+          "result": {
+            "canvases": [
+              [
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  60,
+                  28,
+                  60,
+                  28
+                ]
+              ],
+              [
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  62,
+                  28,
+                  62,
+                  28
+                ]
+              ]
+            ],
+            "loadSyncMs": 16.4,
+            "openFrameMs": 40.2,
+            "openPageMs": 73.8,
+            "openingPhases": {
+              "beforeHarnessMs": 22.5,
+              "harnessToFixtureMs": 9,
+              "fixtureMs": 2.1,
+              "mountMs": 8.1,
+              "loadAndViewportMs": 8.3,
+              "afterSubmitToFrameMs": 23.8
+            },
+            "cleanupSyncMs": 0.8
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "lwc.js"
+          ],
+          "round": 3,
+          "position": 7
+        },
+        {
+          "name": "echarts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 62.4,
+            "openFrameMs": 65.6,
+            "openPageMs": 136.5,
+            "openingPhases": {
+              "beforeHarnessMs": 60.7,
+              "harnessToFixtureMs": 8.7,
+              "fixtureMs": 1.5,
+              "mountMs": 1.5,
+              "loadAndViewportMs": 60.9,
+              "afterSubmitToFrameMs": 3.2
+            },
+            "cleanupSyncMs": 0.4
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "echarts.js"
+          ],
+          "round": 4,
+          "position": 1
+        },
+        {
+          "name": "highcharts",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 38.8,
+            "openFrameMs": 39.9,
+            "openPageMs": 92.9,
+            "openingPhases": {
+              "beforeHarnessMs": 49.8,
+              "harnessToFixtureMs": 1.5,
+              "fixtureMs": 1.7,
+              "mountMs": 20,
+              "loadAndViewportMs": 18.8,
+              "afterSubmitToFrameMs": 1.1
+            },
+            "cleanupSyncMs": 4.7
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "highcharts.js"
+          ],
+          "round": 4,
+          "position": 2
+        },
+        {
+          "name": "amcharts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 74.8,
+            "openFrameMs": 238.1,
+            "openPageMs": 279.1,
+            "openingPhases": {
+              "beforeHarnessMs": 30.9,
+              "harnessToFixtureMs": 8.3,
+              "fixtureMs": 1.8,
+              "mountMs": 29.5,
+              "loadAndViewportMs": 45.3,
+              "afterSubmitToFrameMs": 163.3
+            },
+            "cleanupSyncMs": 9.1
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "amcharts/index.js",
+            "amcharts/stock.js",
+            "amcharts/xy.js"
+          ],
+          "round": 4,
+          "position": 3
+        },
+        {
+          "name": "d3",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 9.9,
+            "openFrameMs": 14.1,
+            "openPageMs": 62.1,
+            "openingPhases": {
+              "beforeHarnessMs": 37.8,
+              "harnessToFixtureMs": 8.5,
+              "fixtureMs": 1.7,
+              "mountMs": 4.5,
+              "loadAndViewportMs": 5.4,
+              "afterSubmitToFrameMs": 4.2
+            },
+            "cleanupSyncMs": 0.2
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "d3.js"
+          ],
+          "round": 4,
+          "position": 4
+        },
+        {
+          "name": "local",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 6.6,
+            "openFrameMs": 14.8,
+            "openPageMs": 60.8,
+            "openingPhases": {
+              "beforeHarnessMs": 34.1,
+              "harnessToFixtureMs": 9.8,
+              "fixtureMs": 2.1,
+              "mountMs": 1.7,
+              "loadAndViewportMs": 4.9,
+              "afterSubmitToFrameMs": 8.2
+            },
+            "cleanupSyncMs": 0.5
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 6,
+          "referenceBundles": [],
+          "round": 4,
+          "position": 5
+        },
+        {
+          "name": "lwc",
+          "result": {
+            "canvases": [
+              [
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  60,
+                  28,
+                  60,
+                  28
+                ]
+              ],
+              [
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  62,
+                  28,
+                  62,
+                  28
+                ]
+              ]
+            ],
+            "loadSyncMs": 17.7,
+            "openFrameMs": 40.5,
+            "openPageMs": 84,
+            "openingPhases": {
+              "beforeHarnessMs": 32.4,
+              "harnessToFixtureMs": 8.8,
+              "fixtureMs": 2.3,
+              "mountMs": 8.1,
+              "loadAndViewportMs": 9.6,
+              "afterSubmitToFrameMs": 22.8
+            },
+            "cleanupSyncMs": 1.3
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "lwc.js"
+          ],
+          "round": 4,
+          "position": 6
+        },
+        {
+          "name": "uplot",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 3.8,
+            "openFrameMs": 16.2,
+            "openPageMs": 62.4,
+            "openingPhases": {
+              "beforeHarnessMs": 42.5,
+              "harnessToFixtureMs": 1.2,
+              "fixtureMs": 2.5,
+              "mountMs": 0.2,
+              "loadAndViewportMs": 3.6,
+              "afterSubmitToFrameMs": 12.4
+            },
+            "cleanupSyncMs": 0.2
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "uplot.css",
+            "uplot.js"
+          ],
+          "round": 4,
+          "position": 7
+        },
+        {
+          "name": "highcharts",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 42.8,
+            "openFrameMs": 44.9,
+            "openPageMs": 98.1,
+            "openingPhases": {
+              "beforeHarnessMs": 49.5,
+              "harnessToFixtureMs": 1.6,
+              "fixtureMs": 2.1,
+              "mountMs": 20.6,
+              "loadAndViewportMs": 22.2,
+              "afterSubmitToFrameMs": 2.1
+            },
+            "cleanupSyncMs": 4.7
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "highcharts.js"
+          ],
+          "round": 5,
+          "position": 1
+        },
+        {
+          "name": "amcharts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 75,
+            "openFrameMs": 232.7,
+            "openPageMs": 271.6,
+            "openingPhases": {
+              "beforeHarnessMs": 28.7,
+              "harnessToFixtureMs": 8.2,
+              "fixtureMs": 2,
+              "mountMs": 29.4,
+              "loadAndViewportMs": 45.6,
+              "afterSubmitToFrameMs": 157.7
+            },
+            "cleanupSyncMs": 7.3
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "amcharts/index.js",
+            "amcharts/stock.js",
+            "amcharts/xy.js"
+          ],
+          "round": 5,
+          "position": 2
+        },
+        {
+          "name": "d3",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 9.2,
+            "openFrameMs": 13.5,
+            "openPageMs": 52.6,
+            "openingPhases": {
+              "beforeHarnessMs": 28.8,
+              "harnessToFixtureMs": 8.6,
+              "fixtureMs": 1.7,
+              "mountMs": 4.4,
+              "loadAndViewportMs": 4.8,
+              "afterSubmitToFrameMs": 4.3
+            },
+            "cleanupSyncMs": 0.2
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "d3.js"
+          ],
+          "round": 5,
+          "position": 3
+        },
+        {
+          "name": "local",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 4.7,
+            "openFrameMs": 19.3,
+            "openPageMs": 57.1,
+            "openingPhases": {
+              "beforeHarnessMs": 26.2,
+              "harnessToFixtureMs": 9.6,
+              "fixtureMs": 2,
+              "mountMs": 1.4,
+              "loadAndViewportMs": 3.3,
+              "afterSubmitToFrameMs": 14.6
+            },
+            "cleanupSyncMs": 0.2
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 6,
+          "referenceBundles": [],
+          "round": 5,
+          "position": 4
+        },
+        {
+          "name": "lwc",
+          "result": {
+            "canvases": [
+              [
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  60,
+                  28,
+                  60,
+                  28
+                ]
+              ],
+              [
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  62,
+                  28,
+                  62,
+                  28
+                ]
+              ]
+            ],
+            "loadSyncMs": 15.9,
+            "openFrameMs": 36.9,
+            "openPageMs": 74.1,
+            "openingPhases": {
+              "beforeHarnessMs": 25.8,
+              "harnessToFixtureMs": 9.1,
+              "fixtureMs": 2.3,
+              "mountMs": 7.6,
+              "loadAndViewportMs": 8.3,
+              "afterSubmitToFrameMs": 21
+            },
+            "cleanupSyncMs": 0.8
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "lwc.js"
+          ],
+          "round": 5,
+          "position": 5
+        },
+        {
+          "name": "uplot",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 3.1,
+            "openFrameMs": 12.7,
+            "openPageMs": 45.2,
+            "openingPhases": {
+              "beforeHarnessMs": 29.6,
+              "harnessToFixtureMs": 0.9,
+              "fixtureMs": 2,
+              "mountMs": 0.4,
+              "loadAndViewportMs": 2.7,
+              "afterSubmitToFrameMs": 9.6
+            },
+            "cleanupSyncMs": 0.1
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "uplot.css",
+            "uplot.js"
+          ],
+          "round": 5,
+          "position": 6
+        },
+        {
+          "name": "echarts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 60.9,
+            "openFrameMs": 64.1,
+            "openPageMs": 117.8,
+            "openingPhases": {
+              "beforeHarnessMs": 44,
+              "harnessToFixtureMs": 8.2,
+              "fixtureMs": 1.5,
+              "mountMs": 1.4,
+              "loadAndViewportMs": 59.5,
+              "afterSubmitToFrameMs": 3.2
+            },
+            "cleanupSyncMs": 0.5
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "echarts.js"
+          ],
+          "round": 5,
+          "position": 7
+        },
+        {
+          "name": "amcharts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 74.1,
+            "openFrameMs": 237.9,
+            "openPageMs": 283,
+            "openingPhases": {
+              "beforeHarnessMs": 34.6,
+              "harnessToFixtureMs": 8.6,
+              "fixtureMs": 1.9,
+              "mountMs": 29.8,
+              "loadAndViewportMs": 44.3,
+              "afterSubmitToFrameMs": 163.8
+            },
+            "cleanupSyncMs": 7.2
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "amcharts/index.js",
+            "amcharts/stock.js",
+            "amcharts/xy.js"
+          ],
+          "round": 6,
+          "position": 1
+        },
+        {
+          "name": "d3",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 10.7,
+            "openFrameMs": 15.1,
+            "openPageMs": 60.2,
+            "openingPhases": {
+              "beforeHarnessMs": 34.2,
+              "harnessToFixtureMs": 9.2,
+              "fixtureMs": 1.7,
+              "mountMs": 4.9,
+              "loadAndViewportMs": 5.8,
+              "afterSubmitToFrameMs": 4.4
+            },
+            "cleanupSyncMs": 0.3
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "d3.js"
+          ],
+          "round": 6,
+          "position": 2
+        },
+        {
+          "name": "local",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 6.1,
+            "openFrameMs": 13.3,
+            "openPageMs": 52.9,
+            "openingPhases": {
+              "beforeHarnessMs": 26.7,
+              "harnessToFixtureMs": 10.3,
+              "fixtureMs": 2.6,
+              "mountMs": 1.6,
+              "loadAndViewportMs": 4.5,
+              "afterSubmitToFrameMs": 7.2
+            },
+            "cleanupSyncMs": 0.3
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 6,
+          "referenceBundles": [],
+          "round": 6,
+          "position": 3
+        },
+        {
+          "name": "lwc",
+          "result": {
+            "canvases": [
+              [
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  60,
+                  28,
+                  60,
+                  28
+                ]
+              ],
+              [
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  62,
+                  28,
+                  62,
+                  28
+                ]
+              ]
+            ],
+            "loadSyncMs": 18.7,
+            "openFrameMs": 44.4,
+            "openPageMs": 83.2,
+            "openingPhases": {
+              "beforeHarnessMs": 27.6,
+              "harnessToFixtureMs": 9,
+              "fixtureMs": 2.2,
+              "mountMs": 9.5,
+              "loadAndViewportMs": 9.2,
+              "afterSubmitToFrameMs": 25.7
+            },
+            "cleanupSyncMs": 0.7
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "lwc.js"
+          ],
+          "round": 6,
+          "position": 4
+        },
+        {
+          "name": "uplot",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 2.9,
+            "openFrameMs": 13.5,
+            "openPageMs": 48.3,
+            "openingPhases": {
+              "beforeHarnessMs": 31.7,
+              "harnessToFixtureMs": 1,
+              "fixtureMs": 2.1,
+              "mountMs": 0.2,
+              "loadAndViewportMs": 2.7,
+              "afterSubmitToFrameMs": 10.6
+            },
+            "cleanupSyncMs": 0.1
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "uplot.css",
+            "uplot.js"
+          ],
+          "round": 6,
+          "position": 5
+        },
+        {
+          "name": "echarts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 107.4,
+            "openFrameMs": 114,
+            "openPageMs": 176.3,
+            "openingPhases": {
+              "beforeHarnessMs": 51.5,
+              "harnessToFixtureMs": 9.1,
+              "fixtureMs": 1.7,
+              "mountMs": 2,
+              "loadAndViewportMs": 105.4,
+              "afterSubmitToFrameMs": 6.6
+            },
+            "cleanupSyncMs": 0.9
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "echarts.js"
+          ],
+          "round": 6,
+          "position": 6
+        },
+        {
+          "name": "highcharts",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 46.3,
+            "openFrameMs": 47.5,
+            "openPageMs": 105.1,
+            "openingPhases": {
+              "beforeHarnessMs": 54.1,
+              "harnessToFixtureMs": 1.6,
+              "fixtureMs": 1.9,
+              "mountMs": 24.2,
+              "loadAndViewportMs": 22.1,
+              "afterSubmitToFrameMs": 1.2
+            },
+            "cleanupSyncMs": 4.8
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "highcharts.js"
+          ],
+          "round": 6,
+          "position": 7
+        },
+        {
+          "name": "d3",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 10.9,
+            "openFrameMs": 15.5,
+            "openPageMs": 55.1,
+            "openingPhases": {
+              "beforeHarnessMs": 29,
+              "harnessToFixtureMs": 8.9,
+              "fixtureMs": 1.7,
+              "mountMs": 5.4,
+              "loadAndViewportMs": 5.5,
+              "afterSubmitToFrameMs": 4.6
+            },
+            "cleanupSyncMs": 0.2
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "d3.js"
+          ],
+          "round": 7,
+          "position": 1
+        },
+        {
+          "name": "local",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 8.2,
+            "openFrameMs": 17.4,
+            "openPageMs": 54.5,
+            "openingPhases": {
+              "beforeHarnessMs": 24.4,
+              "harnessToFixtureMs": 10.1,
+              "fixtureMs": 2.6,
+              "mountMs": 2.2,
+              "loadAndViewportMs": 6,
+              "afterSubmitToFrameMs": 9.2
+            },
+            "cleanupSyncMs": 0.4
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 6,
+          "referenceBundles": [],
+          "round": 7,
+          "position": 2
+        },
+        {
+          "name": "lwc",
+          "result": {
+            "canvases": [
+              [
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  60,
+                  28,
+                  60,
+                  28
+                ]
+              ],
+              [
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  62,
+                  28,
+                  62,
+                  28
+                ]
+              ]
+            ],
+            "loadSyncMs": 17,
+            "openFrameMs": 43.6,
+            "openPageMs": 82.3,
+            "openingPhases": {
+              "beforeHarnessMs": 27.5,
+              "harnessToFixtureMs": 9,
+              "fixtureMs": 2.2,
+              "mountMs": 7.8,
+              "loadAndViewportMs": 9.2,
+              "afterSubmitToFrameMs": 26.6
+            },
+            "cleanupSyncMs": 0.9
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "lwc.js"
+          ],
+          "round": 7,
+          "position": 3
+        },
+        {
+          "name": "uplot",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 2.8,
+            "openFrameMs": 13.1,
+            "openPageMs": 49.4,
+            "openingPhases": {
+              "beforeHarnessMs": 33.2,
+              "harnessToFixtureMs": 0.9,
+              "fixtureMs": 2.2,
+              "mountMs": 0.1,
+              "loadAndViewportMs": 2.7,
+              "afterSubmitToFrameMs": 10.3
+            },
+            "cleanupSyncMs": 0.2
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "uplot.css",
+            "uplot.js"
+          ],
+          "round": 7,
+          "position": 4
+        },
+        {
+          "name": "echarts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 74.2,
+            "openFrameMs": 78.1,
+            "openPageMs": 151.1,
+            "openingPhases": {
+              "beforeHarnessMs": 62.7,
+              "harnessToFixtureMs": 8.8,
+              "fixtureMs": 1.5,
+              "mountMs": 1.7,
+              "loadAndViewportMs": 72.5,
+              "afterSubmitToFrameMs": 3.9
+            },
+            "cleanupSyncMs": 0.4
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "echarts.js"
+          ],
+          "round": 7,
+          "position": 5
+        },
+        {
+          "name": "highcharts",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 47.7,
+            "openFrameMs": 51.3,
+            "openPageMs": 113.8,
+            "openingPhases": {
+              "beforeHarnessMs": 58.1,
+              "harnessToFixtureMs": 1.6,
+              "fixtureMs": 2.8,
+              "mountMs": 23.2,
+              "loadAndViewportMs": 24.5,
+              "afterSubmitToFrameMs": 3.6
+            },
+            "cleanupSyncMs": 4.7
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "highcharts.js"
+          ],
+          "round": 7,
+          "position": 6
+        },
+        {
+          "name": "amcharts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 80.3,
+            "openFrameMs": 250.6,
+            "openPageMs": 301.2,
+            "openingPhases": {
+              "beforeHarnessMs": 39.6,
+              "harnessToFixtureMs": 9.1,
+              "fixtureMs": 1.9,
+              "mountMs": 34.9,
+              "loadAndViewportMs": 45.4,
+              "afterSubmitToFrameMs": 170.3
+            },
+            "cleanupSyncMs": 8.9
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "amcharts/index.js",
+            "amcharts/stock.js",
+            "amcharts/xy.js"
+          ],
+          "round": 7,
+          "position": 7
+        },
+        {
+          "name": "d3",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 13.7,
+            "openFrameMs": 19.5,
+            "openPageMs": 63.1,
+            "openingPhases": {
+              "beforeHarnessMs": 30.9,
+              "harnessToFixtureMs": 10.4,
+              "fixtureMs": 2.3,
+              "mountMs": 6.8,
+              "loadAndViewportMs": 6.9,
+              "afterSubmitToFrameMs": 5.8
+            },
+            "cleanupSyncMs": 0.2
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "d3.js"
+          ],
+          "round": 8,
+          "position": 1
+        },
+        {
+          "name": "amcharts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 77.8,
+            "openFrameMs": 239.1,
+            "openPageMs": 282,
+            "openingPhases": {
+              "beforeHarnessMs": 32.2,
+              "harnessToFixtureMs": 8.8,
+              "fixtureMs": 1.9,
+              "mountMs": 30.9,
+              "loadAndViewportMs": 46.9,
+              "afterSubmitToFrameMs": 161.3
+            },
+            "cleanupSyncMs": 6.7
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "amcharts/index.js",
+            "amcharts/stock.js",
+            "amcharts/xy.js"
+          ],
+          "round": 8,
+          "position": 2
+        },
+        {
+          "name": "highcharts",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 41.2,
+            "openFrameMs": 42.3,
+            "openPageMs": 88,
+            "openingPhases": {
+              "beforeHarnessMs": 42.4,
+              "harnessToFixtureMs": 1.5,
+              "fixtureMs": 1.8,
+              "mountMs": 21.2,
+              "loadAndViewportMs": 20,
+              "afterSubmitToFrameMs": 1.1
+            },
+            "cleanupSyncMs": 4.8
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "highcharts.js"
+          ],
+          "round": 8,
+          "position": 3
+        },
+        {
+          "name": "echarts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 63.2,
+            "openFrameMs": 66.4,
+            "openPageMs": 127.7,
+            "openingPhases": {
+              "beforeHarnessMs": 51.1,
+              "harnessToFixtureMs": 8.7,
+              "fixtureMs": 1.5,
+              "mountMs": 1.3,
+              "loadAndViewportMs": 61.9,
+              "afterSubmitToFrameMs": 3.2
+            },
+            "cleanupSyncMs": 0.5
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "echarts.js"
+          ],
+          "round": 8,
+          "position": 4
+        },
+        {
+          "name": "uplot",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 2.9,
+            "openFrameMs": 12.6,
+            "openPageMs": 43,
+            "openingPhases": {
+              "beforeHarnessMs": 27.3,
+              "harnessToFixtureMs": 1,
+              "fixtureMs": 2.1,
+              "mountMs": 0.2,
+              "loadAndViewportMs": 2.7,
+              "afterSubmitToFrameMs": 9.7
+            },
+            "cleanupSyncMs": 0
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "uplot.css",
+            "uplot.js"
+          ],
+          "round": 8,
+          "position": 5
+        },
+        {
+          "name": "lwc",
+          "result": {
+            "canvases": [
+              [
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  60,
+                  28,
+                  60,
+                  28
+                ]
+              ],
+              [
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  62,
+                  28,
+                  62,
+                  28
+                ]
+              ]
+            ],
+            "loadSyncMs": 16.3,
+            "openFrameMs": 37.2,
+            "openPageMs": 70.4,
+            "openingPhases": {
+              "beforeHarnessMs": 22.4,
+              "harnessToFixtureMs": 8.8,
+              "fixtureMs": 2,
+              "mountMs": 7.9,
+              "loadAndViewportMs": 8.4,
+              "afterSubmitToFrameMs": 20.9
+            },
+            "cleanupSyncMs": 0.6
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "lwc.js"
+          ],
+          "round": 8,
+          "position": 6
+        },
+        {
+          "name": "local",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 5.2,
+            "openFrameMs": 15,
+            "openPageMs": 50.4,
+            "openingPhases": {
+              "beforeHarnessMs": 23.7,
+              "harnessToFixtureMs": 9.8,
+              "fixtureMs": 1.9,
+              "mountMs": 1.5,
+              "loadAndViewportMs": 3.7,
+              "afterSubmitToFrameMs": 9.8
+            },
+            "cleanupSyncMs": 0.3
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 6,
+          "referenceBundles": [],
+          "round": 8,
+          "position": 7
+        },
+        {
+          "name": "amcharts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 81.5,
+            "openFrameMs": 254.4,
+            "openPageMs": 320.1,
+            "openingPhases": {
+              "beforeHarnessMs": 54,
+              "harnessToFixtureMs": 9.8,
+              "fixtureMs": 1.9,
+              "mountMs": 34,
+              "loadAndViewportMs": 47.5,
+              "afterSubmitToFrameMs": 172.9
+            },
+            "cleanupSyncMs": 7.3
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "amcharts/index.js",
+            "amcharts/stock.js",
+            "amcharts/xy.js"
+          ],
+          "round": 9,
+          "position": 1
+        },
+        {
+          "name": "highcharts",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 42.9,
+            "openFrameMs": 44.1,
+            "openPageMs": 93.5,
+            "openingPhases": {
+              "beforeHarnessMs": 46,
+              "harnessToFixtureMs": 1.5,
+              "fixtureMs": 1.9,
+              "mountMs": 22.1,
+              "loadAndViewportMs": 20.8,
+              "afterSubmitToFrameMs": 1.2
+            },
+            "cleanupSyncMs": 5.1
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "highcharts.js"
+          ],
+          "round": 9,
+          "position": 2
+        },
+        {
+          "name": "echarts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 64.8,
+            "openFrameMs": 68,
+            "openPageMs": 126,
+            "openingPhases": {
+              "beforeHarnessMs": 48,
+              "harnessToFixtureMs": 8.5,
+              "fixtureMs": 1.5,
+              "mountMs": 1.5,
+              "loadAndViewportMs": 63.3,
+              "afterSubmitToFrameMs": 3.2
+            },
+            "cleanupSyncMs": 0.4
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "echarts.js"
+          ],
+          "round": 9,
+          "position": 3
+        },
+        {
+          "name": "uplot",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 3.3,
+            "openFrameMs": 14.3,
+            "openPageMs": 58.9,
+            "openingPhases": {
+              "beforeHarnessMs": 41.2,
+              "harnessToFixtureMs": 1.1,
+              "fixtureMs": 2.3,
+              "mountMs": 0.3,
+              "loadAndViewportMs": 3,
+              "afterSubmitToFrameMs": 11
+            },
+            "cleanupSyncMs": 0.1
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "uplot.css",
+            "uplot.js"
+          ],
+          "round": 9,
+          "position": 4
+        },
+        {
+          "name": "lwc",
+          "result": {
+            "canvases": [
+              [
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  60,
+                  28,
+                  60,
+                  28
+                ]
+              ],
+              [
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  62,
+                  28,
+                  62,
+                  28
+                ]
+              ]
+            ],
+            "loadSyncMs": 22.5,
+            "openFrameMs": 50.5,
+            "openPageMs": 94.8,
+            "openingPhases": {
+              "beforeHarnessMs": 32.6,
+              "harnessToFixtureMs": 9.3,
+              "fixtureMs": 2.4,
+              "mountMs": 9.3,
+              "loadAndViewportMs": 13.2,
+              "afterSubmitToFrameMs": 28
+            },
+            "cleanupSyncMs": 1.3
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "lwc.js"
+          ],
+          "round": 9,
+          "position": 5
+        },
+        {
+          "name": "local",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 5,
+            "openFrameMs": 12.7,
+            "openPageMs": 48.7,
+            "openingPhases": {
+              "beforeHarnessMs": 23.6,
+              "harnessToFixtureMs": 10.2,
+              "fixtureMs": 2.2,
+              "mountMs": 1.6,
+              "loadAndViewportMs": 3.4,
+              "afterSubmitToFrameMs": 7.7
+            },
+            "cleanupSyncMs": 0.7
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 6,
+          "referenceBundles": [],
+          "round": 9,
+          "position": 6
+        },
+        {
+          "name": "d3",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 9.7,
+            "openFrameMs": 13.9,
+            "openPageMs": 60.2,
+            "openingPhases": {
+              "beforeHarnessMs": 35.4,
+              "harnessToFixtureMs": 9.1,
+              "fixtureMs": 1.8,
+              "mountMs": 4.6,
+              "loadAndViewportMs": 5.1,
+              "afterSubmitToFrameMs": 4.2
+            },
+            "cleanupSyncMs": 0.3
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "d3.js"
+          ],
+          "round": 9,
+          "position": 7
+        },
+        {
+          "name": "highcharts",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 45.1,
+            "openFrameMs": 47.4,
+            "openPageMs": 97.9,
+            "openingPhases": {
+              "beforeHarnessMs": 46.9,
+              "harnessToFixtureMs": 1.5,
+              "fixtureMs": 2.1,
+              "mountMs": 22.7,
+              "loadAndViewportMs": 22.4,
+              "afterSubmitToFrameMs": 2.3
+            },
+            "cleanupSyncMs": 4.4
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "highcharts.js"
+          ],
+          "round": 10,
+          "position": 1
+        },
+        {
+          "name": "echarts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 64.7,
+            "openFrameMs": 67.7,
+            "openPageMs": 133,
+            "openingPhases": {
+              "beforeHarnessMs": 55.2,
+              "harnessToFixtureMs": 8.6,
+              "fixtureMs": 1.5,
+              "mountMs": 1.4,
+              "loadAndViewportMs": 63.3,
+              "afterSubmitToFrameMs": 3
+            },
+            "cleanupSyncMs": 0.4
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "echarts.js"
+          ],
+          "round": 10,
+          "position": 2
+        },
+        {
+          "name": "uplot",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 3,
+            "openFrameMs": 12.9,
+            "openPageMs": 49.8,
+            "openingPhases": {
+              "beforeHarnessMs": 34.1,
+              "harnessToFixtureMs": 0.9,
+              "fixtureMs": 1.9,
+              "mountMs": 0.1,
+              "loadAndViewportMs": 2.9,
+              "afterSubmitToFrameMs": 9.9
+            },
+            "cleanupSyncMs": 0
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "uplot.css",
+            "uplot.js"
+          ],
+          "round": 10,
+          "position": 3
+        },
+        {
+          "name": "lwc",
+          "result": {
+            "canvases": [
+              [
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  60,
+                  28,
+                  60,
+                  28
+                ]
+              ],
+              [
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  62,
+                  28,
+                  62,
+                  28
+                ]
+              ]
+            ],
+            "loadSyncMs": 16,
+            "openFrameMs": 38,
+            "openPageMs": 71,
+            "openingPhases": {
+              "beforeHarnessMs": 22.2,
+              "harnessToFixtureMs": 8.7,
+              "fixtureMs": 2.1,
+              "mountMs": 7.4,
+              "loadAndViewportMs": 8.6,
+              "afterSubmitToFrameMs": 22
+            },
+            "cleanupSyncMs": 0.5
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "lwc.js"
+          ],
+          "round": 10,
+          "position": 4
+        },
+        {
+          "name": "local",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 4.6,
+            "openFrameMs": 11.1,
+            "openPageMs": 48.6,
+            "openingPhases": {
+              "beforeHarnessMs": 25.7,
+              "harnessToFixtureMs": 9.6,
+              "fixtureMs": 2.2,
+              "mountMs": 1.1,
+              "loadAndViewportMs": 3.5,
+              "afterSubmitToFrameMs": 6.5
+            },
+            "cleanupSyncMs": 0.4
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 6,
+          "referenceBundles": [],
+          "round": 10,
+          "position": 5
+        },
+        {
+          "name": "d3",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 10.4,
+            "openFrameMs": 15,
+            "openPageMs": 50.5,
+            "openingPhases": {
+              "beforeHarnessMs": 25.3,
+              "harnessToFixtureMs": 8.4,
+              "fixtureMs": 1.8,
+              "mountMs": 5.3,
+              "loadAndViewportMs": 5.1,
+              "afterSubmitToFrameMs": 4.6
+            },
+            "cleanupSyncMs": 0.3
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "d3.js"
+          ],
+          "round": 10,
+          "position": 6
+        },
+        {
+          "name": "amcharts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 74.7,
+            "openFrameMs": 238,
+            "openPageMs": 284.5,
+            "openingPhases": {
+              "beforeHarnessMs": 36.2,
+              "harnessToFixtureMs": 8.5,
+              "fixtureMs": 1.8,
+              "mountMs": 29.6,
+              "loadAndViewportMs": 45.1,
+              "afterSubmitToFrameMs": 163.3
+            },
+            "cleanupSyncMs": 7.9
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "amcharts/index.js",
+            "amcharts/stock.js",
+            "amcharts/xy.js"
+          ],
+          "round": 10,
+          "position": 7
+        },
+        {
+          "name": "echarts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 61,
+            "openFrameMs": 64,
+            "openPageMs": 131.1,
+            "openingPhases": {
+              "beforeHarnessMs": 57.2,
+              "harnessToFixtureMs": 8.4,
+              "fixtureMs": 1.5,
+              "mountMs": 1.6,
+              "loadAndViewportMs": 59.4,
+              "afterSubmitToFrameMs": 3
+            },
+            "cleanupSyncMs": 0.4
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "echarts.js"
+          ],
+          "round": 11,
+          "position": 1
+        },
+        {
+          "name": "uplot",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 3.2,
+            "openFrameMs": 12.8,
+            "openPageMs": 44.3,
+            "openingPhases": {
+              "beforeHarnessMs": 28.4,
+              "harnessToFixtureMs": 1,
+              "fixtureMs": 2.1,
+              "mountMs": 0.5,
+              "loadAndViewportMs": 2.7,
+              "afterSubmitToFrameMs": 9.6
+            },
+            "cleanupSyncMs": 0.1
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "uplot.css",
+            "uplot.js"
+          ],
+          "round": 11,
+          "position": 2
+        },
+        {
+          "name": "lwc",
+          "result": {
+            "canvases": [
+              [
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  60,
+                  28,
+                  60,
+                  28
+                ]
+              ],
+              [
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  62,
+                  28,
+                  62,
+                  28
+                ]
+              ]
+            ],
+            "loadSyncMs": 16.9,
+            "openFrameMs": 38.8,
+            "openPageMs": 73.1,
+            "openingPhases": {
+              "beforeHarnessMs": 23.1,
+              "harnessToFixtureMs": 9.1,
+              "fixtureMs": 2.1,
+              "mountMs": 8,
+              "loadAndViewportMs": 8.9,
+              "afterSubmitToFrameMs": 21.9
+            },
+            "cleanupSyncMs": 0.7
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "lwc.js"
+          ],
+          "round": 11,
+          "position": 3
+        },
+        {
+          "name": "local",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 4.9,
+            "openFrameMs": 12,
+            "openPageMs": 51.9,
+            "openingPhases": {
+              "beforeHarnessMs": 28.7,
+              "harnessToFixtureMs": 9.3,
+              "fixtureMs": 1.9,
+              "mountMs": 1.4,
+              "loadAndViewportMs": 3.5,
+              "afterSubmitToFrameMs": 7.1
+            },
+            "cleanupSyncMs": 0.4
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 6,
+          "referenceBundles": [],
+          "round": 11,
+          "position": 4
+        },
+        {
+          "name": "d3",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 11.2,
+            "openFrameMs": 16.5,
+            "openPageMs": 84.2,
+            "openingPhases": {
+              "beforeHarnessMs": 56.9,
+              "harnessToFixtureMs": 9.1,
+              "fixtureMs": 1.7,
+              "mountMs": 5.2,
+              "loadAndViewportMs": 6,
+              "afterSubmitToFrameMs": 5.3
+            },
+            "cleanupSyncMs": 0.2
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "d3.js"
+          ],
+          "round": 11,
+          "position": 5
+        },
+        {
+          "name": "amcharts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 78.1,
+            "openFrameMs": 260.8,
+            "openPageMs": 324.9,
+            "openingPhases": {
+              "beforeHarnessMs": 52.5,
+              "harnessToFixtureMs": 9.7,
+              "fixtureMs": 1.9,
+              "mountMs": 32.3,
+              "loadAndViewportMs": 45.8,
+              "afterSubmitToFrameMs": 182.7
+            },
+            "cleanupSyncMs": 11.1
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "amcharts/index.js",
+            "amcharts/stock.js",
+            "amcharts/xy.js"
+          ],
+          "round": 11,
+          "position": 6
+        },
+        {
+          "name": "highcharts",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 39.6,
+            "openFrameMs": 41.1,
+            "openPageMs": 86.1,
+            "openingPhases": {
+              "beforeHarnessMs": 41.5,
+              "harnessToFixtureMs": 1.6,
+              "fixtureMs": 1.9,
+              "mountMs": 20.1,
+              "loadAndViewportMs": 19.5,
+              "afterSubmitToFrameMs": 1.5
+            },
+            "cleanupSyncMs": 4.1
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "highcharts.js"
+          ],
+          "round": 11,
+          "position": 7
+        },
+        {
+          "name": "uplot",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 3.2,
+            "openFrameMs": 13.8,
+            "openPageMs": 47.7,
+            "openingPhases": {
+              "beforeHarnessMs": 30.7,
+              "harnessToFixtureMs": 1.1,
+              "fixtureMs": 2.1,
+              "mountMs": 0.3,
+              "loadAndViewportMs": 2.9,
+              "afterSubmitToFrameMs": 10.6
+            },
+            "cleanupSyncMs": 0
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "uplot.css",
+            "uplot.js"
+          ],
+          "round": 12,
+          "position": 1
+        },
+        {
+          "name": "lwc",
+          "result": {
+            "canvases": [
+              [
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  60,
+                  28,
+                  60,
+                  28
+                ]
+              ],
+              [
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  62,
+                  28,
+                  62,
+                  28
+                ]
+              ]
+            ],
+            "loadSyncMs": 16.8,
+            "openFrameMs": 39.5,
+            "openPageMs": 70.5,
+            "openingPhases": {
+              "beforeHarnessMs": 19.8,
+              "harnessToFixtureMs": 9.2,
+              "fixtureMs": 2,
+              "mountMs": 7.8,
+              "loadAndViewportMs": 9,
+              "afterSubmitToFrameMs": 22.7
+            },
+            "cleanupSyncMs": 0.5
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "lwc.js"
+          ],
+          "round": 12,
+          "position": 2
+        },
+        {
+          "name": "local",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 4.6,
+            "openFrameMs": 14.4,
+            "openPageMs": 47.1,
+            "openingPhases": {
+              "beforeHarnessMs": 21.4,
+              "harnessToFixtureMs": 9.4,
+              "fixtureMs": 1.9,
+              "mountMs": 1.4,
+              "loadAndViewportMs": 3.2,
+              "afterSubmitToFrameMs": 9.8
+            },
+            "cleanupSyncMs": 0.2
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 6,
+          "referenceBundles": [],
+          "round": 12,
+          "position": 3
+        },
+        {
+          "name": "d3",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 10.6,
+            "openFrameMs": 15.6,
+            "openPageMs": 54.4,
+            "openingPhases": {
+              "beforeHarnessMs": 28,
+              "harnessToFixtureMs": 9,
+              "fixtureMs": 1.8,
+              "mountMs": 5.1,
+              "loadAndViewportMs": 5.5,
+              "afterSubmitToFrameMs": 5
+            },
+            "cleanupSyncMs": 0.3
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "d3.js"
+          ],
+          "round": 12,
+          "position": 4
+        },
+        {
+          "name": "amcharts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 77.5,
+            "openFrameMs": 236.2,
+            "openPageMs": 290,
+            "openingPhases": {
+              "beforeHarnessMs": 42.8,
+              "harnessToFixtureMs": 9.1,
+              "fixtureMs": 1.9,
+              "mountMs": 31.4,
+              "loadAndViewportMs": 46.1,
+              "afterSubmitToFrameMs": 158.7
+            },
+            "cleanupSyncMs": 7.4
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "amcharts/index.js",
+            "amcharts/stock.js",
+            "amcharts/xy.js"
+          ],
+          "round": 12,
+          "position": 5
+        },
+        {
+          "name": "highcharts",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 41.9,
+            "openFrameMs": 43.6,
+            "openPageMs": 97.1,
+            "openingPhases": {
+              "beforeHarnessMs": 49.8,
+              "harnessToFixtureMs": 1.6,
+              "fixtureMs": 2.1,
+              "mountMs": 21.8,
+              "loadAndViewportMs": 20.1,
+              "afterSubmitToFrameMs": 1.7
+            },
+            "cleanupSyncMs": 4
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "highcharts.js"
+          ],
+          "round": 12,
+          "position": 6
+        },
+        {
+          "name": "echarts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 62.1,
+            "openFrameMs": 65.4,
+            "openPageMs": 125.8,
+            "openingPhases": {
+              "beforeHarnessMs": 50.7,
+              "harnessToFixtureMs": 8.2,
+              "fixtureMs": 1.5,
+              "mountMs": 1.4,
+              "loadAndViewportMs": 60.7,
+              "afterSubmitToFrameMs": 3.3
+            },
+            "cleanupSyncMs": 0.5
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "echarts.js"
+          ],
+          "round": 12,
+          "position": 7
+        },
+        {
+          "name": "lwc",
+          "result": {
+            "canvases": [
+              [
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  60,
+                  28,
+                  60,
+                  28
+                ]
+              ],
+              [
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  62,
+                  28,
+                  62,
+                  28
+                ]
+              ]
+            ],
+            "loadSyncMs": 15.9,
+            "openFrameMs": 37,
+            "openPageMs": 68.2,
+            "openingPhases": {
+              "beforeHarnessMs": 20.5,
+              "harnessToFixtureMs": 8.7,
+              "fixtureMs": 2,
+              "mountMs": 7.6,
+              "loadAndViewportMs": 8.3,
+              "afterSubmitToFrameMs": 21.1
+            },
+            "cleanupSyncMs": 0.6
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "lwc.js"
+          ],
+          "round": 13,
+          "position": 1
+        },
+        {
+          "name": "local",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 4.6,
+            "openFrameMs": 21,
+            "openPageMs": 55.5,
+            "openingPhases": {
+              "beforeHarnessMs": 22.8,
+              "harnessToFixtureMs": 9.6,
+              "fixtureMs": 2.1,
+              "mountMs": 1.4,
+              "loadAndViewportMs": 3.2,
+              "afterSubmitToFrameMs": 16.4
+            },
+            "cleanupSyncMs": 0.3
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 6,
+          "referenceBundles": [],
+          "round": 13,
+          "position": 2
+        },
+        {
+          "name": "d3",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 10.9,
+            "openFrameMs": 15.5,
+            "openPageMs": 55,
+            "openingPhases": {
+              "beforeHarnessMs": 29.2,
+              "harnessToFixtureMs": 8.5,
+              "fixtureMs": 1.8,
+              "mountMs": 4.7,
+              "loadAndViewportMs": 6.2,
+              "afterSubmitToFrameMs": 4.6
+            },
+            "cleanupSyncMs": 0.2
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "d3.js"
+          ],
+          "round": 13,
+          "position": 3
+        },
+        {
+          "name": "amcharts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 75.2,
+            "openFrameMs": 230.8,
+            "openPageMs": 277.1,
+            "openingPhases": {
+              "beforeHarnessMs": 35.4,
+              "harnessToFixtureMs": 9.1,
+              "fixtureMs": 1.8,
+              "mountMs": 31,
+              "loadAndViewportMs": 44.2,
+              "afterSubmitToFrameMs": 155.6
+            },
+            "cleanupSyncMs": 6.9
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "amcharts/index.js",
+            "amcharts/stock.js",
+            "amcharts/xy.js"
+          ],
+          "round": 13,
+          "position": 4
+        },
+        {
+          "name": "highcharts",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 39.5,
+            "openFrameMs": 40.7,
+            "openPageMs": 85.8,
+            "openingPhases": {
+              "beforeHarnessMs": 41.8,
+              "harnessToFixtureMs": 1.5,
+              "fixtureMs": 1.8,
+              "mountMs": 20.3,
+              "loadAndViewportMs": 19.2,
+              "afterSubmitToFrameMs": 1.2
+            },
+            "cleanupSyncMs": 4.7
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "highcharts.js"
+          ],
+          "round": 13,
+          "position": 5
+        },
+        {
+          "name": "echarts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 61.2,
+            "openFrameMs": 64.3,
+            "openPageMs": 121.5,
+            "openingPhases": {
+              "beforeHarnessMs": 47.4,
+              "harnessToFixtureMs": 8.4,
+              "fixtureMs": 1.4,
+              "mountMs": 1.5,
+              "loadAndViewportMs": 59.7,
+              "afterSubmitToFrameMs": 3.1
+            },
+            "cleanupSyncMs": 0.4
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "echarts.js"
+          ],
+          "round": 13,
+          "position": 6
+        },
+        {
+          "name": "uplot",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 2.8,
+            "openFrameMs": 12.2,
+            "openPageMs": 47.8,
+            "openingPhases": {
+              "beforeHarnessMs": 32.6,
+              "harnessToFixtureMs": 0.9,
+              "fixtureMs": 2.1,
+              "mountMs": 0.2,
+              "loadAndViewportMs": 2.6,
+              "afterSubmitToFrameMs": 9.4
+            },
+            "cleanupSyncMs": 0.1
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "uplot.css",
+            "uplot.js"
+          ],
+          "round": 13,
+          "position": 7
+        },
+        {
+          "name": "local",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 4.6,
+            "openFrameMs": 11.3,
+            "openPageMs": 45.3,
+            "openingPhases": {
+              "beforeHarnessMs": 22.8,
+              "harnessToFixtureMs": 9.2,
+              "fixtureMs": 2,
+              "mountMs": 1.1,
+              "loadAndViewportMs": 3.5,
+              "afterSubmitToFrameMs": 6.7
+            },
+            "cleanupSyncMs": 0.3
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 6,
+          "referenceBundles": [],
+          "round": 14,
+          "position": 1
+        },
+        {
+          "name": "d3",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 9.4,
+            "openFrameMs": 13.5,
+            "openPageMs": 54.3,
+            "openingPhases": {
+              "beforeHarnessMs": 30.5,
+              "harnessToFixtureMs": 8.5,
+              "fixtureMs": 1.8,
+              "mountMs": 4.6,
+              "loadAndViewportMs": 4.8,
+              "afterSubmitToFrameMs": 4.1
+            },
+            "cleanupSyncMs": 0.3
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "d3.js"
+          ],
+          "round": 14,
+          "position": 2
+        },
+        {
+          "name": "amcharts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ],
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 73.9,
+            "openFrameMs": 229.2,
+            "openPageMs": 269,
+            "openingPhases": {
+              "beforeHarnessMs": 29.4,
+              "harnessToFixtureMs": 8.5,
+              "fixtureMs": 1.9,
+              "mountMs": 29.9,
+              "loadAndViewportMs": 44,
+              "afterSubmitToFrameMs": 155.3
+            },
+            "cleanupSyncMs": 7
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "amcharts/index.js",
+            "amcharts/stock.js",
+            "amcharts/xy.js"
+          ],
+          "round": 14,
+          "position": 3
+        },
+        {
+          "name": "highcharts",
+          "result": {
+            "canvases": [
+              [],
+              []
+            ],
+            "loadSyncMs": 38.8,
+            "openFrameMs": 40.3,
+            "openPageMs": 89.1,
+            "openingPhases": {
+              "beforeHarnessMs": 45.4,
+              "harnessToFixtureMs": 1.5,
+              "fixtureMs": 1.9,
+              "mountMs": 19.4,
+              "loadAndViewportMs": 19.4,
+              "afterSubmitToFrameMs": 1.5
+            },
+            "cleanupSyncMs": 4.1
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "highcharts.js"
+          ],
+          "round": 14,
+          "position": 4
+        },
+        {
+          "name": "echarts",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 121.4,
+            "openFrameMs": 127,
+            "openPageMs": 196.3,
+            "openingPhases": {
+              "beforeHarnessMs": 54.1,
+              "harnessToFixtureMs": 10.5,
+              "fixtureMs": 4.7,
+              "mountMs": 2.9,
+              "loadAndViewportMs": 118.5,
+              "afterSubmitToFrameMs": 5.6
+            },
+            "cleanupSyncMs": 0.5
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "echarts.js"
+          ],
+          "round": 14,
+          "position": 5
+        },
+        {
+          "name": "uplot",
+          "result": {
+            "canvases": [
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ],
+              [
+                [
+                  700,
+                  410,
+                  700,
+                  410
+                ]
+              ]
+            ],
+            "loadSyncMs": 3,
+            "openFrameMs": 13.8,
+            "openPageMs": 51.4,
+            "openingPhases": {
+              "beforeHarnessMs": 34.5,
+              "harnessToFixtureMs": 1.2,
+              "fixtureMs": 1.9,
+              "mountMs": 0.2,
+              "loadAndViewportMs": 2.8,
+              "afterSubmitToFrameMs": 10.8
+            },
+            "cleanupSyncMs": 0.1
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "uplot.css",
+            "uplot.js"
+          ],
+          "round": 14,
+          "position": 6
+        },
+        {
+          "name": "lwc",
+          "result": {
+            "canvases": [
+              [
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  640,
+                  382,
+                  640,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  60,
+                  382,
+                  60,
+                  382
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  640,
+                  28,
+                  640,
+                  28
+                ],
+                [
+                  60,
+                  28,
+                  60,
+                  28
+                ]
+              ],
+              [
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  638,
+                  382,
+                  638,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  62,
+                  382,
+                  62,
+                  382
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  638,
+                  28,
+                  638,
+                  28
+                ],
+                [
+                  62,
+                  28,
+                  62,
+                  28
+                ]
+              ]
+            ],
+            "loadSyncMs": 18.6,
+            "openFrameMs": 42.9,
+            "openPageMs": 78.6,
+            "openingPhases": {
+              "beforeHarnessMs": 23.3,
+              "harnessToFixtureMs": 10.1,
+              "fixtureMs": 2.3,
+              "mountMs": 9.5,
+              "loadAndViewportMs": 9.1,
+              "afterSubmitToFrameMs": 24.3
+            },
+            "cleanupSyncMs": 0.6
+          },
+          "errors": [],
+          "blockedRequests": [],
+          "engineModules": 0,
+          "referenceBundles": [
+            "lwc.js"
+          ],
+          "round": 14,
+          "position": 7
+        }
+      ],
+      "baseline": {
+        "file": "comparison-opening-baseline-2026-12-13.jsonl",
+        "sha256": "86bd0f114dc620bfe55dbb5106d47288e378174ef36c4ec38b5fc5eba5f9e9a2",
+        "engineSha256": "a7b363d8976858e82f13d7d92795617e860ca7371e12dc617450395e7bcf34d4",
+        "localLoadAndViewportMs": [
+          13.2,
+          8.5,
+          8.4,
+          8.6,
+          8.3,
+          8.9,
+          8.3,
+          9.8,
+          8.3,
+          8.8,
+          8.4,
+          8.8,
+          8.9,
+          8.6
+        ]
+      }
+    }
+  },
+  "workspace": {
+    "environment": {
+      "browser": "chrome 158.0.8127.108",
+      "host": "darwin 25.6.0 arm64 Apple M1",
+      "memoryGiB": 8,
+      "node": "v24.11.0",
+      "viewport": "1280 × 850 CSS px at DPR 2",
+      "fixture": "BTC/USD · 360 recorded 1m candles · SMA 20"
+    },
+    "metric": "Milliseconds to the next animation-frame callback after the nonempty chart draw or answer DOM update. Load starts at navigation; interaction starts at the trusted event timestamp. p95 uses nearest rank.",
+    "runs": {
+      "1x": {
+        "load": {
+          "n": 7,
+          "median": 155.1,
+          "p95": 284.4,
+          "min": 142.9,
+          "max": 284.4
+        },
+        "hover": {
+          "n": 40,
+          "median": 31.3,
+          "p95": 32.2,
+          "min": 26.9,
+          "max": 33
+        },
+        "zoom": {
+          "n": 40,
+          "median": 47.7,
+          "p95": 48.7,
+          "min": 18.1,
+          "max": 48.8
+        },
+        "answer": {
+          "n": 40,
+          "median": 15.1,
+          "p95": 15.8,
+          "min": 14.1,
+          "max": 16.2
+        }
+      },
+      "4x": {
+        "load": {
+          "n": 7,
+          "median": 487.8,
+          "p95": 600,
+          "min": 405.4,
+          "max": 600
+        },
+        "hover": {
+          "n": 40,
+          "median": 31.5,
+          "p95": 32.1,
+          "min": 29.3,
+          "max": 32.5
+        },
+        "zoom": {
+          "n": 40,
+          "median": 47.9,
+          "p95": 48.9,
+          "min": 39.1,
+          "max": 49.2
+        },
+        "answer": {
+          "n": 40,
+          "median": 14.3,
+          "p95": 20.9,
+          "min": 11.3,
+          "max": 21.3
+        }
+      }
+    },
+    "upstreamRequests": 0
+  }
+}

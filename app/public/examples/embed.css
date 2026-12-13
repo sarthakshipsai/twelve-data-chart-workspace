@@ -1,0 +1,126 @@
+@font-face {
+  font-family: Montserrat;
+  src: url(/fonts/montserrat.ttf);
+  font-weight: 100 900;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #151618;
+  color: #f7f8fa;
+  font:
+    14px Montserrat,
+    system-ui,
+    sans-serif;
+}
+header,
+main {
+  max-width: 1400px;
+  margin: auto;
+  padding: 20px clamp(15px, 4vw, 52px);
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #373a40;
+}
+header img {
+  width: 112px;
+}
+a {
+  color: #9bbdff;
+  text-decoration: none;
+}
+h1 {
+  margin: 12px 0 5px;
+  letter-spacing: -0.045em;
+  font-weight: 570;
+  font-size: clamp(28px, 4vw, 44px);
+}
+p {
+  color: #bdc2ca;
+  line-height: 1.65;
+}
+button,
+summary {
+  cursor: pointer;
+}
+button {
+  border-radius: 7px;
+  padding: 8px 12px;
+  border: 1px solid #42464d;
+  color: #f7f8fa;
+  background: linear-gradient(#303238, #26282c);
+  font: inherit;
+  font-size: 12px;
+}
+button:disabled {
+  opacity: 0.5;
+}
+button:hover:enabled {
+  border-color: #768698;
+}
+#play {
+  background: #2469f0;
+  border-color: #397af4;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 19px 0;
+}
+.charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.charts section {
+  min-width: 0;
+  background: #1b1d20;
+  border: 1px solid #373a40;
+  border-radius: 10px;
+  overflow: hidden;
+}
+h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  margin: 0;
+  padding: 13px 16px;
+  border-bottom: 1px solid #303238;
+}
+h2 small {
+  color: #acb4c0;
+  font-size: 11px;
+}
+.plot {
+  height: clamp(240px, 42vh, 490px);
+}
+#status {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+details {
+  margin-top: 20px;
+}
+summary {
+  font-size: 13px;
+}
+pre {
+  padding: 16px;
+  overflow-x: auto;
+  color: #bcd1eb;
+  background: #1b1d20;
+  border-radius: 8px;
+}
+@media (max-width: 720px) {
+  .charts {
+    grid-template-columns: 1fr;
+  }
+}

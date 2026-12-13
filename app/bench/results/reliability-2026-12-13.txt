@@ -1,0 +1,17 @@
+Verifiable frame mapping error 1.8189894035458565e-12 retained 5000
+Exact full-history comparisons 64
+wire batches= 360 provider events= 1440 readers= 31 full candle equality checks= 342 fixture provider reads= 2
+late gap fill keeps right edge but can shift left { before: [ 0, 300 ], after: [ 60, 300 ] }
+✔ 12,000 shuffled OHLC deliveries against independent greatest-version oracle (1007.441334ms)
+✔ 36,000 raw deliveries with duplicates, sequence-tied timestamps, shuffled minutes and missing periods (122.138541ms)
+✔ 512 study revisions against complete batch recalculation (1315.807042ms)
+✔ 32 simulated SSE readers and 360 provider batches across native intervals (1121.029375ms)
+✔ late gap insertion keeps the right boundary and raw updates form a working candle (0.449166ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3710.256458

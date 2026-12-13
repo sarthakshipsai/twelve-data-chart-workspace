@@ -1,0 +1,339 @@
+.runReport {
+  container: research-report / inline-size;
+  min-width: 0;
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.rrHeading,
+.rrSymbols,
+.rrChartActions,
+.rrViews,
+.rrLegend,
+.rrCursor,
+.rrPages,
+.rrFooter,
+.rrFooter > div,
+.rrSave {
+  display: flex;
+  align-items: center;
+}
+
+.rrHeader { margin-top: 2px; }
+.rrHeading { gap: 11px; min-width: 0; }
+.rrHeading > div { min-width: 0; }
+.rrHeading .assetLogo { display: grid; width: 34px; height: 34px; flex: none; }
+.rrHeading h2 {
+  margin: 0;
+  font-size: clamp(20px, 4cqi, 28px);
+  font-weight: 660;
+  line-height: 1.15;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+.rrHeading p, .rrPeriod { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+.rrPeriod { margin-block: 12px 14px; line-height: 1.55; }
+.rrCoverage { display: inline-block; margin-inline-start: 6px; color: var(--text); }
+
+.rrSymbols {
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 14px 0 0;
+}
+.rrSymbols button {
+  min-height: 34px;
+  padding: 4px 9px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  transition: transform .13s;
+}
+.rrSymbols button:hover { background: var(--wash); color: var(--text); }
+.rrSymbols button[aria-pressed="true"] {
+  color: var(--text);
+  background: var(--blueSoft);
+  border-color: color-mix(in srgb, var(--blue) 40%, var(--line));
+}
+
+.rrBody { display: grid; grid-template-columns: minmax(0, 1fr); gap: 17px; min-width: 0; }
+.rrChartBlock {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.rrStats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: baseline;
+  margin: 0;
+  padding: 16px 15px 13px;
+  border-bottom: 1px solid var(--line);
+}
+.rrStatsScreen { grid-template-columns: 1.25fr 1fr; }
+.rrStats > div { min-width: 0; padding-inline: clamp(7px, 2cqi, 18px); }
+.rrStats > div:first-child { padding-inline-start: 0; }
+.rrStats > div + div { border-inline-start: 1px solid var(--line); }
+.rrStats dt { color: var(--muted); font-size: 11px; line-height: 1.3; }
+.rrStats dd {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 7px;
+  margin: 6px 0 0;
+  font-size: clamp(16px, 3.5cqi, 24px);
+  font-weight: 630;
+  line-height: 1.12;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+}
+.rrStats > div:first-child dd { font-size: clamp(21px, 4.3cqi, 34px); }
+.rrStatsScreen > div:first-child dd { font-size: clamp(18px, 3.8cqi, 27px); }
+.rrGain, .rrEntry { color: var(--gain-ink, var(--green)); }
+.rrLoss, .rrExit { color: var(--loss-ink, var(--red)); }
+.rrRecentSignal { display:flex; align-items:center; justify-content:space-between; gap:6px 10px; flex-wrap:wrap;
+  padding:8px 15px; border-bottom:1px solid var(--line); line-height:1.45; font-size:11px; }
+.rrRecentSignal p { margin:2px 0 0; }
+.rrRecentLabel, .rrRecentSignal small { color:var(--muted); }
+.rrRecentSignal .rrViewSignal { color:var(--blue); }
+
+.rrChartActions {
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 15px;
+  border-bottom: 1px solid var(--line);
+}
+.rrViews { gap: clamp(11px, 3cqi, 20px); min-width: 0; }
+.rrChartBlock .rrViews button,
+.rrChartBlock .rrViews button[aria-pressed="true"] {
+  min-height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.rrChartBlock .rrViews button:hover { color: var(--text); }
+.rrChartBlock .rrViews button[aria-pressed="true"] { color: var(--text); box-shadow: inset 0 -2px var(--blue); }
+.rrFit, .rrViewSignal {
+  min-height: 30px;
+  flex: none;
+  padding: 3px 6px;
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.rrFit:hover, .rrViewSignal:hover { background: var(--wash); color: var(--text); }
+.rrGraphic { min-width: 0; padding: 12px 10px 8px; }
+.rrLegend {
+  gap: 7px 16px;
+  flex-wrap: wrap;
+  min-height: 18px;
+  margin: 0 4px 3px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.rrKey { display: inline-flex; align-items: center; gap: 6px; }
+.rrKey::before { content: ""; width: 17px; border-top: 2px solid var(--blue); }
+.rrKey.rrBenchmark::before { border-top: 2px dashed var(--muted); }
+.rrEventKey { font-weight: 620; }
+.rrPlot { position: relative; width: 100%; min-width: 0; height: clamp(250px, 37dvh, 410px); }
+.rrCursor { justify-content: space-between; gap: 5px 10px; flex-wrap: wrap; }
+.rrReadout { min-height: 22px; padding: 4px; color: var(--muted); font-size: 10px; line-height: 1.45; overflow-wrap: anywhere; }
+.rrReadout:empty { display: none; }
+.rrCursor button { flex: none; padding: 4px; color: var(--blue); font-size: 10px; }
+.rrCandleReading:empty { display: none; }
+.rrCandleReading { margin: 4px 4px 0; padding: 7px 0 1px; border-top: 1px solid var(--line); font-size: 11px; line-height: 1.5; }
+.rrCandlePrices { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+.rrCandleHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+.rrCandleHead strong, .rrCandleSequence { color: var(--text); font-weight: 650; }
+.rrCandleHead span, .rrCandleReading p { color: var(--muted); }
+.rrCandleSequence { display: block; margin-top: 2px; }
+.rrCandleReading p { margin: 2px 0 0; }
+
+.rrDetails { border-top: 1px solid var(--line); }
+.rrDisclosure { min-width: 0; border-bottom: 1px solid var(--line); }
+.rrDisclosure summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 43px;
+  padding: 7px 20px 7px 2px;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 630;
+  list-style: none;
+}
+.rrDisclosure summary::-webkit-details-marker { display: none; }
+.rrDisclosure summary::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 5px) 4px auto auto;
+  width: 7px;
+  height: 7px;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.rrDisclosure[open] summary::after { transform: translateY(3px) rotate(225deg); }
+.rrDisclosure summary:hover { color: var(--blue); }
+.rrLogCount { color: var(--muted); font-size: 10px; font-weight: 530; }
+.rrLedger, .rrRules, .rrTradeMetrics { padding-block: 3px 13px; min-width: 0; }
+.rrRules dl, .rrTradeMetrics dl { display: grid; margin: 0; }
+.rrRules dl { gap: 9px; }
+.rrRules .rrRuleConditions {
+  gap: 0;
+  margin-bottom: 12px;
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel);
+}
+.rrRuleConditions > div { padding-block: 7px; }
+.rrRuleConditions > div + div { border-top: 1px solid var(--line); }
+.rrRuleConditions dd { font-weight: 620; }
+.rrRules dl > div { display: grid; grid-template-columns: minmax(84px, .6fr) minmax(0, 3fr); gap: 10px; }
+.rrRules dt, .rrTradeMetrics dt, .rrTradeMetrics small { color: var(--muted); }
+.rrRules dt, .rrRules dd, .rrRules > p, .rrLedger > p, .rrTradeMetrics small, .rrTradeMetrics p { font-size: 11px; line-height: 1.55; }
+.rrRules dd, .rrLedger > p, .rrTradeMetrics p { margin: 0; }
+.rrRules > p { margin: 0 0 8px; color: var(--muted); }
+.rrRules .rrRuleSource { margin: 10px 0 0; }
+.rrRuleSource a { color: var(--blue); text-underline-offset: 3px; }
+.rrTradeMetrics dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; }
+.rrTradeMetrics dd { margin: 3px 0 0; font-size: 16px; font-weight: 620; letter-spacing: -.025em; }
+.rrTradeMetrics dt { font-size: 11px; }
+.rrTradeMetrics small { display: block; margin-top: 2px; font-size: 10px; }
+.rrTradeMetrics p { margin-top: 11px; color: var(--muted); }
+
+.rrTableScroll { overflow-x: auto; }
+.rrTableScroll table { width: 100%; border-collapse: collapse; font-size: 11px; white-space: normal; }
+.rrTableScroll th, .rrTableScroll td { padding: 9px 8px 9px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.rrTableScroll th { color: var(--muted); font-weight: 550; }
+.rrTableScroll th:last-child, .rrTableScroll td:last-child { text-align: end; padding-inline-end: 0; }
+.rrTableScroll tr:last-child td { border: 0; }
+.rrTableScroll tbody tr:focus-within { background: var(--wash); }
+.rrTableScroll td button {
+  min-height: 21px;
+  padding: 2px 0;
+  color: var(--muted);
+  font-size: inherit;
+  text-align: left;
+  text-decoration: underline dotted var(--faint);
+  text-underline-offset: 3px;
+  line-height: 1.35;
+}
+.rrTableScroll td button:hover { color: var(--blue); text-decoration-style: solid; }
+.rrTradePrice, .rrTradeReturn { font-weight: 610; }
+.rrTradeSignal, .rrTableScroll small { font-size: 10px; font-weight: 520; line-height: 1.45; }
+.rrTradeSignal { margin-top: 2px; }
+.rrTableScroll .rrTradeSignal button { color: inherit; }
+.rrTradeSignal span, .rrTableScroll small { display: block; color: var(--muted); }
+.rrTableScroll small:empty { display: none; }
+.rrEquityResult {
+  margin-top: 15px;
+  padding: clamp(10px, 3cqi, 16px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.rrEquityResult h3 { margin: 0 0 5px; font-size: 16px; font-weight: 650; }
+.rrEquityCoverage, .rrEquityNote, .rrEquityMatches > p, .rrEquityMissing { margin: 0; font-size: 11px; line-height: 1.55; }
+.rrEquityCoverage { font-weight: 580; }
+.rrEquityNote, .rrEquityMatches > p, .rrEquityMissing { color: var(--muted); }
+.rrEquityNote { margin-top: 6px; }
+.rrEquityResult .rrEquityLatest {
+  min-height: 36px;
+  margin-top: 8px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 600;
+}
+.rrEquityLatest:hover { background: var(--wash); }
+.rrEquityRules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 8px 12px;
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.rrEquityRules dt { color: var(--muted); }
+.rrEquityRules dd { margin: 2px 0 0; font-weight: 580; }
+.rrEquityMatches:not(:empty) { margin-block: 12px; }
+.rrEquityMatches .rrTableScroll { margin-block: 4px; }
+.rrEquityMatches th, .rrEquityMatches td { width: 33.3%; }
+.rrEquityMatches th:not(:first-child), .rrEquityMatches td:not(:first-child) { text-align: end; }
+.rrEquityMatches td:not(:first-child) { white-space: nowrap; }
+.rrEquityStock { overflow-wrap: anywhere; }
+.rrEquityMatches strong { font-weight: 630; }
+.rrEquityMissing { padding-bottom: 10px; }
+.rrEquityMissing p, .rrEquityMissing ul { margin: 0; }
+.rrEquityMissing ul + p { margin-top: 5px; }
+.rrEquityProvenance { line-height: 1.5; }
+.rrPages { justify-content: flex-end; gap: 9px; color: var(--muted); font-size: 10px; }
+.rrPages button { min-height: 30px; padding-inline: 4px; font-size: 11px; }
+
+.rrFooter { justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; margin: 10px 0 2px; color: var(--muted); font-size: 10px; }
+.rrFooter > div { gap: 4px; flex-wrap: wrap; }
+.rrFooter button, .rrEmpty button {
+  min-height: 33px;
+  padding: 4px 7px;
+  border-radius: 5px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 570;
+}
+.rrFooter button:hover, .rrEmpty button:hover { color: var(--text); background: var(--wash); }
+.rrSave { gap: 5px; flex: none; }
+.rrSave .icon { width: 14px; height: 14px; }
+.rrSave:disabled { opacity: 1; color: var(--blue); }
+.rrEmpty { margin-top: 15px; padding: 16px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
+.rrEmpty h3 { margin: 0; font-size: 14px; font-weight: 620; }
+.rrEmpty p { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.runReport button:focus-visible, .runReport summary:focus-visible, .rrTableScroll:focus-visible {
+  outline: 1.5px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.researchLiveChart { height: 100%; display: flex; flex-direction: column; }
+.researchLiveToolbar { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; min-height: 40px; padding: 2px 4px 5px; font-size: 11px; color: var(--muted); }
+.researchLiveStatus, .researchLiveQuote { margin: 0; line-height: 1.45; }
+.researchLiveQuote { font-size: 12px; font-weight: 620; color: var(--text); }
+.researchLiveRetry,.researchLiveSwitch { min-height: 30px; color: var(--blue); font-weight: 570; }
+.researchLiveCanvas { flex: 1; min-height: 100px; min-width: 0; }
+
+@container research-report (max-width: 450px) {
+  .rrStats { padding: 12px 9px 11px; }
+  .rrStats dt { font-size: 10px; }
+  .rrChartActions { padding-inline: 9px; }
+  .rrGraphic { padding-inline: 5px; }
+  .rrTradeMetrics dl { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .rrTableScroll table { table-layout: fixed; }
+  .rrTableScroll th:first-child, .rrTableScroll th:nth-child(2) { width: 39%; }
+  .rrTableScroll th, .rrTableScroll td { overflow-wrap: anywhere; }
+  .rrEquityMatches .rrTableScroll th { width: 33.3%; }
+  .rrEquityMatches .rrTableScroll td { white-space: normal; }
+  .rrTableScroll td button { max-width: 100%; white-space: normal; }
+  .rrFooter { margin-top: 8px; }
+}

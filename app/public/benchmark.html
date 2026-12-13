@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Benchmark · Twelve Data</title>
+    <link rel="icon" href="/mark.svg">
+    <link rel="stylesheet" href="/app.css">
+    <link rel="stylesheet" href="/desk.css">
+    <link rel="stylesheet" href="/workspace-shell.css">
+    <link rel="stylesheet" href="/benchmark.css">
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem("er-theme") === "light" ? "light" : "dark"; } catch {}</script>
+  </head>
+  <body class="benchmarkPage">
+    <header class="top workspaceHeader">
+      <a class="brand" href="/" aria-label="Twelve Data charts">
+        <img class="wordLight" alt="" src="/logos/twelvedata-silver.svg">
+        <img class="wordDark" alt="" src="/logos/twelvedata-graphite.svg">
+        <img class="compactMark" alt="" src="/mark.svg">
+      </a>
+      <nav class="topNav" aria-label="Workspace"><a href="/">Charts</a><a href="/research-chat.html">Research Chat</a><a href="/data.html">Data tools</a><a href="/benchmark.html" class="active" aria-current="page">Benchmark</a></nav>
+      <div class="topRight"><button type="button" class="iconButton" id="theme" title="Switch theme" aria-label="Switch theme"></button></div>
+    </header>
+    <main class="benchMain">
+      <header class="benchIntro">
+        <div><h1>Chart benchmark</h1><p>Opening, live updates and navigation across seven chart engines on the same Mac.</p></div>
+        <a class="downloadReport" href="/benchmark-results.json" download="twelve-data-benchmark.json">Download results <span aria-hidden="true">↓</span></a>
+      </header>
+      <p id="reportStatus" role="status">Loading measurements…</p>
+      <div id="measurements" hidden>
+        <section class="benchMethod" aria-labelledby="methodTitle">
+          <h2 id="methodTitle">How to read the results</h2>
+          <dl>
+            <div><dt>Shorter is faster</dt><dd>Each bar measures time in milliseconds. Engines are sorted fastest first for the selected task.</dd></div>
+            <div><dt>Typical vs slower runs</dt><dd>The median is the middle time. A p95 of 34 ms means 95% of the observations finished within 34 ms.</dd></div>
+            <div><dt>What’s being compared</dt><dd>Two charts per engine, 5,000 candles each, about 300 visible. TradingView’s entry is its Lightweight Charts library.</dd></div>
+          </dl>
+        </section>
+        <section class="benchPanel" aria-labelledby="comparisonTitle">
+          <header class="benchPanelTitle"><h2 id="comparisonTitle">Chart engines</h2><p id="benchEnvironment"></p></header>
+          <div id="metricChoice" class="benchChoices" role="group" aria-label="Comparison metric"></div>
+          <div id="openingSummary" class="openingSummary">
+            <dl><div><dt>Twelve Data</dt><dd id="localOpen"></dd></div><div><dt>uPlot</dt><dd id="referenceOpen"></dd></div></dl>
+            <div class="benchInterpretation"><p id="openDifference"></p><small id="openPhases"></small></div>
+          </div>
+          <p id="metricDescription" class="metricDescription" aria-live="polite"></p>
+          <table class="engineTable"><caption class="visuallyHidden">Chart engine timing comparison in milliseconds</caption>
+            <thead><tr><th scope="col">Engine</th><th scope="col" class="barHeading"><span class="visuallyHidden">Relative time</span></th><th scope="col" id="valueHeading">Milliseconds</th></tr></thead>
+            <tbody id="engineRows"></tbody>
+          </table>
+          <p id="metricNote" class="benchFootnote"></p>
+        </section>
+        <section class="benchPanel" aria-labelledby="deskTitle">
+          <div class="sectionHeading"><div><h2 id="deskTitle">Inside the chart workspace</h2><p>A recorded chart lets you compare normal and slower CPU speeds without a feed delay.</p></div><div id="cpuChoice" class="benchChoices" role="group" aria-label="Workspace CPU speed"><button type="button" data-rate="1x" aria-pressed="true">Normal CPU</button><button type="button" data-rate="4x" aria-pressed="false">4× slowdown</button></div></div>
+          <dl class="workspaceMeasures" id="workspaceMeasures" aria-live="polite"></dl>
+          <p id="deskFixture" class="benchFootnote"></p>
+        </section>
+      </div>
+      <noscript>Enable JavaScript to explore the measurements, or download the JSON results above.</noscript>
+    </main>
+    <script type="module" src="/benchmark.js"></script>
+  </body>
+</html>

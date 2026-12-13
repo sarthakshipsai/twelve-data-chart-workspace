@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "revisions-and-pinned-backfill",
+      "options": { "key": "TEST", "maxBars": 6, "visibleBars": 3, "intervalSeconds": 60 },
+      "steps": [
+        {
+          "call": "setHistory",
+          "args": [[
+            { "time": 360, "open": 14, "high": 19, "low": 13, "close": 17 },
+            { "time": 60, "open": 12, "high": 14, "low": 11, "close": 13 },
+            { "time": 180, "open": 13, "high": 25, "low": 12, "close": 20 },
+            { "time": 0, "open": 10, "high": 14, "low": 8, "close": 12 },
+            { "time": 180, "open": 13, "high": 16, "low": 12, "close": 15 },
+            { "time": 240, "open": 15, "high": 13, "low": 12, "close": 16 }
+          ], { "revision": 10 }],
+          "changed": true,
+          "retainedTimes": [0, 60, 180, 360],
+          "candles": [{ "time": 180, "open": 13, "high": 16, "low": 12, "close": 15 }],
+          "viewport": { "from": 60, "to": 360, "startIndex": 1, "endIndex": 4, "bars": 3, "follow": true }
+        },
+        {
+          "call": "setViewport", "args": [{ "from": 60, "to": 360 }],
+          "changed": true, "viewport": { "from": 60, "to": 360, "follow": false }
+        },
+        {
+          "call": "updateBars",
+          "args": [[{ "time": 360, "open": 14, "high": 19, "low": 13, "close": 18 }], { "revision": 12 }],
+          "changed": true, "candles": [{ "time": 360, "open": 14, "high": 19, "low": 13, "close": 18 }]
+        },
+        {
+          "call": "updateBars",
+          "args": [[{ "time": 120, "open": 13, "high": 17, "low": 11, "close": 15 }], { "revision": 11 }],
+          "changed": true,
+          "viewport": { "from": 60, "to": 360, "bars": 4, "startIndex": 1, "endIndex": 5, "follow": false }
+        },
+        {
+          "call": "updateBars",
+          "args": [[{ "time": 120, "open": 13, "high": 17, "low": 11, "close": 17 }], { "revision": 11 }],
+          "changed": false, "candles": [{ "time": 120, "open": 13, "high": 17, "low": 11, "close": 15 }]
+        },
+        {
+          "call": "updateBars",
+          "args": [[{ "time": 240, "open": 15, "high": 16, "low": 14, "close": 16 }], { "revision": 9 }],
+          "changed": false, "retainedTimes": [0, 60, 120, 180, 360]
+        },
+        {
+          "call": "updateBars",
+          "args": [[
+            { "time": 480, "open": 18, "high": 21, "low": 17, "close": 20 },
+            { "time": 540, "open": 20, "high": 22, "low": 19, "close": 21 }
+          ], { "revision": 13 }],
+          "changed": true,
+          "retainedTimes": [60, 120, 180, 360, 480, 540],
+          "viewport": { "from": 60, "to": 360, "bars": 4, "startIndex": 0, "endIndex": 4, "follow": false }
+        },
+        {
+          "call": "updateBars",
+          "args": [[{ "time": 0, "open": 10, "high": 14, "low": 8, "close": 12 }], { "revision": 14 }],
+          "changed": false, "retainedTimes": [60, 120, 180, 360, 480, 540]
+        },
+        {
+          "call": "setHistory",
+          "args": [[{ "time": 360, "open": 17, "high": 22, "low": 16, "close": 20 }], { "revision": 10 }],
+          "changed": false, "retainedTimes": [60, 120, 180, 360, 480, 540]
+        },
+        {
+          "call": "setHistory",
+          "args": [[{ "time": 360, "open": 17, "high": 22, "low": 16, "close": 20 }], { "revision": 1, "resetRevision": true }],
+          "changed": true, "retainedTimes": [360],
+          "candles": [{ "time": 360, "open": 17, "high": 22, "low": 16, "close": 20 }]
+        }
+      ]
+    },
+    {
+      "id": "raw-tape-watermark-dupes-and-missing-buckets",
+      "options": { "intervalSeconds": 60 },
+      "steps": [
+        {
+          "call": "setHistory",
+          "args": [[{ "time": 60, "open": 10, "high": 11, "low": 9, "close": 10.5 }], { "revision": 6, "confirmedThrough": 75 }],
+          "changed": true
+        },
+        { "call": "pushTick", "args": [{ "time": 75, "price": 100, "id": "covered" }], "changed": false },
+        { "call": "pushTick", "args": [{ "time": 76, "price": 12, "sequence": 20, "id": "a" }], "changed": true },
+        { "call": "pushTick", "args": [{ "time": 76, "price": 8, "sequence": 19 }], "changed": true },
+        { "call": "pushTick", "args": [{ "time": 76, "price": 8, "sequence": 19 }], "changed": false },
+        {
+          "call": "pushTick", "args": [{ "time": 77, "price": 110, "id": "a" }], "changed": false,
+          "candles": [{ "time": 60, "open": 10, "high": 12, "low": 8, "close": 12, "complete": false }]
+        },
+        { "call": "pushTick", "args": [{ "time": 130, "price": 14 }], "changed": true },
+        { "call": "pushTick", "args": [{ "time": 121, "price": 13 }], "changed": true },
+        { "call": "pushTick", "args": [{ "time": 250, "price": 20 }], "changed": true },
+        {
+          "call": "pushTick", "args": [{ "time": 79, "price": 11 }], "changed": true,
+          "retainedTimes": [60, 120, 240],
+          "candles": [
+            { "time": 60, "open": 10, "high": 12, "low": 8, "close": 11, "complete": true },
+            { "time": 120, "open": 13, "high": 14, "low": 13, "close": 14, "complete": true },
+            { "time": 240, "open": 20, "high": 20, "low": 20, "close": 20, "complete": false }
+          ]
+        },
+        {
+          "call": "updateBars",
+          "args": [[{ "time": 120, "open": 14, "high": 15, "low": 12, "close": 13, "complete": true }], { "revision": 7 }],
+          "changed": true
+        },
+        {
+          "call": "pushTick", "args": [{ "time": 137, "price": 18 }], "changed": false,
+          "candles": [{ "time": 120, "open": 14, "high": 15, "low": 12, "close": 13, "complete": true }]
+        }
+      ]
+    },
+    {
+      "id": "ordinal-and-elapsed-coordinates",
+      "options": { "intervalSeconds": 60 },
+      "steps": [
+        {
+          "call": "setHistory",
+          "args": [[
+            { "time": 0, "open": 100, "high": 104, "low": 98, "close": 102 },
+            { "time": 60, "open": 102, "high": 106, "low": 100, "close": 104 },
+            { "time": 300, "open": 108, "high": 110, "low": 107, "close": 109 }
+          ]],
+          "changed": true,
+          "frame": {
+            "plot": { "left": 10, "top": 20, "width": 300, "height": 200, "padding": 0, "priceValues": [95, null] },
+            "domain": { "low": 95, "high": 110 },
+            "step": 100,
+            "probes": [
+              ["xAt", 0, 60], ["xAt", 1, 160], ["xAt", 2, 260],
+              ["indexAt", 9.99, -1], ["indexAt", 110, 1], ["indexAt", 310, 2],
+              ["xForTime", 120, null], ["timeAt", 160, 60], ["elapsedTimeAt", 160, null],
+              ["yForPrice", 110, 20], ["yForPrice", 95, 220], ["yForPrice", 102.5, 120],
+              ["priceAt", 120, 102.5]
+            ]
+          }
+        },
+        {
+          "call": "setSeries", "args": [{ "timeMode": "elapsed" }],
+          "changed": true, "retainedTimes": [0, 60, 300],
+          "frame": {
+            "plot": { "left": 10, "top": 20, "width": 300, "height": 200, "padding": 0 },
+            "domain": { "low": 98, "high": 110 },
+            "step": 50,
+            "probes": [
+              ["xAt", 0, 35], ["xAt", 1, 85], ["xAt", 2, 285],
+              ["xForTime", 180, 185], ["elapsedTimeAt", 185, 180], ["timeAt", 185, null],
+              ["indexAt", 60, 1], ["indexAt", 110, 1], ["indexAt", 110.001, -1],
+              ["xForTime", 360, null], ["elapsedTimeAt", 310, 330], ["timeAt", 310, 300],
+              ["yForPrice", 104, 120], ["priceAt", 120, 104]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "elapsed-mobile-pan-and-anchor-zoom",
+      "options": { "intervalSeconds": 60, "timeMode": "elapsed", "visibleBars": 6, "minVisibleBars": 2 },
+      "steps": [
+        {
+          "call": "setHistory",
+          "args": [[
+            { "time": 0, "open": 100, "high": 104, "low": 98, "close": 102 },
+            { "time": 60, "open": 100, "high": 104, "low": 98, "close": 102 },
+            { "time": 120, "open": 100, "high": 104, "low": 98, "close": 102 },
+            { "time": 180, "open": 100, "high": 104, "low": 98, "close": 102 },
+            { "time": 240, "open": 100, "high": 104, "low": 98, "close": 102 },
+            { "time": 300, "open": 100, "high": 104, "low": 98, "close": 102 },
+            { "time": 600, "open": 100, "high": 104, "low": 98, "close": 102 },
+            { "time": 660, "open": 100, "high": 104, "low": 98, "close": 102 },
+            { "time": 720, "open": 100, "high": 104, "low": 98, "close": 102 }
+          ]],
+          "changed": true, "viewport": { "from": 180, "to": 720, "bars": 6, "follow": true },
+          "frame": {
+            "plot": { "width": 320, "height": 180 },
+            "probes": [["xForTime", 300, 80], ["timeAt", 80, 300]]
+          }
+        },
+        {
+          "call": "panBetween", "args": [0.25, 0.5, 300],
+          "changed": true, "viewport": { "from": 60, "to": 600, "bars": 6, "follow": false },
+          "frame": {
+            "plot": { "width": 320, "height": 180 },
+            "probes": [["xForTime", 300, 144], ["timeAt", 144, 300], ["timeAt", 200, null]]
+          }
+        },
+        {
+          "call": "zoom", "args": [0.5, 0.45, 300],
+          "changed": true, "viewport": { "from": 240, "to": 600, "bars": 3, "limit": 3, "follow": false },
+          "frame": {
+            "plot": { "width": 320, "height": 180 },
+            "probes": [["xForTime", 300, 68.57142857142857], ["timeAt", 68.57142857142857, 300]]
+          }
+        },
+        {
+          "call": "latest", "args": [],
+          "changed": true, "viewport": { "from": 600, "to": 720, "bars": 3, "follow": true }
+        }
+      ]
+    },
+    {
+      "id": "empty-and-flat-zero-frame",
+      "options": { "intervalSeconds": 60, "timeMode": "elapsed" },
+      "steps": [
+        {
+          "call": "setHistory", "args": [[]], "changed": false,
+          "viewport": { "from": null, "to": null, "bars": 0, "follow": true },
+          "frame": {
+            "plot": { "left": 10, "top": 20, "width": 300, "height": 200 },
+            "domain": { "low": 0, "high": 1 },
+            "probes": [["xAt", 0, null], ["indexAt", 160, -1], ["elapsedTimeAt", 160, null], ["priceAt", 120, 0.5]]
+          }
+        },
+        {
+          "call": "pushTick", "args": [{ "time": 10, "price": 0 }],
+          "changed": true,
+          "candles": [{ "time": 0, "open": 0, "high": 0, "low": 0, "close": 0, "complete": false }],
+          "frame": {
+            "plot": { "left": 10, "top": 20, "width": 300, "height": 200, "padding": 0 },
+            "domain": { "low": -1e-12, "high": 1e-12 },
+            "probes": [
+              ["xForTime", 0, 160], ["timeAt", 160, 0], ["yForPrice", 0, 120],
+              ["priceAt", 20, 1e-12], ["priceAt", 220, -1e-12]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

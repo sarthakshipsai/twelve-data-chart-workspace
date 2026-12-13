@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Data tools · Twelve Data</title>
+    <link rel="icon" href="/mark.svg">
+    <link rel="stylesheet" href="/app.css">
+    <link rel="stylesheet" href="/desk.css">
+    <link rel="stylesheet" href="/instrument-art.css">
+    <link rel="stylesheet" href="/data-tools.css">
+    <link rel="stylesheet" href="/workspace-shell.css">
+    <script>
+      try { document.documentElement.dataset.theme = localStorage.getItem("er-theme") === "light" ? "light" : "dark"; } catch {}
+    </script>
+  </head>
+  <body>
+    <header class="top workspaceHeader">
+      <a class="brand" href="/" aria-label="Twelve Data charts">
+        <img class="wordLight" alt="" src="/logos/twelvedata-silver.svg">
+        <img class="wordDark" alt="" src="/logos/twelvedata-graphite.svg">
+        <img class="compactMark" alt="" src="/mark.svg">
+      </a>
+      <nav class="topNav" aria-label="Workspace"><a href="/">Charts</a><a href="/research-chat.html">Research Chat</a><a href="/data.html" class="active" aria-current="page">Data tools</a><a href="/benchmark.html">Benchmark</a></nav>
+      <div class="topRight"><button type="button" class="iconButton" id="theme" title="Switch theme" aria-label="Switch theme"></button></div>
+    </header>
+    <main class="dataToolsPage">
+      <div class="dataPageHeading">
+        <h1>Data tools</h1>
+        <p>Explore prices, company financials and fund holdings by instrument.</p>
+        <div class="dataConnection">
+          <button id="connection" class="raised" type="button">Data connection</button>
+          <button id="explorer" class="raised" type="button">API explorer</button>
+          <span id="mode" role="status">Checking data connection…</span>
+        </div>
+      </div>
+      <div class="dataWorkspace">
+        <section class="dataPicker" aria-labelledby="marketPickerTitle">
+          <h2 id="marketPickerTitle">Market and dataset</h2>
+          <label for="assetClass">Asset class</label>
+          <select id="assetClass" data-choice-source></select>
+          <label for="marketSymbol">Market symbol</label>
+          <input id="marketSymbol" type="text" maxlength="100" autocomplete="off" spellcheck="false" aria-describedby="symbolHelp">
+          <div id="marketPresets" class="marketPresets" role="group" aria-label="Example markets"></div>
+          <p id="symbolHelp">Use @MIC or :exchange to identify a listing, such as AAPL@XNAS.</p>
+          <label for="datasetRoute">Dataset</label>
+          <select id="datasetRoute" data-choice-source disabled></select>
+        </section>
+        <section id="marketDataset" class="marketDataset" aria-labelledby="datasetTitle">
+          <div class="dataMarketHead"><span id="marketMark"></span><p id="marketName"></p></div>
+          <h2 id="datasetTitle">Market overview</h2>
+          <p id="datasetDescription"></p>
+          <dl class="datasetTerms" id="datasetTerms" hidden>
+            <div><dt>Required plan</dt><dd id="datasetPlan"></dd></div>
+            <div><dt>Request cost</dt><dd id="datasetCost"></dd></div>
+          </dl>
+          <form id="datasetForm" hidden>
+            <label id="amountLabel" hidden>Amount <input type="number" id="amount" min="0.00000001" step="any" value="100" required></label>
+            <label id="countryLabel" hidden>Country <input type="text" id="datasetCountry" maxlength="100" autocomplete="off" placeholder="Optional"></label>
+            <button class="primary" id="loadDataset" type="submit">Load data</button>
+          </form>
+          <p id="datasetStatus" role="status"></p><div id="datasetResult" aria-busy="false"></div>
+        </section>
+      </div>
+    </main>
+    <dialog id="drawer"><div class="dialogTop"><h2 id="dialogTitle"></h2><button id="dismiss" class="iconButton" aria-label="Close dialog"></button></div><div id="dialogBody"></div></dialog>
+    <script type="module" src="/data-tools.js"></script>
+  </body>
+</html>

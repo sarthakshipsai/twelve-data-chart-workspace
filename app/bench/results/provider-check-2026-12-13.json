@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-13",
+  "host": "Local release on Apple M1, 8 GiB, Asia/Dubai",
+  "provider": "Twelve Data event account",
+  "method": "In a separate loopback production process, the browser opened a fresh AUD/USD 15-minute chart, requested a frozen range break and hourly EMA, then ran a GBP/USD backtest. A passive observer copied only the original time-series price fields in memory or temporary files and matched UTC timestamps, OHLC, and reported or absent volume. EMA20 was independently seeded with a simple mean and carried forward to the last hourly close by the break. Temporary upstream records were discarded.",
+  "sampleCounts": {
+    "liveChartChecks": 1,
+    "backtestChecks": 1,
+    "screenChecks": 1
+  },
+  "chart": {
+    "symbol": "AUD/USD",
+    "intervalMinutes": 15,
+    "verifiedClosedBars": 73,
+    "emaPeriod": 20,
+    "hourlyClosesThroughCutoff": 4993,
+    "absoluteEmaDifference": 1.1102230246251565e-16,
+    "firstVisiblePriceMs": 1300,
+    "priorSequentialFirstVisiblePriceMs": 1983,
+    "extraHistoryRequestsAfterConnect": 0,
+    "pageErrors": []
+  },
+  "backtest": {
+    "strategy": "10/30 SMA crossover",
+    "symbol": "GBP/USD",
+    "timeframeMinutes": 60,
+    "feeBpsPerSide": 2.5,
+    "verifiedClosedBars": 500,
+    "closedTrades": 14,
+    "clickToResultMs": 329
+  },
+  "picker": {
+    "method": "A separate offline fixture timed a trusted click through two animation frames with focused search and a selectable result. One first open and 12 repeat opens per browser.",
+    "browsers": [
+      {
+        "browser": "chromium",
+        "firstOpenFrameMs": 76,
+        "reopenFrameMs": {
+          "n": 12,
+          "median": 32,
+          "p95": 32
+        },
+        "pairs": {
+          "crypto": 1805,
+          "forex": 1399
+        },
+        "upstreamRequests": 0
+      },
+      {
+        "browser": "webkit",
+        "firstOpenFrameMs": 75,
+        "reopenFrameMs": {
+          "n": 12,
+          "median": 31,
+          "p95": 32
+        },
+        "pairs": {
+          "crypto": 1805,
+          "forex": 1399
+        },
+        "upstreamRequests": 0
+      }
+    ]
+  },
+  "screen": {
+    "elapsedMs": 1298,
+    "intervalMinutes": 240,
+    "rsiPeriod": 14,
+    "rows": [
+      {
+        "symbol": "EUR/USD",
+        "verifiedClosedBars": 120,
+        "priorBars": 265,
+        "crossings": 5
+      },
+      {
+        "symbol": "GBP/USD",
+        "verifiedClosedBars": 120,
+        "priorBars": 265,
+        "crossings": 5
+      },
+      {
+        "symbol": "USD/JPY",
+        "verifiedClosedBars": 120,
+        "priorBars": 265,
+        "crossings": 4
+      }
+    ],
+    "method": "The research composer submitted a three-pair Wilder RSI14 recovery screen. Every evaluated candle was compared with its provider row. All entry and exit crossings were computed again from the original closed 4h prices using independently seeded gain and loss averages."
+  }
+}
