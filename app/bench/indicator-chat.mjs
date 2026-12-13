@@ -195,20 +195,24 @@ try {
 
   await page.setViewportSize({ width: 320, height: 568 });
   const zoomIn = page.getByRole("button", { name: "Zoom in", exact: true });
+  const beforeZoomIn = Number(await pan.getAttribute("max"));
   await zoomIn.click();
+  await page.waitForFunction((previous) => Number(document.querySelector("#historyPan").max) > previous, beforeZoomIn);
+  const beforeFocusZoom = Number(await pan.getAttribute("max"));
   await page.getByRole("button", { name: "Expand chart", exact: true }).click();
-  await page.getByRole("button", { name: "Back to workspace", exact: true }).waitFor();
+  const back = page.getByRole("button", { name: "Back to workspace", exact: true });
+  await back.waitFor();
   const focusControls = [zoomOut, zoomIn, fit, page.locator("#resetView"), hideDrawing, page.locator("#measure")];
   const rectangles = await Promise.all(focusControls.map(button => button.boundingBox()));
   assert.ok(rectangles.every(({ x, y, width, height }) =>
     x >= 0 && x + width <= 320 && y >= 0 && y + height <= 568 && width >= 44 && height >= 44 &&
     Math.abs(y - rectangles[0].y) <= 1), "Focused controls fit in one touch-accessible row on 320px screens " + JSON.stringify(rectangles));
   await fit.press("Enter");
-  const beforeFocusZoom = Number(await pan.getAttribute("max"));
   await zoomOut.click();
-  await page.waitForFunction((previous) => Number(document.querySelector("#historyPan").max) < previous, beforeFocusZoom);
   await hideDrawing.click();
   await hideDrawing.waitFor({ state: "hidden" });
+  await back.click();
+  await page.waitForFunction((previous) => Number(document.querySelector("#historyPan").max) < previous, beforeFocusZoom);
   assert.deepEqual(unexpected, [], "Local reads do not call model or provider indicator routes");
   assert.deepEqual(upstream, []);
   assert.deepEqual(errors, []);
