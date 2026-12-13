@@ -320,13 +320,18 @@ try {
   await page.goto(origin);
   await waitFrame(1);
   const chartNav = page.getByRole("group", { name: "Chart navigation" });
-  await chartNav.getByRole("button", { name: "Zoom in", exact: true }).click();
-  await page.getByText("over 13 candles", { exact: true }).waitFor();
-  await chartNav.getByRole("button", { name: "Zoom out", exact: true }).click();
-  await page.getByText("over 20 candles", { exact: true }).waitFor();
-  await chartNav.getByRole("button", { name: "Zoom in", exact: true }).click();
-  await chartNav.getByRole("button", { name: "Reset view" }).click();
-  await page.getByText("over 20 candles", { exact: true }).waitFor();
+  const changeLabel = page.locator("#changePeriod");
+  const candles = frames.get(1).candles;
+  const waitForRange = (count) => page.waitForRequest(request => {
+    const url = new URL(request.url());
+    return request.method() === "POST" && url.pathname === "/api/v1/workspace" &&
+      Number(url.searchParams.get("from")) === candles.at(-count).time &&
+      Number(url.searchParams.get("to")) === candles.at(-1).time;
+  });
+  for (const [name, count] of [["Zoom in", 13], ["Zoom out", 20], ["Zoom in", 13], ["Reset view", 20]]) {
+    await Promise.all([waitForRange(count), chartNav.getByRole("button", { name, exact: true }).click()]);
+    assert.equal(await changeLabel.textContent(), "Visible change");
+  }
   await page.getByRole("button", { name: "Expand chart" }).click();
   const lens = page.locator("#candleLens");
   await canvas.press("ArrowLeft");

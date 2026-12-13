@@ -1,6 +1,6 @@
 import { api, esc, icon, logo, modal, marketDataMessage, readAgentRequests } from "./shared.js";
 import { wireProvider } from "./explorer.js";
-import { tradingDates } from "./chart-tools.js";
+import { chartViewRange, intervalLabel, tradingDates } from "./chart-tools.js";
 import { candleShape, candlePattern, candleSchedule, isNamedCandleShape } from "./candle-shape.js";
 import { syncSelects } from "./select-menu.js";
 
@@ -136,6 +136,7 @@ function openAgentApi() {
       <p>${snapshot ? "Read the exact revision captured by this chart link." : "Read the most recent chart view in this browser workspace."}</p>
       <button class="primary" id="readAgentChart" type="button">Read chart JSON</button>
       <p id="agentChartStatus" class="subtle" role="status"></p>
+      <p id="agentChartRange" class="subtle" hidden></p>
       <details id="agentChartResponse" hidden><summary>View JSON response</summary><pre tabindex="0"></pre></details>
     </section>
     <section class="agentApiSection" aria-labelledby="agentActivityTitle">
@@ -158,15 +159,18 @@ function openAgentApi() {
   const button = $("readAgentChart");
   const result = $("agentChartResponse");
   const status = $("agentChartStatus");
+  const range = $("agentChartRange");
   button.onclick = async () => {
     button.disabled = true;
     status.textContent = "Reading chart…";
+    range.hidden = true;
     result.hidden = true;
     result.open = false;
     try {
       const chart = await api(chartPath, undefined, AbortSignal.timeout(10000));
-      const count = chart.candles.length;
-      status.textContent = [chart.symbol, count + (count === 1 ? " candle" : " candles"), "Revision " + chart.revision].join(" · ");
+      status.textContent = chart.symbol + " · " + intervalLabel(chart.intervalMinutes);
+      range.textContent = chartViewRange(chart.visibleRange, chart.intervalMinutes, chart.displayZone);
+      range.hidden = !range.textContent;
       result.querySelector("pre").textContent = JSON.stringify(chart, null, 2);
       result.hidden = false;
     } catch (error) {

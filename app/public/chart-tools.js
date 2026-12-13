@@ -40,6 +40,21 @@ export const tradingDates = new Intl.DateTimeFormat("en-GB", {
   day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
 });
 
+const intradayRangeFormats = new Map();
+
+export function chartViewRange({ from, to } = {}, interval, zone) {
+  if (!Number.isFinite(from) || !Number.isFinite(to) || from > to) return "";
+  if (interval >= 1440) return tradingDates.formatRange(from * 1000, to * 1000);
+  const timeZone = Object.hasOwn(zones, zone) ? zone : "Asia/Dubai";
+  if (!intradayRangeFormats.has(timeZone)) {
+    intradayRangeFormats.set(timeZone, new Intl.DateTimeFormat("en-GB", {
+      timeZone, day: "numeric", month: "short",
+      hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+    }));
+  }
+  return intradayRangeFormats.get(timeZone).formatRange(from * 1000, to * 1000) + " · " + zones[timeZone];
+}
+
 export const feedLabels = new Map([
   ["Streaming", "Live"],
   ["Live price stale", "Waiting for a fresh price"],

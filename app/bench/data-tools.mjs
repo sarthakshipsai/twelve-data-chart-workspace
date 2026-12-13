@@ -184,6 +184,9 @@ async function verifyFocusedChart(page, width, height, theme) {
   const savedCandles = focusedSnapshot.candles;
   const visibleStats = page.locator(".visibleRangeStats");
   const formatPrice = priceFormatter(focusedSnapshot.instrument);
+  const dubaiTime = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Dubai", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  });
   async function checkVisiblePrices(start, count) {
     const rows = savedCandles.slice(start, start + count);
     const expected = [Math.max(...rows.map(row => row.high)), Math.min(...rows.map(row => row.low))].map(formatPrice);
@@ -295,10 +298,17 @@ async function verifyFocusedChart(page, width, height, theme) {
     assert.ok(await page.locator("#marketSessions").isVisible());
     assert.equal(await dock.isVisible(), dockExpected);
     assert.equal(await interval.innerText(), originalInterval);
-    await page.waitForFunction((label) => document.getElementById("changePeriod").textContent === label,
-      `over ${savedCandles.length - restored.maxStart} candles`);
+    const count = savedCandles.length - restored.maxStart;
+    const times = [savedCandles[restored.start], savedCandles[restored.start + count - 1]]
+      .map(candle => dubaiTime.format(candle.time * 1000));
+    await page.waitForFunction(expected => {
+      const title = document.getElementById("change").title;
+      return title.startsWith("From the first visible open to the last visible price. ") &&
+        expected.every(time => title.includes(time));
+    }, times);
+    assert.equal(await page.locator("#changePeriod").textContent(), "Visible change");
     assert.deepEqual(await readView(), restored);
-    await checkVisiblePrices(restored.start, savedCandles.length - restored.maxStart);
+    await checkVisiblePrices(restored.start, count);
     assert.equal(await page.locator("html").getAttribute("data-theme"), theme);
     assert.equal(await expand.evaluate((button) => button === document.activeElement), true);
     if (action === "button" && await clearCandle.isVisible()) await clearCandle.click();

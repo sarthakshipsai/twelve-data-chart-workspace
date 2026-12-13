@@ -82,7 +82,8 @@ try {
   await a.page.setViewportSize({ width: 390, height: 844 });
   assert.equal(await a.page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
   await agentPanel.getByRole("button", { name: "Read chart JSON" }).click();
-  await agentPanel.getByText(/BTC\/USD · [1-9]\d* candles? · Revision/).waitFor();
+  await agentPanel.getByText("BTC/USD · 5m", { exact: true }).waitFor();
+  assert.match(await agentPanel.locator("#agentChartRange").textContent(), /\bDubai\b/);
   await agentPanel.getByText("View JSON response", { exact: true }).click();
   const visible = JSON.parse(await agentPanel.locator("#agentChartResponse pre").textContent());
   assert.equal(visible.symbol, "BTC/USD");

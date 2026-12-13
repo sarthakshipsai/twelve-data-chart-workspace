@@ -12,7 +12,7 @@ import { measurementTool } from "./measure.js";
 import { flyout } from "./flyout.js";
 import { selectTrigger, syncSelects } from "./select-menu.js";
 import { sessionPanel } from "./session-panel.js";
-import { zones, chartTypes, intervals, intervalLabel, tradingDates, feedLabels } from "./chart-tools.js";
+import { zones, chartTypes, intervals, intervalLabel, tradingDates, chartViewRange, feedLabels } from "./chart-tools.js";
 import { studyLibrary } from "./library.js";
 import { preloadLibrary } from "./study-provider.js";
 import { renderStudyPanes } from "./study-panes.js";
@@ -478,6 +478,8 @@ function start({ useConfiguredInstrument = false } = {}) {
   $("streamState").textContent = "Connecting…";
   $("price").textContent = "—";
   $("change").textContent = "";
+  $("change").removeAttribute("title");
+  $("change").removeAttribute("aria-label");
   $("changePeriod").textContent = "";
   $("range").textContent =
     $("visibleHigh").textContent =
@@ -1100,9 +1102,14 @@ function updateUI() {
         " " +
         zones[zone]);
   const change = (last.close / first.open - 1) * 100;
-  $("change").textContent = fmtPct(change);
-  $("changePeriod").textContent = "over " + plotted.length + " candles";
-  $("change").className = change < 0 ? "neg" : "pos";
+  const move = $("change");
+  const range = chartViewRange({ from: first.time, to: last.time }, interval, zone);
+  const method = "From the first visible open to the last visible price. ";
+  move.textContent = Number.isFinite(change) ? fmtPct(change) : "—";
+  move.title = method + range;
+  move.setAttribute("aria-label", "Visible change " + move.textContent + ". " + move.title);
+  $("changePeriod").textContent = "Visible change";
+  move.className = Number.isFinite(change) ? (change < 0 ? "neg" : "pos") : "";
   let highest = first.high, lowest = first.low;
   for (const bar of plotted) {
     highest = Math.max(highest, bar.high);
@@ -1265,13 +1272,9 @@ function inspectCandle(selected, pinned, first, last) {
       "</b></div></div>";
     if (inspectTab === "agent")
       $("inspectBody").innerHTML =
-        '<div class="inspectStamp"><div class="label">Visible range</div><b>' +
-        plotted.length +
-        ' candles</b><div class="label">' +
-        (interval >= 1440
-          ? tradingDates.formatRange(first.time * 1000, last.time * 1000)
-          : formatters.candleTime.formatRange(first.time * 1000, last.time * 1000) + " · " + zones[zone]) +
-        '</div></div><div class="inspectRows"><div class="kv"><span>Symbol</span><b>' +
+        '<div class="inspectStamp"><div class="label">Visible range · ' + intervalLabel(interval) + '</div><b>' +
+        esc(chartViewRange({ from: first.time, to: last.time }, interval, zone)) +
+        '</b></div><div class="inspectRows"><div class="kv"><span>Symbol</span><b>' +
         esc(symbol) +
         '</b></div><div class="kv"><span>Source</span><b>' +
         "Twelve Data" +
@@ -1898,9 +1901,8 @@ async function capture() {
         esc(c.symbol) +
         " · " +
         intervalLabel(c.intervalMinutes) +
-        " · " +
-        c.candles.length +
-        ' candles</p><p>' + (hostedView ? "Reopen this view in the same browser while your workspace is active." :
+        '</p><p>' + esc(chartViewRange(c.visibleRange, c.intervalMinutes, c.displayZone)) +
+        '</p><p>' + (hostedView ? "Reopen this view in the same browser while your workspace is active." :
           "Open this view again with the same dates and indicators. The link works on this Mac while the view is saved.") +
         '</p><div class="actions"><button class="primary" id="copy">Copy chart link</button><a class="raised" href="' +
         esc(human) +
