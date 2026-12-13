@@ -86,8 +86,9 @@ try {
   await agentPanel.getByText("View JSON response", { exact: true }).click();
   const visible = JSON.parse(await agentPanel.locator("#agentChartResponse pre").textContent());
   assert.equal(visible.symbol, "BTC/USD");
-  assert.ok(visible.candles.length > 0);
-  await agentPanel.locator("#agentRequests").getByText("GET /api/v1/workspace", { exact: true }).waitFor();
+  assert.deepEqual(visible.candles, snapshot.data.candles);
+  assert.equal(visible.revision, snapshot.data.revision);
+  await agentPanel.locator("#agentRequests").getByText("GET /api/v1/snapshots/{id}", { exact: true }).waitFor();
   assert.equal((await a.context.request.get(origin + "/agent-api.json")).status(), 200);
   const plan = (symbol) => ({ mode: "backtest", strategy: "channel", symbols: [symbol], interval: 1440, bars: 30, feeBps: 0 });
   const [first, second] = await Promise.all([call(a, "/api/v1/research/run", plan("BTC/USD")), call(b, "/api/v1/research/run", plan("ETH/USD"))]);

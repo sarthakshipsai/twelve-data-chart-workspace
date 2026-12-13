@@ -2,7 +2,7 @@
 
 Use the workspace API to read a chart, freeze an exact revision, scan closed candles, or run a structured screen or backtest. The server uses Twelve Data for market history and live prices. The `/api/v1` routes belong to this application and use its server-side market-data credentials. The workspace computes indicators, pattern evidence and backtest results from the available data.
 
-[Live workspace](https://12data.sarthakshipsai.com/) · [Hosted OpenAPI JSON](https://12data.sarthakshipsai.com/agent-api.json) · [OpenAPI source](public/agent-api.json)
+[Agent API panel](https://12data.sarthakshipsai.com/data.html#agent-api) · [Hosted OpenAPI JSON](https://12data.sarthakshipsai.com/agent-api.json) · [OpenAPI source](public/agent-api.json)
 
 ## Start a workspace session
 
@@ -78,6 +78,7 @@ for (let attempt = 0; attempt < 3; attempt++) {
 const replay = await request(saved.url);
 assert.deepEqual(replay, saved.chart);
 console.log({ id: saved.id, symbol: replay.symbol, revision: replay.revision, bars: replay.candles.length });
+await request("/api/v1/disconnect", "POST");
 NODE
 ```
 

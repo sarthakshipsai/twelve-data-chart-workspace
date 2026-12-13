@@ -122,6 +122,9 @@ function renderAgentRequests() {
 }
 
 function openAgentApi() {
+  const candidate = new URLSearchParams(location.search).get("snapshot");
+  const snapshot = /^[a-f0-9-]{36}$/i.test(candidate || "") ? candidate : null;
+  const chartPath = snapshot ? "/api/v1/snapshots/" + encodeURIComponent(snapshot) : "/api/v1/workspace";
   modal("Agent API", `
     <p>Read the chart and research evidence agents use.</p>
     <nav class="actions" aria-label="Agent API reference">
@@ -129,8 +132,8 @@ function openAgentApi() {
       <a class="raised" href="https://github.com/sarthakshipsai/twelve-data-chart-workspace/blob/main/app/AGENT-API.md" target="_blank" rel="noopener">Developer guide ↗</a>
     </nav>
     <section class="agentApiSection" aria-labelledby="agentChartTitle">
-      <h3 id="agentChartTitle">Current chart</h3>
-      <p>Read the most recent chart view in this browser workspace.</p>
+      <h3 id="agentChartTitle">${snapshot ? "Saved chart" : "Current chart"}</h3>
+      <p>${snapshot ? "Read the exact revision captured by this chart link." : "Read the most recent chart view in this browser workspace."}</p>
       <button class="primary" id="readAgentChart" type="button">Read chart JSON</button>
       <p id="agentChartStatus" class="subtle" role="status"></p>
       <details id="agentChartResponse" hidden><summary>View JSON response</summary><pre tabindex="0"></pre></details>
@@ -161,15 +164,18 @@ function openAgentApi() {
     result.hidden = true;
     result.open = false;
     try {
-      const chart = await api("/api/v1/workspace", undefined, AbortSignal.timeout(10000));
+      const chart = await api(chartPath, undefined, AbortSignal.timeout(10000));
       const count = chart.candles.length;
       status.textContent = [chart.symbol, count + (count === 1 ? " candle" : " candles"), "Revision " + chart.revision].join(" · ");
       result.querySelector("pre").textContent = JSON.stringify(chart, null, 2);
       result.hidden = false;
     } catch (error) {
-      status.textContent = error.status === 409
-        ? "Open a chart and let the candles load, then try again."
-        : "The chart could not be read. Try again.";
+      if (error.status === 404 && snapshot)
+        status.textContent = "This saved chart has expired or belongs to a different workspace.";
+      else if (error.status === 409)
+        status.textContent = "Open a chart and let the candles load, then try again.";
+      else
+        status.textContent = "The chart could not be read. Try again.";
     } finally {
       button.disabled = false;
       renderAgentRequests();
